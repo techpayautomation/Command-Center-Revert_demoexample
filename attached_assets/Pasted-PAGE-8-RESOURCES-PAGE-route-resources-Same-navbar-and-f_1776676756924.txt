@@ -1,0 +1,56 @@
+PAGE 8: RESOURCES PAGE (route: "/resources")
+
+Same navbar and footer. Light theme.
+
+Hero:
+- Headline: "Everything You Need to Get Started."
+- Sub: "Guides, examples, and ready-made Campaign Briefs to help you create faster."
+
+Three Resource Cards (white, border, rounded, icon):
+1. How-To Guides
+   - "How to write a great Campaign Brief"
+   - "Best content types for B2B marketing"
+   - "How to use AIDA AI for events"
+   - CTA: "Read the Guides →" (violet link)
+
+2. Case Studies
+   - "How one enterprise team cut content production time by 80%"
+   - "From siloed teams to one unified campaign — a real-world story"
+   - CTA: "View Case Studies →" (violet link)
+
+3. Campaign Brief Library
+   - Pre-built briefs for: Product Launch | Webinar Promotion | Brochure Generation | Account-Based Campaigns | Partner Marketing
+   - CTA: "Browse the Library →" (violet link)
+
+Bottom CTA Banner:
+- "Ready to see AIDA AI in action?"
+- "Book a free 2-week Marketing Assessment with our team."
+- Two buttons: "Book Assessment" (violet filled) + "Contact Us" (violet outline)
+- Contact: aida.co.in | saji.m@aida.co.in
+
+---
+
+GLOBAL RULES (apply to every single page and component)
+
+Navigation:
+- All navbar links are fully functional using React Router
+- Active page link: #6B4EFF color with underline indicator
+- "Get Started Free" and "Log In" always visible on public pages
+- Logged-in pages show user avatar + name instead
+
+Language rules (apply everywhere):
+- Never use: "orchestrate", "orchestration", "automation", "automate", "ICP", "firmographic", "multi-touch attribution", "sub-models", "technographic", "MDF compliance", "pipeline tracing"
+- Replace "Whitepaper" with "Brochure" everywhere
+- Replace "Orchestrate" button with → arrow symbol only
+- All copy: plain English, max 15 words per UI sentence, written for marketing managers
+
+Design rules:
+- No dark backgrounds on any page — fully light theme throughout
+- Font: DM Sans from Google Fonts
+- Primary accent: #6B4EFF only — no lime green (#CBFF00) anywhere
+- All buttons: rounded-lg, proper hover states
+- All cards: white bg, 1px border #E2E4EA, rounded-lg, subtle shadow
+- Responsive: works on desktop and mobile
+- Smooth page transitions between routes
+
+Do not add any feature that has not been described above. Keep the UI clean, simple, and focused.

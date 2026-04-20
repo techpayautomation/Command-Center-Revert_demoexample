@@ -1,0 +1,83 @@
+PAGE 5: PLATFORM PAGE (route: "/platform")
+
+Same navbar and footer as landing page. Light theme throughout.
+
+Hero:
+- Headline: "One AI Platform. Three Steps. Ten+ Content Types."
+- Sub: "AIDA AI turns a single Campaign Brief into a full suite of ready-to-use marketing assets."
+- Stats row: "60%+ better ROI visibility" | "3x faster content creation" | "10+ output formats"
+
+Three Framework Cards (horizontal row, white cards, border, rounded):
+1. Plan — "Define your campaign goal, audience, and message. AIDA AI helps you think it through before you create anything."
+2. Generate — "AIDA AI creates content across every channel you need — images, emails, ads, social posts, brochures, and more."
+3. Measure — "Track which content performed, see what drove results, and improve your next campaign."
+
+Service Catalog Grid (label: "10+ Content Types, All From One Brief"):
+- 10 tiles in a 5x2 grid (white card, border, rounded, icon + name + one-liner + tag "AI-Generated"):
+  Video | Social Media Images | Blog Posts | Email Sequences | Search Ads | Landing Page Copy | Account-Based Content | SEO Content | Brochures | Analytics Reports
+
+---
+
+PAGE 6: SOLUTIONS PAGE (route: "/solutions")
+
+Hero:
+- Headline: "Where Marketing Budgets Go to Waste — And How AIDA AI Fixes It."
+- Sub: "Most enterprise marketing teams waste over 60% of their budget on content that can't be tracked, measured, or reused."
+
+6 Problem Cards (2x3 grid, white, border, rounded, each with a red/amber indicator):
+1. Wrong Audience Targeting (60%) — "Campaigns go live before the audience is properly defined."
+2. Duplicated Work (30%) — "Multiple teams create the same content with no visibility into each other's work."
+3. Unused Partner Budgets (50%) — "Complex processes leave partner marketing funds unspent."
+4. Content Rework (40%) — "Assets get remade for every region, event, and segment from scratch."
+5. Events With No Follow-Through (60%) — "Event leads are collected but never connected to sales results."
+6. Reporting That Comes Too Late (40%) — "Teams find out what worked only at end-of-quarter reviews."
+
+Before / After Comparison Section:
+- Title: "What changes when you use AIDA AI"
+- Two columns side by side:
+  WITHOUT AIDA AI: Separate plans for every team | 10+ agencies doing the same work | Spreadsheet-based budget tracking | Results reported as activity numbers | Partner budgets mostly unused
+  WITH AIDA AI: One brief powers all content | Single AI platform for all formats | Live dashboard showing spend vs. results | Revenue and leads tracked per asset | 90%+ of partner budgets activated
+
+Bottom CTA banner (violet background, white text):
+"Stop wasting budget. Start generating results."
+Button: "Get Started Free" (white button, violet text)
+
+---
+
+PAGE 7: PRICING PAGE (route: "/pricing")
+
+Hero:
+- Headline: "Simple, Honest Pricing."
+- Sub: "Start for free. Upgrade when you're ready."
+
+3 Pricing Cards (center-aligned, white cards):
+
+1. Free
+- Price: £0/month
+- 45 AI credits per month
+- Core content generation (briefs, social posts, emails)
+- 1 user
+- Community support
+- CTA: "Get Started Free" (violet outline button)
+
+2. Standard
+- Price: £99/month
+- Unlimited AI credits
+- All content types including images and brochures
+- Up to 5 users
+- Priority support
+- CTA: "Upgrade to Standard" (violet filled button)
+
+3. Enterprise (highlight with violet border + "Most Popular" badge)
+- Price: Custom
+- Everything in Standard
+- Unlimited users
+- Campaign performance dashboard
+- Dedicated success manager
+- Custom onboarding
+- CTA: "Talk to Sales" (violet filled button)
+
+Feature comparison table below cards:
+Rows: AI Credits | Content Types | Users | Support | Dashboard | Onboarding
+Columns: Free | Standard | Enterprise
+Use ✓ and — to show availability

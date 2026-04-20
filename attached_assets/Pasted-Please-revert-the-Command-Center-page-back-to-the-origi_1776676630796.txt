@@ -1,0 +1,58 @@
+Please revert the Command Center page back to the original simpler version (the one with the single large text input area, Quick Start Templates chips below, and Recent Campaigns cards on the side) — not the multi-column form layout. Then apply all the corrections below to that original layout.
+
+LAYOUT TO USE (original simple version):
+- Top: greeting "Welcome Back, [Name]" + sub-line
+- Center: one large Campaign Brief input panel (big open textarea, no dropdowns, no form fields)
+- Below input: Quick Start Templates chips row
+- Right side or below: Recent Campaigns cards
+- Left: narrow icon sidebar
+
+CORRECTIONS TO APPLY:
+
+1. LIGHT THEME
+- Page background: #F5F6FA
+- Navbar: #FFFFFF, border-bottom 1px solid #E2E4EA
+- Sidebar: #FFFFFF, border-right 1px solid #E2E4EA
+- Sidebar icons default: #9CA3AF, active: #6B4EFF, active bg: #EEE9FF
+- Input panel card: #FFFFFF, border: 1px solid #E2E4EA
+- Primary accent: #6B4EFF (deep violet) everywhere
+- Primary text: #111827, muted text: #6B7280
+- Submit button: #6B4EFF background, white → arrow symbol only (no text)
+- Active chips: #EEE9FF background, #6B4EFF text
+- Inactive chips: #F3F4F6 background, #374151 text
+- No dark backgrounds anywhere
+
+2. REMOVE CONTENT TYPE CHIPS FROM INPUT PANEL
+Inside the Campaign Brief input panel, completely remove the row of content type options (Campaign Brief, Ad Variations, Email Sequence, Landing Page Copy, Social Thread). The input panel should have only:
+- A clean open textarea with placeholder: "Describe your campaign — what it's for, who it's targeting, and what you want to achieve."
+- "Add Context" + "Attach Assets" links at the bottom left
+- → arrow submit button at the bottom right
+
+3. UPDATE SUB-HEADLINE
+Change "Ready to orchestrate your next campaign?" to "What would you like to create today?"
+
+4. REMOVE ALL "ORCHESTRATE" LANGUAGE
+- "ORCHESTRATE:" label → remove entirely
+- "Orchestrate" button → replace with → symbol only
+- Any remaining use of orchestrate/orchestration → remove or replace with "create/generate"
+
+5. UPDATE RECENT CAMPAIGNS — REPLACE WITH THESE 3 EXAMPLES:
+Card 1 — Social Media Image
+Title: "Product Launch — Social Image"
+Description: "Generate a high-quality visual for LinkedIn announcing our new enterprise security feature."
+Badge: IMAGE | Status: Ready
+
+Card 2 — Brochure
+Title: "AI Solutions Brochure"
+Description: "Create a 2-page brochure highlighting AIDA AI's key features for enterprise marketing teams."
+Badge: BROCHURE | Status: Ready
+
+Card 3 — Email Campaign (keep one existing example)
+Title: "AI Summit Webinar Promo"
+Description: "Drive registrations for the upcoming Future of AI in Marketing webinar. Target: Marketing Directors."
+Badge: EMAIL | Status: Active
+
+6. LANGUAGE — AI PLATFORM NOT AUTOMATION
+- Change any remaining "automation/automate" → "AI-powered/generate with AI"
+- Subtitle under page title: "Generate campaigns, images, brochures and more — powered by AI."
+- Keep all language simple, plain English, non-technical

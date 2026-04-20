@@ -16,6 +16,24 @@ pnpm workspace monorepo using TypeScript. Each package manages its own dependenc
 - **API codegen**: Orval (from OpenAPI spec)
 - **Build**: esbuild (CJS bundle)
 
+## Frontend App (aida-app)
+
+- **Artifact**: `artifacts/aida-app` — React + Vite, served at `/`
+- **Font**: DM Sans (Google Fonts)
+- **Primary accent**: #6B4EFF (deep violet)
+- **Theme**: Fully light theme, no dark backgrounds
+- **Pages**:
+  - `/` — Landing page
+  - `/platform` — Platform page (how it works, content types)
+  - `/solutions` — Solutions page (problems + before/after comparison)
+  - `/pricing` — Pricing page (3 plans + feature table)
+  - `/resources` — Resources page (guides, case studies, brief library)
+  - `/dashboard` — Command Center (brief input, quick templates, recent campaigns)
+  - `/login` — Login page
+  - `/signup` — Signup page
+- **Components**: `Navbar.tsx`, `Footer.tsx`
+- **Logo**: `public/aida-logo.png`
+
 ## Key Commands
 
 - `pnpm run typecheck` — full typecheck across all packages
