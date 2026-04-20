@@ -1,0 +1,290 @@
+Fix the dashboard structure, user logic, and section organization.
+
+-----------------------------
+1. FIX USERNAME ISSUE (CRITICAL)
+-----------------------------
+The dashboard still shows "Welcome Back, Saji".
+
+Do the following:
+
+1. Remove any hardcoded username such as:
+   "Saji"
+   "Saji M."
+
+2. Fetch the logged-in username dynamically using:
+   auth.user.name OR session.user.name
+
+3. Display:
+   "Welcome Back, {LoggedUserName}"
+
+4. If user data is missing:
+   Show:
+   "Welcome Back"
+
+5. Update avatar initials dynamically:
+   Example:
+   Spoorthi Rai → SR
+
+6. Ensure login session refresh updates the name immediately.
+
+-----------------------------
+2. MOVE RECENT CAMPAIGNS TO CAMPAIGN SECTION
+-----------------------------
+Currently "Recent Campaigns" appears in Command Center.
+
+Move it to:
+
+LEFT MENU → Campaigns section
+
+Inside Campaigns page create:
+
+Title:
+"Recent Campaigns"
+
+Show:
+
+Campaign Cards with:
+
+- Campaign Type Tag (Image, Email, Brochure)
+- Campaign Name
+- Short description
+- Status badge:
+   Ready
+   Active
+   Draft
+
+Add button:
+
+"+ Create New Campaign"
+
+Command Center should NOT show Recent Campaigns anymore.
+
+-----------------------------
+3. MOVE "THIS MONTH" DATA TO ANALYTICS SECTION
+-----------------------------
+Analytics should contain:
+
+"This Month Overview"
+
+Add:
+
+4 KPI Cards:
+
+- Campaigns Created
+- Assets Generated
+- Active Campaigns
+- Downloads
+
+Also add:
+
+Charts:
+
+- Assets Generated (line chart)
+- Campaign Performance (bar chart)
+
+Use placeholder mock data.
+
+Command Center should NOT show analytics metrics.
+
+-----------------------------
+4. BUILD FULL CONTENT FOR LEFT SIDEBAR SECTIONS
+-----------------------------
+Each sidebar icon must open a useful screen.
+
+Create these pages:
+
+----------------------------------
+COMMAND CENTER (HOME DASHBOARD)
+----------------------------------
+
+This should show:
+
+1. Welcome Section
+"Welcome Back, {User}"
+
+2. Quick Actions Panel:
+
+Cards:
+
++ Create Campaign
++ Generate Assets
++ Upload Brand Kit
++ View Analytics
+
+3. Activity Feed:
+
+Recent actions:
+
+Example:
+
+"Social campaign generated"
+"Brochure exported"
+"Email sequence created"
+
+Use timeline style UI.
+
+4. AI Suggestions Panel:
+
+Example suggestions:
+
+"Try creating a Product Launch campaign"
+"Generate LinkedIn creatives"
+
+----------------------------------
+CAMPAIGNS SECTION
+----------------------------------
+
+Contains:
+
+- Recent Campaigns
+- Campaign Status
+- Create Campaign Button
+
+Card layout.
+
+----------------------------------
+ASSETS SECTION
+----------------------------------
+
+Show generated assets:
+
+Grid view:
+
+- Images
+- Brochures
+- Videos
+- Emails
+
+Include:
+
+Preview thumbnail
+Download button
+
+----------------------------------
+CONTENT LIBRARY SECTION
+----------------------------------
+
+Store reusable content:
+
+- Brand logos
+- Templates
+- Saved prompts
+
+----------------------------------
+ANALYTICS SECTION
+----------------------------------
+
+Contains:
+
+"This Month Overview"
+
+KPI cards + charts.
+
+----------------------------------
+SETTINGS SECTION
+----------------------------------
+
+User preferences:
+
+- Profile
+- Brand colors
+- Logo upload
+- Organization name
+
+-----------------------------
+5. MAKE COMMAND CENTER FIRST PAGE MORE INTERESTING
+-----------------------------
+
+Enhance visual experience.
+
+Add:
+
+----------------------------------
+A. AI ACTIVITY LIVE PANEL
+----------------------------------
+
+Show dynamic activity like:
+
+"Generating social images..."
+"Creating email sequence..."
+"Processing campaign..."
+
+Animated dots.
+
+----------------------------------
+B. QUICK ACTION CARDS
+----------------------------------
+
+Large interactive cards:
+
++ Create Campaign
++ Generate Image
++ Create Email
++ Create Brochure
+
+Hover animations:
+
+- Lift effect
+- Glow border
+
+----------------------------------
+C. PERFORMANCE SNAPSHOT
+----------------------------------
+
+Mini summary:
+
+"Today’s Activity"
+
+Cards:
+
+- Assets Created Today
+- Campaigns Running
+- Pending Tasks
+
+----------------------------------
+D. ADD MICRO-ANIMATIONS
+----------------------------------
+
+Add:
+
+Fade-in on load
+Hover shadows
+Smooth transitions
+
+Make UI feel alive.
+
+-----------------------------
+6. KEEP DESIGN CLEAN AND PREMIUM
+-----------------------------
+
+Maintain:
+
+Light theme
+Soft shadows
+Rounded cards
+Purple accent (#6B4EFF)
+
+Avoid:
+
+Overcrowding
+Too many colors
+Heavy animations
+
+Focus on:
+
+Modern SaaS style
+AI-powered product feel.
+
+-----------------------------
+FINAL RESULT GOAL
+-----------------------------
+
+After these changes:
+
+Command Center = overview dashboard
+Campaigns = campaign management
+Assets = generated outputs
+Analytics = performance tracking
+Settings = configuration
+
+All sidebar sections must contain meaningful content.
