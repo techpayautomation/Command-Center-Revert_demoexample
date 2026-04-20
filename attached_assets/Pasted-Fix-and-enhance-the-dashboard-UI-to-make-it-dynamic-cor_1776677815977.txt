@@ -1,0 +1,134 @@
+Fix and enhance the dashboard UI to make it dynamic, correct, and visually premium.
+
+------------------------
+1. FIX USERNAME DISPLAY
+------------------------
+Currently the dashboard shows "Welcome Back, Saji" incorrectly.
+
+Update logic so:
+- The username is dynamically fetched from the logged-in user session.
+- Replace any hardcoded name with:
+  user.name OR user.displayName
+- If no name exists, display: "Welcome Back"
+- Update avatar initials based on logged-in user
+- Remove any default/demo fallback user
+
+------------------------
+2. HERO SECTION IMPROVEMENT
+------------------------
+Enhance the top section ("Welcome Back"):
+
+- Add a soft gradient background using violet theme (#6B4EFF)
+- Use a subtle gradient (light, not dark)
+- Increase headline font size and spacing
+- Make subtext slightly lighter for hierarchy
+- Add subtle fade-in animation on load
+
+------------------------
+3. CAMPAIGN BRIEF BOX UPGRADE
+------------------------
+Make the Campaign Brief input feel premium:
+
+- Convert into glass-style card:
+  - Rounded corners (16–20px)
+  - Soft shadow
+  - Light border (#E2E4EA)
+  - Slight blur effect
+
+- Add animated placeholder text that rotates:
+  Examples:
+  - "Create a LinkedIn campaign for product launch..."
+  - "Generate webinar promotion assets..."
+  - "Build social media creatives..."
+
+- Improve CTA button:
+  - Add hover glow effect
+  - Slight scale on hover
+
+------------------------
+4. ADD AI GENERATION ANIMATION
+------------------------
+When user submits the campaign brief:
+
+Show a loading state with steps:
+
+- "Analyzing your brief..."
+- "Creating campaign structure..."
+- "Generating creatives..."
+- "Finalizing outputs..."
+
+Include:
+- Animated dots or typing effect
+- Smooth transition into results
+
+------------------------
+5. QUICK START TEMPLATES UPGRADE
+------------------------
+Convert templates into modern cards:
+
+Each card should include:
+- Icon or small visual
+- Title
+- Short description
+
+Templates:
+- Product Launch 🚀
+- Webinar Promo 🎤
+- Social Image 🎨
+- Email Sequence ✉️
+- Brochure 📄
+
+Add:
+- Soft colored backgrounds (very light)
+- Hover animation (lift + shadow)
+- Click interaction
+
+------------------------
+6. ADD GENERATED CONTENT PREVIEW SECTION
+------------------------
+Below Campaign Brief, add:
+
+Section title: "Generated Content Preview"
+
+Show sample outputs in grid layout:
+- Social media image
+- Banner ad
+- Email design
+- Brochure preview
+
+Add label:
+"Your AI-generated assets will appear here"
+
+Use realistic placeholders to make it feel powerful
+
+------------------------
+7. MICRO-INTERACTIONS & POLISH
+------------------------
+Add:
+
+- Smooth hover effects across UI
+- Button animations (scale + glow)
+- Fade-in transitions on scroll
+- Subtle motion to make UI feel alive
+
+------------------------
+8. TYPOGRAPHY & SPACING
+------------------------
+Improve readability:
+
+- Clear hierarchy (headline > subtext > body)
+- Add spacing between sections
+- Keep layout clean and uncluttered
+
+------------------------
+FINAL GOAL
+------------------------
+The UI should feel:
+
+- Modern
+- Clean
+- Premium
+- AI-powered
+- Visually engaging but not cluttered
+
+Focus on elegance + clarity + interaction.
