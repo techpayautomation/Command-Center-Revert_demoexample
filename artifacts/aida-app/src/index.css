@@ -169,6 +169,82 @@
   }
 }
 
+/* ── AIDA custom keyframes ── */
+@keyframes aida-float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-14px); }
+}
+@keyframes aida-float-slow {
+  0%, 100% { transform: translateY(0px) scale(1); }
+  50% { transform: translateY(-20px) scale(1.04); }
+}
+@keyframes aida-shimmer {
+  0% { background-position: -400px 0; }
+  100% { background-position: 400px 0; }
+}
+@keyframes aida-gradient-flow {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+@keyframes aida-fade-slide {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes aida-glow-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(107,78,255,0); }
+  50%       { box-shadow: 0 0 16px 4px rgba(107,78,255,0.18); }
+}
+
+.aida-float       { animation: aida-float 5s ease-in-out infinite; }
+.aida-float-slow  { animation: aida-float-slow 8s ease-in-out infinite; }
+.aida-fade-slide  { animation: aida-fade-slide 0.45s ease forwards; }
+
+.aida-shimmer {
+  background: linear-gradient(90deg, #F5F6FA 25%, #EEE9FF 50%, #F5F6FA 75%);
+  background-size: 800px 100%;
+  animation: aida-shimmer 2s infinite linear;
+}
+
+.aida-gradient-flow {
+  background: linear-gradient(270deg, #6B4EFF, #8B6FFF, #5B6FFF, #6B4EFF);
+  background-size: 300% 300%;
+  animation: aida-gradient-flow 6s ease infinite;
+}
+
+.aida-glow-pulse  { animation: aida-glow-pulse 2.5s ease-in-out infinite; }
+
+/* Sidebar tooltip */
+.sidebar-tooltip {
+  position: relative;
+}
+.sidebar-tooltip::after {
+  content: attr(data-tip);
+  position: absolute;
+  left: calc(100% + 10px);
+  top: 50%;
+  transform: translateY(-50%);
+  background: #111827;
+  color: #fff;
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+  padding: 4px 10px;
+  border-radius: 6px;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.15s ease;
+  z-index: 999;
+}
+.sidebar-tooltip:hover::after {
+  opacity: 1;
+}
+
+/* Page entry animation */
+.page-enter {
+  animation: aida-fade-slide 0.35s ease forwards;
+}
+
 @layer utilities {
   input[type="search"]::-webkit-search-cancel-button {
     @apply hidden;
