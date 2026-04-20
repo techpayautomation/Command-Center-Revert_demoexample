@@ -1,0 +1,194 @@
+Redesign the Public Landing Page to match a premium enterprise AI platform style.
+
+Use a structured modern SaaS layout with strong storytelling and visual flow.
+
+--------------------------------
+SECTION 1 — HERO AREA
+--------------------------------
+
+Create a split layout:
+
+LEFT SIDE:
+
+Headline:
+"One Strategic Brief.
+Infinite Campaign Assets."
+
+Subtext:
+"Transform one campaign brief into a full suite of AI-generated marketing assets instantly."
+
+Buttons:
+
+Primary:
+"Open AIDA Command Center"
+
+Secondary:
+"Request Demo"
+
+RIGHT SIDE:
+
+Create a visual campaign preview panel.
+
+Show stacked cards:
+
+- LinkedIn Campaign
+- Email Sequence
+- Brochure Draft
+
+Include subtle animation:
+
+- Fade-in
+- Slide motion
+- Glow highlight
+
+This area should feel like a working AI system.
+
+--------------------------------
+SECTION 2 — TRUSTED BY
+--------------------------------
+
+Add:
+
+Title:
+"Trusted by Leading Enterprise Marketing Teams"
+
+Show company logos:
+
+- ACME Corp
+- GlobalTech
+- Nexus Systems
+- Zenith Data
+
+Display in grayscale.
+
+--------------------------------
+SECTION 3 — HOW IT WORKS
+--------------------------------
+
+Create 3 horizontal cards.
+
+Step 1:
+
+Title:
+Plan
+
+Text:
+Define campaign goal, audience, and message.
+
+Step 2:
+
+Title:
+Build
+
+Text:
+AI generates assets across every channel.
+
+Step 3:
+
+Title:
+Measure
+
+Text:
+Track performance and optimize campaigns.
+
+Add subtle hover animation.
+
+--------------------------------
+SECTION 4 — RECENT CAMPAIGNS
+--------------------------------
+
+Add section:
+
+Title:
+"Recent Campaigns"
+
+Create campaign cards:
+
+Card includes:
+
+- Campaign tag
+- Campaign name
+- Assets generated
+- Last updated time
+
+Examples:
+
+Product Launch
+Global Summit 2025
+AI Healthcare Report
+
+Use card grid layout.
+
+--------------------------------
+SECTION 5 — CONTENT TYPES
+--------------------------------
+
+Add:
+
+Title:
+"10+ Content Types From One Brief"
+
+Create grid cards:
+
+- Video
+- Social Media Images
+- Blog Posts
+- Email Sequences
+- Search Ads
+- Landing Pages
+- SEO Content
+- Brochures
+- Reports
+
+Add hover glow effect.
+
+--------------------------------
+SECTION 6 — FINAL CTA
+--------------------------------
+
+Create strong CTA section.
+
+Text:
+
+"Ready to create your first AI campaign?"
+
+Buttons:
+
+Open Command Center
+Request Demo
+
+--------------------------------
+DESIGN STYLE
+--------------------------------
+
+Maintain:
+
+Light background
+Purple accent (#6B4EFF)
+Rounded cards
+Soft shadows
+Minimal clutter
+
+Add:
+
+Fade-in animations
+Hover lift effects
+Smooth transitions
+
+Keep UI clean and enterprise-grade.
+
+--------------------------------
+FINAL GOAL
+--------------------------------
+
+The landing page should feel:
+
+Modern
+Enterprise-grade
+AI-powered
+Premium
+Interactive
+
+Not static.
+Not plain.
+Not cluttered.
