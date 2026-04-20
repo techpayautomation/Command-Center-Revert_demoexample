@@ -1,0 +1,417 @@
+Upgrade the Command Center into a project-based AI workspace system.
+
+The system must support Projects, Asset Generation, Storage, and Live Activity updates.
+
+This should behave like a real enterprise marketing platform.
+
+-------------------------------------------------------
+1. CREATE PROJECT SYSTEM (MANDATORY WORKFLOW)
+-------------------------------------------------------
+
+Add a button at the top of Command Center:
+
++ Create Project
+
+When clicked:
+
+Open a modal form.
+
+Title:
+Create New Project
+
+Fields:
+
+1. Project Name (Required)
+
+Placeholder:
+"Q3 Product Launch"
+
+2. Company Name (Required)
+
+Placeholder:
+"Enter company name"
+
+3. Company Logo (Upload)
+
+Allow:
+PNG / JPG
+
+Show preview after upload.
+
+4. Industry (Dropdown)
+
+Options:
+
+Technology
+Healthcare
+Finance
+Retail
+Manufacturing
+Education
+Other
+
+5. Company Description
+
+Textarea:
+
+"Brief description of company"
+
+6. Target Audience
+
+Input:
+
+Example:
+
+"Enterprise IT Leaders"
+
+7. Brand Primary Color
+
+Color picker.
+
+-------------------------------------------------------
+
+On clicking:
+
+Create Project
+
+System must:
+
+- Save project data
+- Store company info
+- Create project workspace
+- Create default folders
+- Set project as ACTIVE
+
+-------------------------------------------------------
+DEFAULT PROJECT FOLDER STRUCTURE
+-------------------------------------------------------
+
+Each project must auto-create folders:
+
+Project Name
+   ├── Images
+   ├── Brochures
+   ├── Emails
+   ├── Banners
+   ├── Reports
+
+-------------------------------------------------------
+PROJECT REQUIRED BEFORE PROMPT
+-------------------------------------------------------
+
+If NO active project exists:
+
+Disable Campaign Brief input.
+
+Show warning:
+
+"No active project. Please create a project first."
+
+Show button:
+
+Create Project
+
+Prompt input must NOT work without project.
+
+-------------------------------------------------------
+ACTIVE PROJECT DISPLAY
+-------------------------------------------------------
+
+At top of Command Center show:
+
+Active Project:
+Project Name
+
+Show:
+
+Company Logo
+Company Name
+
+Allow:
+
+Project Switch Dropdown
+
+Switching project loads its data.
+
+-------------------------------------------------------
+2. PROMPT → GENERATE → SAVE WORKFLOW
+-------------------------------------------------------
+
+When user enters prompt:
+
+Example:
+
+"Create a LinkedIn banner for product launch"
+
+And clicks Generate:
+
+Start generation workflow.
+
+-------------------------------------------------------
+LOADING ANIMATION STEPS
+-------------------------------------------------------
+
+Show in AI Activity panel:
+
+● Analyzing brief...
+● Generating visuals...
+● Creating layout...
+● Saving to project...
+
+Show steps gradually.
+
+-------------------------------------------------------
+3. DEMO IMAGE GENERATION (INTERACTIVE)
+-------------------------------------------------------
+
+Generate a demo image dynamically.
+
+Options:
+
+Use:
+
+- Placeholder image templates
+OR
+- AI image API (if available)
+
+The generated result must:
+
+Appear in:
+
+Generated Content Preview
+
+Add:
+
+Image title
+Date created
+Project name
+
+Add buttons:
+
+Preview
+Download
+
+-------------------------------------------------------
+SAVE GENERATED ASSET
+-------------------------------------------------------
+
+After generation:
+
+Save image inside:
+
+Active Project → Images folder.
+
+Store:
+
+Asset Name
+Asset Type
+Date Created
+Preview Thumbnail
+
+-------------------------------------------------------
+4. GENERATED CONTENT PREVIEW (LIVE UPDATE)
+-------------------------------------------------------
+
+After generation:
+
+Add new card to:
+
+Generated Content Preview section.
+
+Card must include:
+
+Thumbnail
+Asset Type Label
+Asset Name
+Created Date
+
+Hover behavior:
+
+Show:
+
+Preview Button
+Download Button
+
+Add:
+
+Soft zoom animation on hover.
+
+-------------------------------------------------------
+5. AI ACTIVITY PANEL (LIVE STATUS)
+-------------------------------------------------------
+
+Make AI Activity dynamic.
+
+During generation:
+
+Show:
+
+Generating social images...
+Creating email sequence...
+Saving to project...
+
+Use:
+
+Typing dot animation.
+
+After completion:
+
+Show:
+
+"Asset successfully generated."
+
+Store history logs.
+
+-------------------------------------------------------
+6. PROJECT ASSETS PAGE
+-------------------------------------------------------
+
+Inside Assets section:
+
+Show:
+
+Project-based assets.
+
+Add:
+
+Filter Tabs:
+
+Images
+Brochures
+Emails
+Banners
+
+Display:
+
+Grid view of stored assets.
+
+Each card includes:
+
+Thumbnail
+Asset Name
+Project Name
+Download Button
+
+-------------------------------------------------------
+7. QUICK ACTION IMPROVEMENTS
+-------------------------------------------------------
+
+Make Quick Action cards interactive.
+
+Cards:
+
+Create Campaign
+Generate Image
+Create Email
+Create Brochure
+
+Clicking:
+
+Automatically starts generation flow.
+
+Add hover effects:
+
+Lift animation
+Glow border
+Icon scaling
+
+-------------------------------------------------------
+8. KPI COUNTERS (MAKE THEM DYNAMIC)
+-------------------------------------------------------
+
+Update KPI cards:
+
+Assets Created
+Campaigns Running
+Pending Tasks
+
+Make counters animate:
+
+0 → Final number.
+
+Update values after asset creation.
+
+-------------------------------------------------------
+9. SMART GREETING SYSTEM
+-------------------------------------------------------
+
+Update greeting:
+
+Instead of:
+
+Welcome Back
+
+Show:
+
+Good Morning
+Good Afternoon
+Good Evening
+
+Based on system time.
+
+Example:
+
+Good Afternoon, Spoorthi
+
+-------------------------------------------------------
+10. UI MICRO-INTERACTIONS
+-------------------------------------------------------
+
+Add:
+
+Fade-in animations
+Card hover lift
+Smooth transitions
+Button glow
+Icon hover motion
+
+Keep UI:
+
+Clean
+Professional
+Minimal
+
+-------------------------------------------------------
+11. DEMO DATA INITIALIZATION
+-------------------------------------------------------
+
+Create 1 default demo project:
+
+Project Name:
+TechNova Launch
+
+Company:
+TechNova Inc.
+
+Industry:
+Technology
+
+Create sample stored assets:
+
+Social Banner
+Email Template
+Brochure Draft
+
+This ensures system looks populated.
+
+-------------------------------------------------------
+FINAL SYSTEM BEHAVIOR
+-------------------------------------------------------
+
+The application must behave like:
+
+Real Project-based AI platform.
+
+Flow:
+
+Create Project
+→ Enter Prompt
+→ Generate Asset
+→ Show Activity
+→ Save Asset
+→ Display Preview
+→ Store in Project
+
+All interactions must feel responsive and interactive.
+
+The system should be demo-ready and realistic.

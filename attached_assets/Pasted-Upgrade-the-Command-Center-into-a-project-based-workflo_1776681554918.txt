@@ -1,0 +1,422 @@
+Upgrade the Command Center into a project-based workflow system while keeping all existing pages (Campaigns, Analytics, Assets, Settings) unchanged.
+
+This should create a realistic enterprise project workflow where assets belong to projects and generation is interactive.
+
+----------------------------------------
+CORE RULE
+----------------------------------------
+
+No content generation should be allowed without creating a Project.
+
+Campaign, Analytics, Assets, Settings pages must remain functional exactly as they are.
+
+Only enhance functionality.
+
+----------------------------------------
+PART 1 — ADD PROJECT MANAGEMENT SYSTEM
+----------------------------------------
+
+Add a Project system at the top of the Command Center.
+
+Add:
+
+Button:
+"+ Create Project"
+
+Also add:
+
+Project Selector Dropdown near header.
+
+----------------------------------------
+CREATE PROJECT MODAL
+----------------------------------------
+
+When clicking "+ Create Project":
+
+Open modal:
+
+Title:
+Create New Project
+
+Fields:
+
+1. Company Name (Required)
+
+Input placeholder:
+"Enter company name"
+
+2. Project Name (Required)
+
+Example:
+"Q3 Product Launch"
+
+3. Company Logo Upload
+
+Allow:
+
+PNG / JPG upload.
+
+Preview uploaded logo.
+
+4. Industry (Dropdown)
+
+Options:
+
+Technology  
+Healthcare  
+Finance  
+Retail  
+Manufacturing  
+Other  
+
+5. Company Description
+
+Textarea.
+
+Example:
+
+"AI-driven cybersecurity platform."
+
+6. Target Audience
+
+Example:
+
+"Enterprise IT Teams"
+
+7. Brand Colors (Optional)
+
+Color picker.
+
+----------------------------------------
+SAVE PROJECT LOGIC
+----------------------------------------
+
+When clicking:
+
+Create Project
+
+System must:
+
+1. Save project data
+2. Store company info
+3. Add project to project list
+4. Set as Active Project
+5. Display project name in header
+6. Show company logo beside project
+
+----------------------------------------
+REQUIRE PROJECT BEFORE PROMPT
+----------------------------------------
+
+If no active project exists:
+
+Disable Campaign Brief input.
+
+Show message:
+
+"Create a project before generating assets."
+
+Add button:
+
+"Create Project"
+
+----------------------------------------
+PART 2 — PROJECT-BASED STORAGE
+----------------------------------------
+
+Every generated asset must belong to a Project.
+
+Create folder structure:
+
+Project Name
+    ├── Images
+    ├── Brochures
+    ├── Emails
+    ├── Banners
+    ├── Reports
+
+----------------------------------------
+SAVE GENERATED ASSETS
+----------------------------------------
+
+When generating:
+
+Image  
+Brochure  
+Email  
+Banner  
+
+System must:
+
+1. Detect active project
+2. Save asset under project folder
+3. Store:
+
+Asset Name  
+Asset Type  
+Created Date  
+Preview Thumbnail  
+
+----------------------------------------
+PART 3 — GENERATED PREVIEW SYSTEM
+----------------------------------------
+
+Make preview section dynamic.
+
+When user submits prompt:
+
+Show loading state.
+
+Loading Steps:
+
+"Analyzing prompt..."  
+"Generating assets..."  
+"Saving to project..."  
+
+After completion:
+
+Display generated preview.
+
+Example preview cards:
+
+Social Image  
+Banner Ad  
+Brochure  
+
+Each card includes:
+
+Preview image  
+Asset name  
+Download button  
+
+----------------------------------------
+PART 4 — DEMO IMAGE GENERATION
+----------------------------------------
+
+Make generation interactive.
+
+Use:
+
+Placeholder AI image generation.
+
+If real API not available:
+
+Use predefined sample images.
+
+When prompt is submitted:
+
+Generate image preview dynamically.
+
+Examples:
+
+If prompt contains:
+
+"image"
+OR
+"banner"
+
+Generate:
+
+Sample social media banner.
+
+Save:
+
+Project → Images folder.
+
+Allow:
+
+Download button.
+
+----------------------------------------
+PART 5 — AI ACTIVITY PANEL (LIVE)
+----------------------------------------
+
+Make AI Activity dynamic.
+
+When generation starts:
+
+Show:
+
+● Analyzing prompt...  
+● Generating visuals...  
+● Creating layout...  
+● Saving to project...  
+
+Each step appears sequentially.
+
+After completion:
+
+Show:
+
+"Asset successfully created."
+
+Save logs into:
+
+Recent Activity section.
+
+----------------------------------------
+PART 6 — COMMAND CENTER ENHANCEMENTS
+----------------------------------------
+
+Keep layout unchanged.
+
+Add:
+
+Active Project Header:
+
+Example:
+
+Active Project:
+TechNova — Product Launch
+
+Below:
+
+Show:
+
+Company Logo  
+Industry  
+Assets Created  
+
+----------------------------------------
+ADD QUICK ACTION INTEGRATION
+----------------------------------------
+
+Quick Actions must respect project logic.
+
+Examples:
+
+Create Campaign  
+Generate Image  
+Create Email  
+Create Brochure  
+
+All actions must:
+
+Save outputs into active project.
+
+----------------------------------------
+PART 7 — KEEP EXISTING SECTIONS INTACT
+----------------------------------------
+
+Do NOT modify layout of:
+
+Campaigns  
+Analytics  
+Assets  
+Settings  
+
+Only enhance their behavior.
+
+----------------------------------------
+CAMPAIGNS SECTION
+----------------------------------------
+
+Should display campaigns grouped by project.
+
+Example:
+
+Project: TechNova Launch
+
+Campaigns:
+
+LinkedIn Campaign  
+Email Campaign  
+Brochure Campaign  
+
+----------------------------------------
+ASSETS SECTION
+----------------------------------------
+
+Should show:
+
+Project-based assets.
+
+Add:
+
+Project filter dropdown.
+
+Switching project:
+
+Loads project assets.
+
+----------------------------------------
+ANALYTICS SECTION
+----------------------------------------
+
+Add:
+
+Project-based analytics.
+
+Show:
+
+Assets Generated  
+Campaigns Created  
+Downloads  
+
+Use placeholder charts.
+
+----------------------------------------
+SETTINGS SECTION
+----------------------------------------
+
+Add:
+
+Brand profile settings.
+
+Allow:
+
+Update company logo  
+Update brand colors  
+Edit company description  
+
+----------------------------------------
+PART 8 — DEMO INTERACTION FLOW
+----------------------------------------
+
+Final system must support demo.
+
+Demo steps:
+
+1. Create Project  
+2. Enter Prompt  
+3. Show AI Activity  
+4. Generate Preview  
+5. Save Asset  
+6. Show in Assets  
+7. Display in Campaigns  
+
+----------------------------------------
+PART 9 — UI INTERACTIVITY
+----------------------------------------
+
+Add:
+
+Smooth animations  
+Hover effects  
+Card lift animation  
+Loading transitions  
+
+Keep style:
+
+Light theme  
+Purple accent (#6B4EFF)  
+Soft shadows  
+Rounded corners  
+
+----------------------------------------
+FINAL GOAL
+----------------------------------------
+
+System should feel like:
+
+Real enterprise AI platform.
+
+Not static UI.
+
+Interactive.
+
+Project-driven.
+
+Asset-managed.
+
+Demo-ready.
