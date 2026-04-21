@@ -1,18 +1,13 @@
 import { Link, useLocation } from "wouter";
-import {
-  LayoutDashboard, FileText, Image, BookOpen, BarChart3, Settings, FolderKanban,
-} from "lucide-react";
+import { LayoutDashboard, BarChart3, Settings, Activity } from "lucide-react";
 import { useUser, getInitials } from "@/context/UserContext";
 import logoPath from "/aida-logo.png";
 
 const sidebarItems = [
   { icon: LayoutDashboard, label: "Dashboard", href: "/dashboard" },
-  { icon: FolderKanban,   label: "Projects",   href: "/projects" },
-  { icon: FileText,       label: "Campaigns",  href: "/campaigns" },
-  { icon: Image,          label: "Assets",     href: "/assets" },
-  { icon: BookOpen,       label: "Library",    href: "/library" },
-  { icon: BarChart3,      label: "Analytics",  href: "/analytics" },
-  { icon: Settings,       label: "Settings",   href: "/settings" },
+  { icon: BarChart3,       label: "Analytics",  href: "/analytics" },
+  { icon: Activity,        label: "Activity",   href: "/activity" },
+  { icon: Settings,        label: "Settings",   href: "/settings" },
 ];
 
 export default function DashboardLayout({ children, title }: { children: React.ReactNode; title: string }) {
@@ -21,15 +16,15 @@ export default function DashboardLayout({ children, title }: { children: React.R
   const initials = getInitials(user?.name);
 
   return (
-    <div className="flex min-h-screen bg-[#F5F6FA]">
+    <div className="flex h-screen overflow-hidden bg-[#F5F6FA]">
       {/* ── Sidebar ── */}
-      <aside className="w-16 bg-white border-r border-[#E2E4EA] flex flex-col items-center py-4 gap-1 fixed left-0 top-0 h-full z-40">
+      <aside className="w-16 bg-white border-r border-[#E2E4EA] flex flex-col items-center py-4 gap-1 flex-shrink-0">
         <div className="mb-6 mt-1">
           <img src={logoPath} alt="AIDA" className="w-8 h-8 object-contain" />
         </div>
 
         {sidebarItems.map((item) => {
-          const isActive = location === item.href;
+          const isActive = location === item.href || (item.href === "/dashboard" && location === "/");
           return (
             <Link
               key={item.href}
@@ -47,13 +42,9 @@ export default function DashboardLayout({ children, title }: { children: React.R
                   : {}
               }
             >
-              <item.icon
-                className={`w-5 h-5 transition-transform duration-200 ${isActive ? "scale-110" : ""}`}
-              />
+              <item.icon className={`w-5 h-5 transition-transform duration-200 ${isActive ? "scale-110" : ""}`} />
               {isActive && (
-                <span
-                  className="absolute left-0 top-1/2 -translate-y-1/2 w-0.5 h-5 bg-[#6B4EFF] rounded-r-full -ml-0.5"
-                />
+                <span className="absolute left-0 top-1/2 -translate-y-1/2 w-0.5 h-5 bg-[#6B4EFF] rounded-r-full -ml-0.5" />
               )}
             </Link>
           );
@@ -61,9 +52,9 @@ export default function DashboardLayout({ children, title }: { children: React.R
       </aside>
 
       {/* ── Main area ── */}
-      <div className="flex-1 ml-16 flex flex-col min-h-screen">
+      <div className="flex-1 flex flex-col min-w-0 overflow-hidden">
         {/* Header */}
-        <header className="bg-white/90 backdrop-blur-sm border-b border-[#E2E4EA] h-14 flex items-center justify-between px-6 sticky top-0 z-30">
+        <header className="bg-white/90 backdrop-blur-sm border-b border-[#E2E4EA] h-14 flex items-center justify-between px-6 flex-shrink-0 z-30">
           <span className="text-sm font-semibold text-[#111827]">{title}</span>
           <div className="flex items-center gap-3">
             <div
@@ -78,8 +69,8 @@ export default function DashboardLayout({ children, title }: { children: React.R
           </div>
         </header>
 
-        {/* Page content — fade-slide in on each navigation */}
-        <main key={location} className="flex-1 page-enter">
+        {/* Page content */}
+        <main key={location} className="flex-1 min-h-0 overflow-auto page-enter">
           {children}
         </main>
       </div>

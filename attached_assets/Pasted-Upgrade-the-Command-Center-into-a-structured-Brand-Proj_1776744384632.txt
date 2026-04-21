@@ -1,0 +1,549 @@
+Upgrade the Command Center into a structured Brand → Project → Campaign Builder workflow.
+
+Start implementation from the Command Center page.
+
+The workflow must begin with creating a Brand from the Command Center.
+
+Keep global pages:
+
+Analytics
+Activity
+Settings
+
+Remove dependency on global Campaigns and global Assets pages.
+
+All campaign creation and assets must exist inside Projects.
+
+The system must feel like a real enterprise marketing platform.
+
+------------------------------------------------------------
+PART 1 — COMMAND CENTER BRAND CREATION ENTRY
+------------------------------------------------------------
+
+On the Command Center page:
+
+Add a primary button:
+
+"+ Create Brand"
+
+Place it:
+
+Top-right of Command Center header.
+
+Also add:
+
+Brand Selector dropdown.
+
+If no brand exists:
+
+Show empty state message:
+
+"No brands created yet. Create your first brand to begin."
+
+Disable any Campaign Builder or prompt input until a Brand is created.
+
+------------------------------------------------------------
+PART 2 — CREATE BRAND MODAL
+------------------------------------------------------------
+
+Clicking "+ Create Brand" opens modal:
+
+Title:
+
+Create New Brand
+
+Fields:
+
+1. Brand Name (Required)
+
+Placeholder:
+
+Enter brand name
+
+Example:
+
+Techpay
+
+2. Brand Logo Upload
+
+Allow:
+
+PNG
+JPG
+SVG
+
+Show preview immediately.
+
+3. Industry (Required)
+
+Dropdown options:
+
+Technology
+Healthcare
+Finance
+Retail
+Manufacturing
+Education
+Other
+
+4. Brand Description
+
+Textarea.
+
+Placeholder:
+
+Describe the brand.
+
+5. Brand Colors
+
+Color picker.
+
+6. Website URL (Optional)
+
+Placeholder:
+
+https://brand.com
+
+------------------------------------------------------------
+SAVE BRAND
+------------------------------------------------------------
+
+When clicking:
+
+Create Brand
+
+System must:
+
+Save brand profile.
+
+Add new Brand to Brand Selector.
+
+Display Brand Card.
+
+Automatically create Brand Workspace.
+
+Automatically store uploaded logo in:
+
+Brand Library → Logos
+
+------------------------------------------------------------
+PART 3 — BRAND WORKSPACE STRUCTURE
+------------------------------------------------------------
+
+Inside Brand:
+
+Create two main tabs:
+
+1. Brand Library
+2. Projects
+
+Default tab:
+
+Projects
+
+------------------------------------------------------------
+PART 4 — BRAND LIBRARY
+------------------------------------------------------------
+
+Brand Library stores reusable files.
+
+Create folders:
+
+Logos
+Brand Files
+Guidelines
+Reference Assets
+
+Allow uploading:
+
+PNG
+JPG
+PDF
+SVG
+DOCX
+
+Display files as cards.
+
+Each file shows:
+
+Preview
+File Name
+Upload Date
+Download button
+
+Logo uploaded during Brand creation must automatically appear in:
+
+Brand Library → Logos
+
+------------------------------------------------------------
+PART 5 — PROJECT CREATION
+------------------------------------------------------------
+
+Inside Projects tab:
+
+Add:
+
+"+ Create Project"
+
+------------------------------------------------------------
+CREATE PROJECT MODAL
+------------------------------------------------------------
+
+Fields:
+
+1. Project Name
+
+Example:
+
+Q3 Product Launch
+
+2. Project Objective
+
+Textarea.
+
+Example:
+
+Launch new AI product.
+
+3. Target Audience
+
+Example:
+
+Enterprise Marketing Teams
+
+4. Channels
+
+Multi-select:
+
+Social
+Email
+Website
+Ads
+
+5. Timeline
+
+Start Date
+End Date
+
+Optional:
+
+Upload Project Reference Files.
+
+Store them in:
+
+Project Assets → Reference Files
+
+------------------------------------------------------------
+SAVE PROJECT
+------------------------------------------------------------
+
+After saving:
+
+Project appears in list.
+
+User selects:
+
+Active Project.
+
+Open Project Workspace.
+
+------------------------------------------------------------
+PART 6 — PROJECT WORKSPACE STRUCTURE
+------------------------------------------------------------
+
+Inside selected Project:
+
+Create tabs:
+
+1. Campaign Builder
+2. Project Assets
+
+Default tab:
+
+Campaign Builder
+
+------------------------------------------------------------
+PART 7 — CAMPAIGN BUILDER (CHAT STYLE)
+------------------------------------------------------------
+
+Rename:
+
+Chat → Campaign Builder
+
+Use ChatGPT-style interface.
+
+Layout:
+
+Top:
+
+Chat history.
+
+Bottom:
+
+Prompt input field.
+
+User messages:
+
+Right side bubbles.
+
+AI messages:
+
+Left side bubbles.
+
+------------------------------------------------------------
+USER MESSAGE FLOW
+------------------------------------------------------------
+
+User types:
+
+Example:
+
+Create LinkedIn banner for product launch.
+
+Display:
+
+User message bubble.
+
+------------------------------------------------------------
+AI RESPONSE FLOW
+------------------------------------------------------------
+
+Simulate AI typing.
+
+Show:
+
+"AI is generating..."
+
+Typing animation.
+
+Then display:
+
+AI response bubble.
+
+------------------------------------------------------------
+PART 8 — DEMO IMAGE GENERATION
+------------------------------------------------------------
+
+If prompt contains:
+
+image
+banner
+poster
+social
+
+System must:
+
+Generate demo placeholder image.
+
+Use:
+
+Predefined sample images.
+
+OR:
+
+Image generation API if available.
+
+------------------------------------------------------------
+DISPLAY GENERATED IMAGE
+------------------------------------------------------------
+
+Show image inside AI bubble.
+
+Include:
+
+Preview
+Asset title
+Download button
+
+------------------------------------------------------------
+SAVE IMAGE AUTOMATICALLY
+------------------------------------------------------------
+
+Save generated image into:
+
+Brand → Project → Project Assets → Images
+
+Store metadata:
+
+Asset Name
+Created Date
+Asset Type
+
+------------------------------------------------------------
+PART 9 — PROJECT ASSETS TAB
+------------------------------------------------------------
+
+Inside Project:
+
+Project Assets tab shows:
+
+All generated assets.
+
+Create folders:
+
+Images
+Videos
+Brochures
+Emails
+Reference Files
+
+Display:
+
+Grid layout.
+
+Each asset shows:
+
+Thumbnail
+Name
+Created Date
+Download button
+
+------------------------------------------------------------
+PART 10 — GLOBAL ANALYTICS PAGE
+------------------------------------------------------------
+
+Keep Analytics page global.
+
+Show:
+
+Project-level metrics.
+
+Examples:
+
+Assets Generated
+Projects Created
+Downloads
+
+Use placeholder charts.
+
+------------------------------------------------------------
+PART 11 — GLOBAL ACTIVITY PAGE
+------------------------------------------------------------
+
+Keep Activity page global.
+
+Display:
+
+All actions across system.
+
+Examples:
+
+Created Brand — Techpay
+Created Project — Q3 Launch
+Generated Image — Banner
+
+Each entry shows:
+
+Timestamp
+Brand Name
+Project Name
+
+------------------------------------------------------------
+PART 12 — GLOBAL SETTINGS PAGE
+------------------------------------------------------------
+
+Keep Settings global.
+
+Allow:
+
+Edit Brand Details
+Update Brand Logo
+Change Brand Colors
+Manage Preferences
+
+------------------------------------------------------------
+PART 13 — REQUIRE BRAND + PROJECT
+------------------------------------------------------------
+
+If:
+
+No Brand selected
+OR
+No Project selected
+
+Disable Campaign Builder input.
+
+Show:
+
+"Create a Brand and Project before generating content."
+
+Add button:
+
+Create Project
+
+------------------------------------------------------------
+PART 14 — FINAL DEMO WORKFLOW
+------------------------------------------------------------
+
+System must support:
+
+Step 1:
+
+Click "+ Create Brand"
+
+Enter:
+
+Brand: Techpay
+
+Upload Logo.
+
+Step 2:
+
+Create Project:
+
+Project: Q3 Launch
+
+Step 3:
+
+Open Campaign Builder.
+
+Step 4:
+
+Enter:
+
+Create LinkedIn banner for AI product launch.
+
+Step 5:
+
+AI generates image.
+
+Step 6:
+
+Image appears in chat.
+
+Step 7:
+
+Image saved automatically.
+
+Step 8:
+
+Open Project Assets → Images.
+
+Image is visible.
+
+------------------------------------------------------------
+FINAL GOAL
+------------------------------------------------------------
+
+System must behave like:
+
+Enterprise AI marketing platform.
+
+Workflow:
+
+Command Center → Create Brand → Create Project → Campaign Builder → Project Assets
+
+Global:
+
+Analytics
+Activity
+Settings
+
+Everything must feel:
+
+Interactive
+Structured
+Professional
+Chat-based
+Persistent
+Demo-ready

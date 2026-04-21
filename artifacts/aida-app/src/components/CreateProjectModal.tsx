@@ -1,214 +1,129 @@
-import { useState, useRef } from "react";
-import { X, Upload, Building2, ChevronDown } from "lucide-react";
-import { useProject } from "@/context/ProjectContext";
+import { useState } from "react";
+import { X } from "lucide-react";
+import { useBrand } from "@/context/BrandContext";
 
-const INDUSTRIES = ["Technology", "Healthcare", "Finance", "Retail", "Manufacturing", "Other"];
+const CHANNEL_OPTIONS = ["Social", "Email", "Website", "Ads"];
 
-type Props = { onClose: () => void };
+interface Props { brandId: string; onClose: () => void; }
 
-export default function CreateProjectModal({ onClose }: Props) {
-  const { createProject } = useProject();
-  const fileRef = useRef<HTMLInputElement>(null);
+export default function CreateProjectModal({ brandId, onClose }: Props) {
+  const { createProject } = useBrand();
 
-  const [form, setForm] = useState({
-    companyName: "",
-    name: "",
-    logo: null as string | null,
-    industry: "",
-    description: "",
-    targetAudience: "",
-    brandColor: "#6B4EFF",
-  });
-  const [errors, setErrors] = useState({ companyName: false, name: false, industry: false });
+  const [name, setName] = useState("");
+  const [objective, setObjective] = useState("");
+  const [targetAudience, setTargetAudience] = useState("");
+  const [channels, setChannels] = useState<string[]>([]);
+  const [startDate, setStartDate] = useState("");
+  const [endDate, setEndDate] = useState("");
+  const [errors, setErrors] = useState<Record<string, string>>({});
+  const [saving, setSaving] = useState(false);
 
-  const set = (k: keyof typeof form, v: string | null) =>
-    setForm((f) => ({ ...f, [k]: v }));
+  const toggleChannel = (ch: string) =>
+    setChannels((prev) => prev.includes(ch) ? prev.filter((c) => c !== ch) : [...prev, ch]);
 
-  const handleLogo = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0];
-    if (!file) return;
-    const reader = new FileReader();
-    reader.onload = (ev) => set("logo", ev.target?.result as string);
-    reader.readAsDataURL(file);
+  const validate = () => {
+    const errs: Record<string, string> = {};
+    if (!name.trim()) errs.name = "Project name is required.";
+    return errs;
   };
 
-  const handleSubmit = () => {
-    const newErrors = {
-      companyName: !form.companyName.trim(),
-      name: !form.name.trim(),
-      industry: !form.industry,
-    };
-    setErrors(newErrors);
-    if (Object.values(newErrors).some(Boolean)) return;
-
-    createProject({
-      companyName: form.companyName.trim(),
-      name: form.name.trim(),
-      logo: form.logo,
-      industry: form.industry,
-      description: form.description.trim(),
-      targetAudience: form.targetAudience.trim(),
-      brandColor: form.brandColor,
-    });
-    onClose();
+  const handleSave = () => {
+    const errs = validate();
+    if (Object.keys(errs).length) { setErrors(errs); return; }
+    setSaving(true);
+    setTimeout(() => {
+      createProject({ brandId, name: name.trim(), objective, targetAudience, channels, startDate, endDate });
+      setSaving(false);
+      onClose();
+    }, 500);
   };
 
   return (
-    <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-4"
-      style={{ background: "rgba(17,24,39,0.45)", backdropFilter: "blur(4px)" }}
-      onClick={(e) => { if (e.target === e.currentTarget) onClose(); }}
-    >
-      <div
-        className="bg-white rounded-2xl shadow-2xl w-full max-w-lg max-h-[90vh] overflow-y-auto aida-fade-slide"
-        style={{ boxShadow: "0 24px 64px rgba(107,78,255,0.18), 0 4px 16px rgba(0,0,0,0.08)" }}
-      >
-        {/* Header */}
-        <div className="flex items-center justify-between px-6 py-5 border-b border-[#E2E4EA]">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/30 backdrop-blur-sm">
+      <div className="bg-white rounded-2xl shadow-2xl w-full max-w-lg mx-4 flex flex-col overflow-hidden">
+        <div className="flex items-center justify-between px-6 py-4 border-b border-[#F5F6FA]">
           <div>
             <h2 className="text-base font-bold text-[#111827]">Create New Project</h2>
-            <p className="text-xs text-[#6B7280] mt-0.5">Set up your project workspace before generating assets.</p>
+            <p className="text-xs text-[#6B7280] mt-0.5">Define a project inside your brand workspace.</p>
           </div>
-          <button
-            onClick={onClose}
-            className="w-8 h-8 rounded-lg flex items-center justify-center text-[#9CA3AF] hover:bg-[#F5F6FA] hover:text-[#374151] transition-colors"
-          >
+          <button onClick={onClose} className="w-8 h-8 flex items-center justify-center rounded-lg text-[#9CA3AF] hover:bg-[#F5F6FA] hover:text-[#374151] transition-colors">
             <X className="w-4 h-4" />
           </button>
         </div>
 
-        <div className="px-6 py-5 space-y-4">
-          {/* Company Name */}
+        <div className="overflow-y-auto px-6 py-5 space-y-4 max-h-[70vh]">
           <div>
-            <label className="block text-xs font-semibold text-[#374151] mb-1.5">
-              Company Name <span className="text-red-400">*</span>
-            </label>
+            <label className="text-xs font-semibold text-[#374151] block mb-1.5">Project Name <span className="text-red-400">*</span></label>
             <input
-              value={form.companyName}
-              onChange={(e) => set("companyName", e.target.value)}
-              placeholder="Enter company name"
-              className={`w-full border rounded-xl px-3 py-2.5 text-sm text-[#111827] outline-none transition-colors ${errors.companyName ? "border-red-300 bg-red-50" : "border-[#E2E4EA] focus:border-[#6B4EFF] focus:ring-1 focus:ring-[#6B4EFF]"}`}
-              data-testid="input-company-name"
-            />
-            {errors.companyName && <p className="text-xs text-red-400 mt-1">Company name is required.</p>}
-          </div>
-
-          {/* Project Name */}
-          <div>
-            <label className="block text-xs font-semibold text-[#374151] mb-1.5">
-              Project Name <span className="text-red-400">*</span>
-            </label>
-            <input
-              value={form.name}
-              onChange={(e) => set("name", e.target.value)}
+              value={name} onChange={(e) => { setName(e.target.value); setErrors((p) => ({ ...p, name: "" })); }}
               placeholder="e.g. Q3 Product Launch"
-              className={`w-full border rounded-xl px-3 py-2.5 text-sm text-[#111827] outline-none transition-colors ${errors.name ? "border-red-300 bg-red-50" : "border-[#E2E4EA] focus:border-[#6B4EFF] focus:ring-1 focus:ring-[#6B4EFF]"}`}
-              data-testid="input-project-name"
+              className="w-full border border-[#E2E4EA] rounded-xl px-3 py-2.5 text-sm text-[#111827] placeholder:text-[#C4C9D4] focus:outline-none focus:border-[#6B4EFF] focus:ring-1 focus:ring-[#6B4EFF]/20 transition-all"
             />
-            {errors.name && <p className="text-xs text-red-400 mt-1">Project name is required.</p>}
+            {errors.name && <p className="text-xs text-red-500 mt-1">{errors.name}</p>}
           </div>
 
-          {/* Logo Upload */}
           <div>
-            <label className="block text-xs font-semibold text-[#374151] mb-1.5">Company Logo</label>
-            <div
-              className="border-2 border-dashed border-[#E2E4EA] rounded-xl p-4 flex items-center gap-4 hover:border-[#6B4EFF]/40 hover:bg-[#EEE9FF]/20 transition-all cursor-pointer"
-              onClick={() => fileRef.current?.click()}
-            >
-              {form.logo ? (
-                <img src={form.logo} alt="Logo preview" className="w-12 h-12 object-contain rounded-lg border border-[#E2E4EA]" />
-              ) : (
-                <div className="w-12 h-12 bg-[#EEE9FF] rounded-xl flex items-center justify-center flex-shrink-0">
-                  <Building2 className="w-5 h-5 text-[#6B4EFF]" />
-                </div>
-              )}
-              <div>
-                <p className="text-sm font-semibold text-[#374151]">
-                  {form.logo ? "Logo uploaded" : "Upload logo"}
-                </p>
-                <p className="text-xs text-[#9CA3AF]">PNG or JPG · max 2MB</p>
-              </div>
-              <Upload className="w-4 h-4 text-[#9CA3AF] ml-auto" />
-            </div>
-            <input ref={fileRef} type="file" accept="image/*" className="hidden" onChange={handleLogo} data-testid="input-logo-upload" />
-          </div>
-
-          {/* Industry */}
-          <div>
-            <label className="block text-xs font-semibold text-[#374151] mb-1.5">
-              Industry <span className="text-red-400">*</span>
-            </label>
-            <div className="relative">
-              <select
-                value={form.industry}
-                onChange={(e) => set("industry", e.target.value)}
-                className={`w-full border rounded-xl px-3 py-2.5 text-sm outline-none appearance-none transition-colors bg-white ${errors.industry ? "border-red-300 bg-red-50 text-red-400" : `border-[#E2E4EA] focus:border-[#6B4EFF] focus:ring-1 focus:ring-[#6B4EFF] ${!form.industry ? "text-[#9CA3AF]" : "text-[#111827]"}`}`}
-                data-testid="select-industry"
-              >
-                <option value="">Select industry</option>
-                {INDUSTRIES.map((i) => <option key={i} value={i}>{i}</option>)}
-              </select>
-              <ChevronDown className="absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 text-[#9CA3AF] pointer-events-none" />
-            </div>
-            {errors.industry && <p className="text-xs text-red-400 mt-1">Please select an industry.</p>}
-          </div>
-
-          {/* Description */}
-          <div>
-            <label className="block text-xs font-semibold text-[#374151] mb-1.5">Company Description</label>
+            <label className="text-xs font-semibold text-[#374151] block mb-1.5">Project Objective</label>
             <textarea
-              value={form.description}
-              onChange={(e) => set("description", e.target.value)}
-              placeholder="e.g. AI-driven cybersecurity platform for enterprise teams."
-              rows={2}
-              className="w-full border border-[#E2E4EA] rounded-xl px-3 py-2.5 text-sm text-[#111827] outline-none focus:border-[#6B4EFF] focus:ring-1 focus:ring-[#6B4EFF] transition-colors resize-none"
-              data-testid="input-description"
+              value={objective} onChange={(e) => setObjective(e.target.value)}
+              placeholder="e.g. Launch new AI product to enterprise market."
+              rows={3}
+              className="w-full border border-[#E2E4EA] rounded-xl px-3 py-2.5 text-sm text-[#111827] placeholder:text-[#C4C9D4] focus:outline-none focus:border-[#6B4EFF] focus:ring-1 focus:ring-[#6B4EFF]/20 transition-all resize-none"
             />
           </div>
 
-          {/* Target Audience */}
           <div>
-            <label className="block text-xs font-semibold text-[#374151] mb-1.5">Target Audience</label>
+            <label className="text-xs font-semibold text-[#374151] block mb-1.5">Target Audience</label>
             <input
-              value={form.targetAudience}
-              onChange={(e) => set("targetAudience", e.target.value)}
-              placeholder="e.g. Enterprise IT Teams"
-              className="w-full border border-[#E2E4EA] rounded-xl px-3 py-2.5 text-sm text-[#111827] outline-none focus:border-[#6B4EFF] focus:ring-1 focus:ring-[#6B4EFF] transition-colors"
-              data-testid="input-target-audience"
+              value={targetAudience} onChange={(e) => setTargetAudience(e.target.value)}
+              placeholder="e.g. Enterprise Marketing Teams"
+              className="w-full border border-[#E2E4EA] rounded-xl px-3 py-2.5 text-sm text-[#111827] placeholder:text-[#C4C9D4] focus:outline-none focus:border-[#6B4EFF] focus:ring-1 focus:ring-[#6B4EFF]/20 transition-all"
             />
           </div>
 
-          {/* Brand Color */}
           <div>
-            <label className="block text-xs font-semibold text-[#374151] mb-1.5">Brand Color</label>
-            <div className="flex items-center gap-3">
-              <input
-                type="color"
-                value={form.brandColor}
-                onChange={(e) => set("brandColor", e.target.value)}
-                className="w-10 h-10 rounded-lg border border-[#E2E4EA] cursor-pointer p-0.5"
-                data-testid="input-brand-color"
-              />
-              <span className="text-sm font-mono text-[#374151] font-medium">{form.brandColor}</span>
-              <span className="text-xs text-[#9CA3AF]">Your primary brand colour</span>
+            <label className="text-xs font-semibold text-[#374151] block mb-2">Channels</label>
+            <div className="flex flex-wrap gap-2">
+              {CHANNEL_OPTIONS.map((ch) => {
+                const active = channels.includes(ch);
+                return (
+                  <button
+                    key={ch} type="button" onClick={() => toggleChannel(ch)}
+                    className="text-xs font-semibold px-3 py-1.5 rounded-full border transition-all"
+                    style={active ? { background: "#EEE9FF", color: "#6B4EFF", borderColor: "rgba(107,78,255,0.3)" } : { background: "#F5F6FA", color: "#6B7280", borderColor: "#E2E4EA" }}
+                  >
+                    {ch}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
+          <div className="grid grid-cols-2 gap-4">
+            <div>
+              <label className="text-xs font-semibold text-[#374151] block mb-1.5">Start Date</label>
+              <input type="date" value={startDate} onChange={(e) => setStartDate(e.target.value)}
+                className="w-full border border-[#E2E4EA] rounded-xl px-3 py-2.5 text-sm text-[#111827] focus:outline-none focus:border-[#6B4EFF] transition-all" />
+            </div>
+            <div>
+              <label className="text-xs font-semibold text-[#374151] block mb-1.5">End Date</label>
+              <input type="date" value={endDate} onChange={(e) => setEndDate(e.target.value)}
+                className="w-full border border-[#E2E4EA] rounded-xl px-3 py-2.5 text-sm text-[#111827] focus:outline-none focus:border-[#6B4EFF] transition-all" />
             </div>
           </div>
         </div>
 
-        {/* Footer */}
-        <div className="px-6 py-4 border-t border-[#F5F6FA] flex gap-3 justify-end">
-          <button
-            onClick={onClose}
-            className="px-4 py-2 rounded-xl text-sm font-semibold text-[#374151] border border-[#E2E4EA] hover:bg-[#F5F6FA] transition-colors"
-          >
+        <div className="flex items-center justify-end gap-3 px-6 py-4 border-t border-[#F5F6FA]">
+          <button onClick={onClose} className="px-4 py-2 text-sm font-semibold text-[#6B7280] hover:text-[#374151] transition-colors rounded-xl hover:bg-[#F5F6FA]">
             Cancel
           </button>
           <button
-            onClick={handleSubmit}
-            className="px-5 py-2 rounded-xl text-sm font-semibold bg-[#6B4EFF] text-white hover:bg-[#5a3de8] transition-all duration-150 hover:shadow-[0_4px_14px_rgba(107,78,255,0.4)]"
-            data-testid="button-create-project-submit"
+            onClick={handleSave} disabled={saving}
+            className="flex items-center gap-2 bg-[#6B4EFF] text-white text-sm font-semibold px-5 py-2.5 rounded-xl hover:bg-[#5a3de8] transition-all disabled:opacity-60 hover:shadow-[0_4px_14px_rgba(107,78,255,.4)]"
           >
-            Create Project
+            {saving ? (
+              <span className="flex items-center gap-2"><span className="w-3.5 h-3.5 border-2 border-white/30 border-t-white rounded-full animate-spin" />Creating...</span>
+            ) : "Create Project"}
           </button>
         </div>
       </div>
