@@ -49,7 +49,7 @@ function aiResponse(prompt: string, brandName: string, projectName: string): str
 interface Props { projectId: string; }
 
 export default function CampaignBuilder({ projectId }: Props) {
-  const { addMessage, addAsset, getProjectMessages, activeBrand, activeProject } = useBrand();
+  const { addMessage, addAsset, getProjectMessages, activeBrand, activeProject, addCampaign, updateCampaign, completeCampaign } = useBrand();
   const msgs = getProjectMessages(projectId);
   const [input, setInput] = useState("");
   const [generating, setGenerating] = useState(false);
@@ -65,16 +65,36 @@ export default function CampaignBuilder({ projectId }: Props) {
     setInput("");
 
     const now = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
-
     addMessage(projectId, { role: "user", content: text, timestamp: now });
     setGenerating(true);
 
-    await new Promise((r) => setTimeout(r, 1800 + Math.random() * 800));
+    const assetName = text.slice(0, 50) + (text.length > 50 ? "..." : "");
+    const campaignId = addCampaign({
+      name: assetName,
+      brandId: activeBrand?.id ?? "",
+      brandName: activeBrand?.name ?? "Brand",
+      projectId,
+      projectName: activeProject?.name ?? "Project",
+      status: "generating",
+      progress: 0,
+      startedAt: now,
+    });
+
+    const totalMs = 1800 + Math.random() * 800;
+    const steps = [
+      { pct: 20, status: "generating" as const, delay: totalMs * 0.2 },
+      { pct: 55, status: "processing" as const, delay: totalMs * 0.5 },
+      { pct: 85, status: "processing" as const, delay: totalMs * 0.8 },
+    ];
+    for (const step of steps) {
+      await new Promise((r) => setTimeout(r, step.delay - (steps.indexOf(step) > 0 ? steps[steps.indexOf(step) - 1].delay : 0)));
+      updateCampaign(campaignId, { status: step.status, progress: step.pct });
+    }
+    await new Promise((r) => setTimeout(r, totalMs * 0.2));
 
     const isVisual = detectVisual(text);
     const imageUrl = isVisual ? pickImage(text) : undefined;
     const assetType = detectAssetType(text);
-    const assetName = text.slice(0, 50) + (text.length > 50 ? "..." : "");
     const content = aiResponse(text, activeBrand?.name ?? "Brand", activeProject?.name ?? "Project");
 
     addMessage(projectId, { role: "ai", content, imageUrl, assetName, assetType, timestamp: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }) });
@@ -82,6 +102,7 @@ export default function CampaignBuilder({ projectId }: Props) {
     const folder = isVisual ? "Images" : assetType === "EMAIL" ? "Emails" : assetType === "BROCHURE" ? "Brochures" : "Images";
     addAsset({ brandId: activeBrand!.id, projectId, name: assetName, type: assetType, prompt: text, imageUrl, folder });
 
+    completeCampaign(campaignId);
     setGenerating(false);
   };
 

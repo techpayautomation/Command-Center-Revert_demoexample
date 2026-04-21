@@ -11,6 +11,7 @@ import Solutions from "@/pages/Solutions";
 import Pricing from "@/pages/Pricing";
 import Resources from "@/pages/Resources";
 import CommandCenter from "@/pages/CommandCenter";
+import BrandsPage from "@/pages/BrandsPage";
 import AnalyticsPage from "@/pages/AnalyticsPage";
 import ActivityPage from "@/pages/ActivityPage";
 import SettingsPage from "@/pages/SettingsPage";
@@ -28,6 +29,7 @@ function Router() {
       <Route path="/pricing" component={Pricing} />
       <Route path="/resources" component={Resources} />
       <Route path="/dashboard" component={CommandCenter} />
+      <Route path="/brands" component={BrandsPage} />
       <Route path="/analytics" component={AnalyticsPage} />
       <Route path="/activity" component={ActivityPage} />
       <Route path="/settings" component={SettingsPage} />

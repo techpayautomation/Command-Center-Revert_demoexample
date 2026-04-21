@@ -18,6 +18,7 @@ export type Brand = {
   industry: string;
   description: string;
   brandColor: string;
+  secondaryColor: string;
   websiteUrl: string;
   createdAt: string;
   libraryFiles: LibraryFile[];
@@ -57,6 +58,18 @@ export type ChatMessage = {
   timestamp: string;
 };
 
+export type ActiveCampaign = {
+  id: string;
+  name: string;
+  brandId: string;
+  brandName: string;
+  projectId: string;
+  projectName: string;
+  status: "generating" | "processing" | "completed";
+  progress: number;
+  startedAt: string;
+};
+
 export type ActivityLog = {
   id: string;
   text: string;
@@ -74,10 +87,12 @@ type BrandContextType = {
   assets: Asset[];
   messages: Record<string, ChatMessage[]>;
   activity: ActivityLog[];
+  activeCampaigns: ActiveCampaign[];
   activeBrand: Brand | null;
   activeProject: Project | null;
   brandProjects: Project[];
   createBrand: (data: Omit<Brand, "id" | "createdAt" | "libraryFiles">) => Brand;
+  updateBrand: (id: string, data: Partial<Omit<Brand, "id" | "createdAt" | "libraryFiles">>) => void;
   setActiveBrandId: (id: string | null) => void;
   createProject: (data: Omit<Project, "id" | "createdAt">) => Project;
   setActiveProjectId: (id: string | null) => void;
@@ -85,8 +100,12 @@ type BrandContextType = {
   addMessage: (projectId: string, msg: Omit<ChatMessage, "id">) => void;
   addLibraryFile: (brandId: string, file: Omit<LibraryFile, "id" | "uploadedAt">) => void;
   addActivity: (log: Omit<ActivityLog, "id">) => void;
+  addCampaign: (campaign: Omit<ActiveCampaign, "id">) => string;
+  updateCampaign: (id: string, update: Partial<ActiveCampaign>) => void;
+  completeCampaign: (id: string) => void;
   getProjectAssets: (projectId: string) => Asset[];
   getProjectMessages: (projectId: string) => ChatMessage[];
+  getBrandProjects: (brandId: string) => Project[];
 };
 
 const Ctx = createContext<BrandContextType>(null!);
@@ -105,6 +124,7 @@ export function BrandProvider({ children }: { children: ReactNode }) {
   const [assets, setAssets] = useState<Asset[]>([]);
   const [messages, setMessages] = useState<Record<string, ChatMessage[]>>({});
   const [activity, setActivity] = useState<ActivityLog[]>([]);
+  const [activeCampaigns, setActiveCampaigns] = useState<ActiveCampaign[]>([]);
 
   const activeBrand = brands.find((b) => b.id === activeBrandId) ?? null;
   const activeProject = projects.find((p) => p.id === activeProjectId) ?? null;
@@ -123,6 +143,23 @@ export function BrandProvider({ children }: { children: ReactNode }) {
     setActiveBrandId(brand.id);
     log({ text: `Brand "${brand.name}" created`, brandName: brand.name, type: "BRAND", time: "Just now" });
     return brand;
+  };
+
+  const updateBrand = (id: string, data: Partial<Omit<Brand, "id" | "createdAt" | "libraryFiles">>) => {
+    setBrands((prev) => prev.map((b) => {
+      if (b.id !== id) return b;
+      const updated = { ...b, ...data };
+      // If logo changed, update library logos folder
+      if (data.logo !== undefined && data.logo !== b.logo) {
+        const otherFiles = updated.libraryFiles.filter((f) => f.folder !== "Logos");
+        const newLogoFile: LibraryFile[] = data.logo
+          ? [{ id: uid(), name: `${updated.name} Logo`, folder: "Logos", url: data.logo, uploadedAt: nowLabel(), fileType: "image" }]
+          : [];
+        updated.libraryFiles = [...otherFiles, ...newLogoFile];
+      }
+      return updated;
+    }));
+    log({ text: `Brand updated`, brandName: brands.find((b) => b.id === id)?.name, type: "BRAND", time: "Just now" });
   };
 
   const createProject = (data: Omit<Project, "id" | "createdAt">) => {
@@ -156,16 +193,36 @@ export function BrandProvider({ children }: { children: ReactNode }) {
   };
 
   const addActivity = (entry: Omit<ActivityLog, "id">) => log(entry);
+
+  const addCampaign = (campaign: Omit<ActiveCampaign, "id">) => {
+    const id = uid();
+    setActiveCampaigns((prev) => [{ ...campaign, id }, ...prev]);
+    return id;
+  };
+
+  const updateCampaign = (id: string, update: Partial<ActiveCampaign>) => {
+    setActiveCampaigns((prev) => prev.map((c) => c.id === id ? { ...c, ...update } : c));
+  };
+
+  const completeCampaign = (id: string) => {
+    setActiveCampaigns((prev) => prev.map((c) => c.id === id ? { ...c, status: "completed", progress: 100 } : c));
+    setTimeout(() => {
+      setActiveCampaigns((prev) => prev.filter((c) => c.id !== id));
+    }, 4000);
+  };
+
   const getProjectAssets = (pid: string) => assets.filter((a) => a.projectId === pid);
   const getProjectMessages = (pid: string) => messages[pid] ?? [];
+  const getBrandProjects = (brandId: string) => projects.filter((p) => p.brandId === brandId);
 
   return (
     <Ctx.Provider value={{
-      brands, activeBrandId, projects, activeProjectId, assets, messages, activity,
+      brands, activeBrandId, projects, activeProjectId, assets, messages, activity, activeCampaigns,
       activeBrand, activeProject, brandProjects,
-      createBrand, setActiveBrandId, createProject, setActiveProjectId,
+      createBrand, updateBrand, setActiveBrandId, createProject, setActiveProjectId,
       addAsset, addMessage, addLibraryFile, addActivity,
-      getProjectAssets, getProjectMessages,
+      addCampaign, updateCampaign, completeCampaign,
+      getProjectAssets, getProjectMessages, getBrandProjects,
     }}>
       {children}
     </Ctx.Provider>

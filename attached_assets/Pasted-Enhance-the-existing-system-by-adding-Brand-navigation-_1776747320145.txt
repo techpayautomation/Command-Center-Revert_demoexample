@@ -1,0 +1,326 @@
+Enhance the existing system by adding Brand navigation in the sidebar,
+Brand Management inside Settings, and Active Campaign monitoring
+inside the Activity page.
+
+Do NOT remove existing functionality.
+
+Only enhance navigation and management features.
+
+------------------------------------------------------------
+PART 1 — ADD BRANDS TO SIDEBAR
+------------------------------------------------------------
+
+Add a new sidebar section:
+
+🏢 Brands
+
+Place it:
+
+Below Command Center icon.
+
+------------------------------------------------------------
+BRANDS SIDEBAR PAGE
+------------------------------------------------------------
+
+When clicking:
+
+Brands
+
+Open:
+
+Brands Overview Page.
+
+Page Title:
+
+All Brands
+
+Top-right button:
+
++ Create Brand
+
+Display:
+
+List of all created brands.
+
+Each brand card shows:
+
+Brand Logo  
+Brand Name  
+Industry  
+Number of Projects  
+
+Buttons:
+
+Open Brand  
+Edit Brand  
+
+Allow:
+
+Clicking brand → Opens Brand Workspace.
+
+------------------------------------------------------------
+BRAND QUICK SWITCHER
+------------------------------------------------------------
+
+Inside sidebar:
+
+Under "Brands":
+
+Show list of brand names.
+
+Example:
+
+🏢 Techpay  
+🏢 NovaAI  
+🏢 FinEdge  
+
+Clicking brand switches workspace.
+
+Highlight:
+
+Active Brand.
+
+------------------------------------------------------------
+PART 2 — ENHANCE SETTINGS PAGE
+------------------------------------------------------------
+
+Add new section inside Settings:
+
+Brand Management
+
+Page title:
+
+Settings → Brand Management
+
+------------------------------------------------------------
+BRAND MANAGEMENT FEATURES
+------------------------------------------------------------
+
+Display:
+
+List of all brands.
+
+Each brand shows:
+
+Logo  
+Brand Name  
+Industry  
+Website  
+
+Add:
+
+Edit button.
+
+------------------------------------------------------------
+EDIT BRAND MODAL
+------------------------------------------------------------
+
+Fields:
+
+Brand Name  
+Industry  
+Brand Description  
+Website URL  
+
+Upload:
+
+New Logo
+
+Color Picker:
+
+Update Brand Colors
+
+Buttons:
+
+Save Changes  
+Cancel  
+
+When saved:
+
+Update brand instantly.
+
+Also update:
+
+Brand Library logo.
+
+------------------------------------------------------------
+BRAND COLOR MANAGEMENT
+------------------------------------------------------------
+
+Inside Brand Management:
+
+Allow:
+
+Primary Color  
+Secondary Color  
+
+Apply colors across:
+
+Campaign Builder  
+Brand UI  
+Generated previews
+
+------------------------------------------------------------
+PART 3 — ENHANCE ACTIVITY PAGE
+------------------------------------------------------------
+
+Upgrade Activity page into:
+
+System Activity + Active Campaign Monitor.
+
+Create two tabs:
+
+1. Activity Log  
+2. Active Campaigns  
+
+------------------------------------------------------------
+TAB 1 — ACTIVITY LOG
+------------------------------------------------------------
+
+Display:
+
+Historical actions.
+
+Examples:
+
+Created Brand — Techpay  
+Created Project — Image creation  
+Generated Image — LinkedIn Banner  
+
+Each entry shows:
+
+Timestamp  
+Brand Name  
+Project Name  
+Action Type  
+
+------------------------------------------------------------
+TAB 2 — ACTIVE CAMPAIGNS
+------------------------------------------------------------
+
+Show:
+
+Currently running AI tasks.
+
+Examples:
+
+Generating LinkedIn Banner  
+Creating Brochure  
+Processing Social Media Images  
+
+Display cards showing:
+
+Campaign Name  
+Project Name  
+Brand Name  
+
+Status indicators:
+
+🟡 Generating  
+🟢 Completed  
+🔵 Processing  
+
+Show:
+
+Progress bar animation.
+
+------------------------------------------------------------
+LIVE AI ACTIVITY MONITOR
+------------------------------------------------------------
+
+When AI is generating:
+
+Show:
+
+Live updates.
+
+Example:
+
+Generating image...
+Processing prompt...
+Saving file...
+
+Once complete:
+
+Move entry into:
+
+Activity Log.
+
+------------------------------------------------------------
+PART 4 — ADD ACTIVE CAMPAIGN PANEL (OPTIONAL)
+------------------------------------------------------------
+
+Inside Command Center:
+
+Add small widget:
+
+Active AI Activity.
+
+Show:
+
+Latest running task.
+
+Example:
+
+AI Generating:
+
+LinkedIn Banner  
+Project: Image Creation  
+
+Animated indicator:
+
+Spinning dots.
+
+------------------------------------------------------------
+PART 5 — IMPROVE BRAND NAVIGATION FLOW
+------------------------------------------------------------
+
+After creating Brand:
+
+Automatically:
+
+Add to sidebar.
+
+Allow:
+
+Switching brands instantly.
+
+Update:
+
+Projects list based on selected brand.
+
+------------------------------------------------------------
+PART 6 — KEEP EXISTING STRUCTURE
+------------------------------------------------------------
+
+Do NOT remove:
+
+Brand Library  
+Projects  
+Campaign Builder  
+Project Assets  
+
+These must continue working.
+
+------------------------------------------------------------
+PART 7 — FINAL USER EXPERIENCE GOAL
+------------------------------------------------------------
+
+The system should now support:
+
+✔ Sidebar brand navigation  
+✔ Central brand editing  
+✔ Live campaign monitoring  
+✔ Activity history tracking  
+
+Workflow:
+
+Select Brand → Open Project → Generate Campaign → Track Activity
+
+The UI must feel:
+
+Professional  
+Structured  
+Responsive  
+Enterprise-grade  
+Interactive  
