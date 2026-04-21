@@ -1,17 +1,18 @@
 import { Link, useLocation } from "wouter";
 import {
-  LayoutDashboard, FileText, Image, BookOpen, BarChart3, Settings,
+  LayoutDashboard, FileText, Image, BookOpen, BarChart3, Settings, FolderKanban,
 } from "lucide-react";
 import { useUser, getInitials } from "@/context/UserContext";
 import logoPath from "/aida-logo.png";
 
 const sidebarItems = [
   { icon: LayoutDashboard, label: "Dashboard", href: "/dashboard" },
-  { icon: FileText, label: "Campaigns", href: "/campaigns" },
-  { icon: Image, label: "Assets", href: "/assets" },
-  { icon: BookOpen, label: "Library", href: "/library" },
-  { icon: BarChart3, label: "Analytics", href: "/analytics" },
-  { icon: Settings, label: "Settings", href: "/settings" },
+  { icon: FolderKanban,   label: "Projects",   href: "/projects" },
+  { icon: FileText,       label: "Campaigns",  href: "/campaigns" },
+  { icon: Image,          label: "Assets",     href: "/assets" },
+  { icon: BookOpen,       label: "Library",    href: "/library" },
+  { icon: BarChart3,      label: "Analytics",  href: "/analytics" },
+  { icon: Settings,       label: "Settings",   href: "/settings" },
 ];
 
 export default function DashboardLayout({ children, title }: { children: React.ReactNode; title: string }) {

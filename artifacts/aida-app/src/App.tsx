@@ -16,6 +16,7 @@ import AssetsPage from "@/pages/AssetsPage";
 import LibraryPage from "@/pages/LibraryPage";
 import AnalyticsPage from "@/pages/AnalyticsPage";
 import SettingsPage from "@/pages/SettingsPage";
+import ProjectsPage from "@/pages/ProjectsPage";
 import Login from "@/pages/Login";
 import Signup from "@/pages/Signup";
 
@@ -34,6 +35,7 @@ function Router() {
       <Route path="/assets" component={AssetsPage} />
       <Route path="/library" component={LibraryPage} />
       <Route path="/analytics" component={AnalyticsPage} />
+      <Route path="/projects" component={ProjectsPage} />
       <Route path="/settings" component={SettingsPage} />
       <Route path="/login" component={Login} />
       <Route path="/signup" component={Signup} />
