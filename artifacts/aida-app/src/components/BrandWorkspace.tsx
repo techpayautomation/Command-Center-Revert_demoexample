@@ -1,20 +1,62 @@
 import { useState } from "react";
-import { Plus, Library, FolderKanban, Building2, ExternalLink, ChevronRight } from "lucide-react";
+import { Plus, Library, FolderKanban, Building2, ExternalLink } from "lucide-react";
 import { useBrand, Brand, Project } from "@/context/BrandContext";
 import BrandLibraryTab from "./BrandLibraryTab";
 import ProjectWorkspace from "./ProjectWorkspace";
 import CreateProjectModal from "./CreateProjectModal";
+import CapabilityGrid, { Capability } from "./CapabilityGrid";
+import CapabilityIframe from "./CapabilityIframe";
 
 type Tab = "projects" | "library";
+type ProjectView = "grid" | "iframe" | "workspace";
 
 interface Props { brand: Brand; }
 
 export default function BrandWorkspace({ brand }: Props) {
-  const { brandProjects, activeProjectId, setActiveProjectId, getProjectAssets } = useBrand();
+  const { brandProjects, activeProjectId, setActiveProjectId, getProjectAssets, createProject } = useBrand();
   const [tab, setTab] = useState<Tab>("projects");
   const [showCreateProject, setShowCreateProject] = useState(false);
+  const [projectView, setProjectView] = useState<ProjectView>("grid");
+  const [activeCapability, setActiveCapability] = useState<Capability | null>(null);
 
   const activeProject = brandProjects.find((p) => p.id === activeProjectId) ?? null;
+
+  const handleCapabilitySelect = (capability: Capability) => {
+    const project = createProject({
+      brandId: brand.id,
+      name: capability.projectName,
+      objective: capability.description,
+      targetAudience: "",
+      channels: [],
+      startDate: "",
+      endDate: "",
+    });
+    setActiveCapability(capability);
+    setProjectView("iframe");
+  };
+
+  const handleSelectProject = (id: string) => {
+    setActiveProjectId(id);
+    setProjectView("workspace");
+    setActiveCapability(null);
+  };
+
+  const handleIframeBack = () => {
+    setProjectView("grid");
+    setActiveCapability(null);
+    setActiveProjectId(null);
+  };
+
+  const handleIframeClose = () => {
+    setProjectView(brandProjects.length > 0 ? "grid" : "grid");
+    setActiveCapability(null);
+  };
+
+  const mainView: ProjectView = activeProject && projectView === "workspace"
+    ? "workspace"
+    : projectView === "iframe" && activeCapability
+    ? "iframe"
+    : "grid";
 
   return (
     <>
@@ -23,7 +65,7 @@ export default function BrandWorkspace({ brand }: Props) {
       )}
 
       <div className="flex flex-col h-full">
-        {/* Brand header bar */}
+        {/* Brand header */}
         <div className="flex-shrink-0 bg-white rounded-2xl border border-[#E2E4EA] px-5 py-3.5 mb-4 flex items-center justify-between shadow-sm">
           <div className="flex items-center gap-3">
             {brand.logo ? (
@@ -81,61 +123,62 @@ export default function BrandWorkspace({ brand }: Props) {
             </div>
           ) : (
             <div className="flex gap-4 h-full">
-              {/* Projects sidebar */}
-              <div className="w-56 flex-shrink-0 flex flex-col gap-2">
-                <button
-                  onClick={() => setShowCreateProject(true)}
-                  className="flex items-center gap-2 w-full bg-[#6B4EFF] text-white text-xs font-semibold px-4 py-2.5 rounded-xl hover:bg-[#5a3de8] transition-all hover:shadow-[0_4px_14px_rgba(107,78,255,.35)]"
-                >
-                  <Plus className="w-4 h-4" />
-                  Create Project
-                </button>
+              {/* Projects sidebar — hide when viewing iframe full-width */}
+              {mainView !== "iframe" && (
+                <div className="w-52 flex-shrink-0 flex flex-col gap-2">
+                  <button
+                    onClick={() => setShowCreateProject(true)}
+                    className="flex items-center gap-2 w-full bg-[#6B4EFF] text-white text-xs font-semibold px-4 py-2.5 rounded-xl hover:bg-[#5a3de8] transition-all hover:shadow-[0_4px_14px_rgba(107,78,255,.35)]"
+                  >
+                    <Plus className="w-4 h-4" />
+                    Create Project
+                  </button>
 
-                {brandProjects.length === 0 ? (
-                  <div className="bg-white rounded-2xl border border-dashed border-[#E2E4EA] p-4 text-center flex-1 flex flex-col items-center justify-center gap-2">
-                    <FolderKanban className="w-7 h-7 text-[#C4C9D4]" />
-                    <p className="text-xs text-[#9CA3AF] leading-relaxed">No projects yet. Create your first to start building campaigns.</p>
-                  </div>
-                ) : (
-                  <div className="flex flex-col gap-1.5 overflow-y-auto">
-                    {brandProjects.map((p) => (
-                      <ProjectListItem
-                        key={p.id}
-                        project={p}
-                        isActive={p.id === activeProjectId}
-                        assetCount={getProjectAssets(p.id).length}
-                        onClick={() => setActiveProjectId(p.id)}
-                      />
-                    ))}
+                  {brandProjects.length === 0 ? (
+                    <div className="bg-white rounded-2xl border border-dashed border-[#E2E4EA] p-4 text-center flex-1 flex flex-col items-center justify-center gap-2">
+                      <FolderKanban className="w-6 h-6 text-[#C4C9D4]" />
+                      <p className="text-[11px] text-[#9CA3AF] leading-relaxed">Click a capability to create a project and begin.</p>
+                    </div>
+                  ) : (
+                    <div className="flex flex-col gap-1.5 overflow-y-auto flex-1">
+                      {brandProjects.map((p) => (
+                        <ProjectListItem
+                          key={p.id}
+                          project={p}
+                          isActive={p.id === activeProjectId && mainView === "workspace"}
+                          assetCount={getProjectAssets(p.id).length}
+                          onClick={() => handleSelectProject(p.id)}
+                        />
+                      ))}
+                    </div>
+                  )}
+                </div>
+              )}
+
+              {/* Main content area */}
+              <div className="flex-1 min-w-0 h-full relative">
+                {mainView === "grid" && (
+                  <div className="h-full bg-white rounded-2xl border border-[#E2E4EA] overflow-hidden shadow-sm page-enter">
+                    <CapabilityGrid onSelect={handleCapabilitySelect} />
                   </div>
                 )}
-              </div>
 
-              {/* Project workspace */}
-              <div className="flex-1 min-w-0 h-full">
-                {activeProject ? (
-                  <ProjectWorkspace project={activeProject} />
-                ) : (
-                  <div className="h-full bg-white rounded-2xl border border-[#E2E4EA] flex flex-col items-center justify-center p-8 text-center shadow-sm">
-                    <div className="w-16 h-16 rounded-2xl bg-[#EEE9FF] flex items-center justify-center mb-4">
-                      <FolderKanban className="w-7 h-7 text-[#6B4EFF]" />
-                    </div>
-                    <h3 className="text-sm font-bold text-[#111827] mb-1">Select a project</h3>
-                    <p className="text-xs text-[#6B7280] max-w-xs">
-                      {brandProjects.length === 0
-                        ? "Create a project to start generating campaign content."
-                        : "Select a project from the list to open its workspace."}
-                    </p>
-                    {brandProjects.length === 0 && (
-                      <button
-                        onClick={() => setShowCreateProject(true)}
-                        className="mt-4 flex items-center gap-2 text-xs font-semibold text-white bg-[#6B4EFF] px-4 py-2.5 rounded-xl hover:bg-[#5a3de8] transition-all"
-                      >
-                        <Plus className="w-3.5 h-3.5" />
-                        Create First Project
-                      </button>
-                    )}
+                {mainView === "iframe" && activeCapability && (
+                  <div className="h-full page-enter">
+                    <CapabilityIframe
+                      capability={activeCapability}
+                      brandName={brand.name}
+                      brandLogo={brand.logo}
+                      brandColor={brand.brandColor}
+                      projectName={activeCapability.projectName}
+                      onBack={handleIframeBack}
+                      onClose={handleIframeClose}
+                    />
                   </div>
+                )}
+
+                {mainView === "workspace" && activeProject && (
+                  <ProjectWorkspace project={activeProject} />
                 )}
               </div>
             </div>

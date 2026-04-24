@@ -1,0 +1,456 @@
+Enhance the Brand workspace experience by replacing the
+"Create First Project" empty screen with 9 interactive capability blocks.
+
+These blocks represent marketing capability modules.
+
+Each block must be clickable.
+
+Clicking a block must open an iframe tool workspace.
+
+Do NOT remove existing:
+
+Brand Library  
+Projects  
+Campaign Builder  
+Project Assets  
+Analytics  
+Activity  
+Settings  
+
+Only enhance the initial project selection experience.
+
+------------------------------------------------------------
+PART 1 — REPLACE EMPTY PROJECT SCREEN
+------------------------------------------------------------
+
+Current state:
+
+When no project exists:
+
+System shows:
+
+"Create First Project"
+
+Replace this behavior.
+
+Instead:
+
+Display:
+
+9 capability blocks.
+
+These blocks act as project starters.
+
+------------------------------------------------------------
+PART 2 — CREATE CAPABILITY BLOCK GRID
+------------------------------------------------------------
+
+Create a grid layout.
+
+Grid:
+
+3 columns × 3 rows.
+
+Total:
+
+9 blocks.
+
+Use modern dark gradient styling similar to reference image.
+
+------------------------------------------------------------
+CAPABILITY BLOCKS LIST
+------------------------------------------------------------
+
+Block 1:
+
+Title:
+
+Video
+
+Description:
+
+Explainers, customer stories, social cut-downs.
+
+Footer:
+
+own brief • own SLA • own ROI
+
+------------------------------------------------------------
+
+Block 2:
+
+Title:
+
+Social
+
+Description:
+
+Paid + organic programs across LinkedIn, X, YouTube.
+
+Footer:
+
+own brief • own SLA • own ROI
+
+------------------------------------------------------------
+
+Block 3:
+
+Title:
+
+Content
+
+Description:
+
+Blogs, brochures, thought leadership.
+
+Footer:
+
+own brief • own SLA • own ROI
+
+------------------------------------------------------------
+
+Block 4:
+
+Title:
+
+Campaign Playbook
+
+Description:
+
+Integrated demand-gen & product launches.
+
+Footer:
+
+own brief • own SLA • own ROI
+
+------------------------------------------------------------
+
+Block 5:
+
+Title:
+
+Event Playbook
+
+Description:
+
+Pre-event, at-event and post-event workflows.
+
+Footer:
+
+own brief • own SLA • own ROI
+
+------------------------------------------------------------
+
+Block 6:
+
+Title:
+
+Website
+
+Description:
+
+Landing pages, microsites, personalization.
+
+Footer:
+
+own brief • own SLA • own ROI
+
+------------------------------------------------------------
+
+Block 7:
+
+Title:
+
+ABM
+
+Description:
+
+Account-based campaign orchestration.
+
+Footer:
+
+own brief • own SLA • own ROI
+
+------------------------------------------------------------
+
+Block 8:
+
+Title:
+
+AEO / GEO
+
+Description:
+
+Organic growth and search governance.
+
+Footer:
+
+own brief • own SLA • own ROI
+
+------------------------------------------------------------
+
+Block 9:
+
+Title:
+
+MDF
+
+Description:
+
+Channel fund planning and compliance.
+
+Footer:
+
+own brief • own SLA • own ROI
+
+------------------------------------------------------------
+PART 3 — BLOCK DESIGN STYLE
+------------------------------------------------------------
+
+Each block must include:
+
+Icon  
+Title  
+Short description  
+Footer text  
+
+Visual style:
+
+Dark gradient background  
+Subtle border glow  
+Hover animation  
+Clickable card effect  
+
+On hover:
+
+Scale slightly  
+Glow border  
+Change background brightness  
+
+------------------------------------------------------------
+PART 4 — BLOCK CLICK BEHAVIOR
+------------------------------------------------------------
+
+When user clicks:
+
+Video block
+
+System must:
+
+Open tool workspace.
+
+------------------------------------------------------------
+PART 5 — OPEN IFRAME TOOL
+------------------------------------------------------------
+
+Clicking:
+
+Video
+
+Must open:
+
+Iframe container.
+
+Load URL:
+
+https://app.mavic.ai/home/announcements/releases
+
+Display:
+
+Full-width embedded iframe.
+
+------------------------------------------------------------
+IFRAME CONTAINER SETTINGS
+------------------------------------------------------------
+
+Width:
+
+100%
+
+Height:
+
+Full viewport height.
+
+Allow:
+
+Scrolling.
+
+Add:
+
+Close button.
+
+Add:
+
+Back to Capability Blocks button.
+
+------------------------------------------------------------
+PART 6 — PROJECT AUTO-CREATION FROM BLOCK
+------------------------------------------------------------
+
+When user clicks:
+
+Any capability block:
+
+Automatically:
+
+Create Project.
+
+Project Name:
+
+Same as block.
+
+Example:
+
+Video → Project: Video Campaign
+
+Store project under:
+
+Selected Brand.
+
+------------------------------------------------------------
+PART 7 — STORE PROJECT METADATA
+------------------------------------------------------------
+
+Each capability block creates:
+
+Project Type.
+
+Example:
+
+Project Type: Video
+
+Store:
+
+Brand Name  
+Project Type  
+Creation Date  
+
+------------------------------------------------------------
+PART 8 — FUTURE WORKFLOW HANDOFF
+------------------------------------------------------------
+
+After iframe interaction:
+
+User continues:
+
+Campaign Builder workflow.
+
+Then:
+
+Assets saved under:
+
+Project Assets.
+
+------------------------------------------------------------
+PART 9 — ADD VISUAL HEADER
+------------------------------------------------------------
+
+Above blocks:
+
+Add heading:
+
+Choose a Capability to Start
+
+Subtitle:
+
+Select the type of campaign or content you want to create.
+
+------------------------------------------------------------
+PART 10 — ADD ICONS TO BLOCKS
+------------------------------------------------------------
+
+Use icons:
+
+Video → 🎬  
+Social → 📱  
+Content → 📄  
+Campaign Playbook → 📢  
+Event Playbook → 🎟  
+Website → 🌐  
+ABM → 🎯  
+AEO/GEO → 🔍  
+MDF → 💰  
+
+------------------------------------------------------------
+PART 11 — ADD PROJECT SIDEBAR UPDATE
+------------------------------------------------------------
+
+When project created from block:
+
+Add project to:
+
+Project List sidebar.
+
+Example:
+
+Video Campaign  
+Social Campaign  
+Content Campaign  
+
+Highlight:
+
+Active project.
+
+------------------------------------------------------------
+PART 12 — ANIMATION BEHAVIOR
+------------------------------------------------------------
+
+Add:
+
+Smooth transition animation.
+
+When block clicked:
+
+Fade grid out  
+Load iframe  
+
+When returning:
+
+Fade grid back.
+
+------------------------------------------------------------
+PART 13 — RESPONSIVE DESIGN
+------------------------------------------------------------
+
+Desktop:
+
+3 columns.
+
+Tablet:
+
+2 columns.
+
+Mobile:
+
+1 column.
+
+------------------------------------------------------------
+PART 14 — FINAL EXPERIENCE GOAL
+------------------------------------------------------------
+
+After creating Brand:
+
+User sees:
+
+9 capability blocks.
+
+User clicks:
+
+Video.
+
+Iframe opens:
+
+External tool.
+
+Project auto-created.
+
+Workflow continues.
+
+System must feel:
+
+Modern  
+Interactive  
+Enterprise-grade  
+Tool-driven  
+Modular  
+Guided  
