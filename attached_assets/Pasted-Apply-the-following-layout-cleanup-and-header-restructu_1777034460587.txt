@@ -1,0 +1,229 @@
+Apply the following layout cleanup and header restructuring
+across Command Center and Brand Workspace.
+
+Do NOT remove backend functionality.
+Only adjust visibility and layout.
+
+--------------------------------------------------
+1 — REMOVE USER NAME AND AVATAR FROM HEADER
+--------------------------------------------------
+
+Remove completely:
+
+• "Spoorthi Rai"
+• User avatar icon (human icon)
+
+These should never appear in the header.
+
+--------------------------------------------------
+2 — SHOW BRAND NAME IN HEADER INSTEAD
+--------------------------------------------------
+
+Replace user name area with:
+
+Active Brand Name.
+
+Display:
+
+Brand Logo + Brand Name
+
+Example:
+
+[AIDA LOGO]   Techpay
+
+If no brand selected:
+
+Show:
+
+"No Brand Selected"
+
+--------------------------------------------------
+3 — REMOVE WELCOME TEXT FROM ALL PAGES
+--------------------------------------------------
+
+Remove completely:
+
+• "Welcome back, Spoorthi"
+• Subtitle text:
+  "Select a brand workspace to continue."
+
+These must NOT appear on:
+
+• Command Center
+• Brand Workspace
+• Any page
+
+Header should remain clean.
+
+--------------------------------------------------
+4 — SHOW CREATE BRAND ONLY IN COMMAND CENTER
+--------------------------------------------------
+
+Behavior:
+
+When inside Command Center:
+
+Show:
+
+"+ Create Brand" button (top-right)
+
+When inside Brand Workspace:
+
+Hide:
+
+"+ Create Brand" button
+
+This button should only exist on:
+
+Brands Overview / Command Center page.
+
+--------------------------------------------------
+5 — REMOVE DUPLICATE BRAND HEADER CARD
+--------------------------------------------------
+
+Remove large brand display card containing:
+
+• Brand logo
+• Brand name
+• Industry tag
+
+Brand info will now live only in header.
+
+--------------------------------------------------
+6 — REMOVE PROJECTS / BRAND LIBRARY TAB BAR
+--------------------------------------------------
+
+Remove:
+
+"Projects | Brand Library"
+
+Capability blocks replace this navigation.
+
+--------------------------------------------------
+7 — REMOVE LEFT CREATE PROJECT PANEL
+--------------------------------------------------
+
+Remove entire left section containing:
+
+• "+ Create Project"
+• Empty project placeholder box
+
+Remove fully.
+
+--------------------------------------------------
+8 — ADD COLLAPSED HISTORY PANEL
+--------------------------------------------------
+
+Replace removed left panel with:
+
+Collapsed history icon.
+
+Default:
+
+Collapsed.
+
+Icon:
+
+📂  (folder icon)
+
+Position:
+
+Left side.
+
+Minimal width.
+
+--------------------------------------------------
+9 — HISTORY EXPAND BEHAVIOR
+--------------------------------------------------
+
+When clicking history icon:
+
+Expand panel smoothly.
+
+Show:
+
+Project history list.
+
+Example:
+
+• Video Campaign
+• Social Campaign
+• Content Campaign
+
+Click item:
+
+Loads that project.
+
+--------------------------------------------------
+10 — HISTORY COLLAPSE BEHAVIOR
+--------------------------------------------------
+
+Click icon again:
+
+Collapse panel.
+
+Return to icon-only state.
+
+Use smooth animation.
+
+--------------------------------------------------
+11 — KEEP CAPABILITY BLOCKS CENTERED
+--------------------------------------------------
+
+Ensure:
+
+9 capability blocks remain centered.
+
+Layout:
+
+3×3 grid.
+
+Maintain:
+
+Even spacing.
+
+Add:
+
+Responsive behavior.
+
+Desktop:
+
+3 columns
+
+Tablet:
+
+2 columns
+
+Mobile:
+
+1 column
+
+--------------------------------------------------
+FINAL EXPECTED RESULT
+--------------------------------------------------
+
+Command Center:
+
+• No user name
+• No "Welcome back"
+• Header shows Brand name
+• "+ Create Brand" visible
+• Clean layout
+
+Brand Workspace:
+
+• Header shows Brand name
+• No "+ Create Brand"
+• No duplicate brand header
+• No project tabs
+• No create project block
+• Left shows collapsed history icon
+• Center shows 9 capability blocks
+
+UI should feel:
+
+Minimal  
+Professional  
+Enterprise-grade  
+Clean  
+Focused

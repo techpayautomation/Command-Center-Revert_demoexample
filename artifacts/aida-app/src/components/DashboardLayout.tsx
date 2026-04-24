@@ -9,7 +9,7 @@ import CreateBrandModal from "./CreateBrandModal";
 export default function DashboardLayout({ children, title }: { children: React.ReactNode; title: string }) {
   const [location] = useLocation();
   const { user } = useUser();
-  const { brands, activeBrandId, setActiveBrandId } = useBrand();
+  const { brands, activeBrandId, setActiveBrandId, activeBrand } = useBrand();
   const initials = getInitials(user?.name);
   const [brandsOpen, setBrandsOpen] = useState(true);
   const [showCreateBrand, setShowCreateBrand] = useState(false);
@@ -48,7 +48,6 @@ export default function DashboardLayout({ children, title }: { children: React.R
           </div>
 
           <nav className="flex-1 px-2 space-y-0.5 overflow-y-auto">
-            {/* Dashboard */}
             <div className="relative">{navItem("/dashboard", LayoutDashboard, "Command Center")}</div>
 
             {/* Brands section */}
@@ -74,7 +73,7 @@ export default function DashboardLayout({ children, title }: { children: React.R
                       return (
                         <button
                           key={brand.id}
-                          onClick={() => { setActiveBrandId(brand.id); }}
+                          onClick={() => setActiveBrandId(brand.id)}
                           className="w-full flex items-center gap-2 px-3 py-2 rounded-xl text-xs transition-all"
                           style={isActiveBrand
                             ? { background: "#EEE9FF", color: "#6B4EFF", fontWeight: 600 }
@@ -107,7 +106,6 @@ export default function DashboardLayout({ children, title }: { children: React.R
               )}
             </div>
 
-            {/* Divider */}
             <div className="my-2 border-t border-[#F5F6FA]" />
 
             <div className="relative">{navItem("/analytics", BarChart3, "Analytics")}</div>
@@ -132,12 +130,31 @@ export default function DashboardLayout({ children, title }: { children: React.R
           {/* Header */}
           <header className="bg-white/90 backdrop-blur-sm border-b border-[#E2E4EA] h-14 flex items-center justify-between px-6 flex-shrink-0 z-30">
             <span className="text-sm font-semibold text-[#111827]">{title}</span>
-            <div className="flex items-center gap-3">
-              <div className="w-8 h-8 bg-[#EEE9FF] rounded-full flex items-center justify-center" style={{ boxShadow: "0 0 0 2px rgba(107,78,255,0.15)" }}>
-                <span className="text-xs font-bold text-[#6B4EFF]">{initials}</span>
-              </div>
-              {user?.name && (
-                <span className="text-sm font-medium text-[#374151] hidden sm:block">{user.name}</span>
+
+            {/* Right: Active brand display */}
+            <div className="flex items-center gap-2.5">
+              {activeBrand ? (
+                <>
+                  {activeBrand.logo ? (
+                    <img
+                      src={activeBrand.logo}
+                      alt={activeBrand.name}
+                      className="w-6 h-6 rounded-md object-contain border border-[#E2E4EA]"
+                    />
+                  ) : (
+                    <div
+                      className="w-6 h-6 rounded-md flex items-center justify-center"
+                      style={{ background: activeBrand.brandColor + "22" }}
+                    >
+                      <Building2 className="w-3.5 h-3.5" style={{ color: activeBrand.brandColor }} />
+                    </div>
+                  )}
+                  <span className="text-sm font-semibold text-[#111827] hidden sm:block max-w-[160px] truncate">
+                    {activeBrand.name}
+                  </span>
+                </>
+              ) : (
+                <span className="text-sm text-[#9CA3AF]">No Brand Selected</span>
               )}
             </div>
           </header>
