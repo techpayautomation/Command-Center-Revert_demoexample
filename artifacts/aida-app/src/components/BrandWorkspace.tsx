@@ -89,7 +89,6 @@ export default function BrandWorkspace({ brand }: Props) {
         description: project.objective ?? "",
         gradient: "",
         glow: "",
-        border: "",
         iframeURL: stored.iframeURL,
       };
       setActiveCapability(capabilityStub);
@@ -202,6 +201,7 @@ export default function BrandWorkspace({ brand }: Props) {
           <div className="h-full page-enter">
             <CapabilityIframe
               capability={activeCapability}
+              projectId={activeProjectId ?? ""}
               brandName={brand.name}
               brandLogo={brand.logo}
               brandColor={brand.brandColor}

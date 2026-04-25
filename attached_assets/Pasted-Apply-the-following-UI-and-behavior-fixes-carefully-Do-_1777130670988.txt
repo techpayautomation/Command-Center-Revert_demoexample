@@ -1,0 +1,343 @@
+Apply the following UI and behavior fixes carefully.
+
+Do NOT change navigation flow.
+Do NOT remove any working features.
+Only update styling and session persistence behavior.
+
+--------------------------------------------------
+1 — INCREASE LOGO SIZE (MORE PROMINENT)
+--------------------------------------------------
+
+Top-left logo still looks small.
+
+Update:
+
+Logo height → 52px
+Logo width → auto
+Padding-left → 16px
+Padding-top → 6px
+Padding-bottom → 6px
+
+Remove any max-height restriction.
+
+Ensure:
+
+Logo remains sharp and centered vertically.
+
+Expected Result:
+
+Logo should feel:
+
+Primary  
+Brand-defining  
+Highly visible  
+
+Like:
+
+Notion / HubSpot style branding.
+
+--------------------------------------------------
+2 — UPDATE CAPABILITY BLOCK COLORS (SOOTHING UI)
+--------------------------------------------------
+
+Current colors are still too bright.
+
+Replace with calm pastel gradient tones.
+
+Use EXACT colors below.
+
+Video:
+
+background:
+linear-gradient(
+135deg,
+#7C83FD,
+#A5B4FC
+)
+
+Social:
+
+linear-gradient(
+135deg,
+#5C7CFA,
+#91A7FF
+)
+
+Content:
+
+linear-gradient(
+135deg,
+#38D9A9,
+#63E6BE
+)
+
+Campaign Playbook:
+
+linear-gradient(
+135deg,
+#F783AC,
+#FCC2D7
+)
+
+Event Playbook:
+
+linear-gradient(
+135deg,
+#20C997,
+#63E6BE
+)
+
+Website:
+
+linear-gradient(
+135deg,
+#4DABF7,
+#74C0FC
+)
+
+ABM:
+
+linear-gradient(
+135deg,
+#FF922B,
+#FFC078
+)
+
+AEO / GEO:
+
+linear-gradient(
+135deg,
+#40C057,
+#69DB7C
+)
+
+MDF:
+
+linear-gradient(
+135deg,
+#9775FA,
+#B197FC
+)
+
+Also apply:
+
+border-radius: 18px
+box-shadow:
+0 6px 16px rgba(0,0,0,0.08)
+
+Hover:
+
+transform: scale(1.02)
+transition: 0.2s ease
+
+Expected:
+
+Blocks should feel:
+
+Soft  
+Premium  
+Calm  
+Not flashy  
+
+--------------------------------------------------
+3 — FIX HISTORY → IFRAME RESUME EXACT POSITION
+--------------------------------------------------
+
+Current Issue:
+
+When clicking history item:
+
+Iframe opens  
+BUT not at last working position.
+
+We must restore:
+
+Exact previous working state.
+
+--------------------------------------------------
+SAVE STATE WHEN USER WORKS
+--------------------------------------------------
+
+Whenever user:
+
+• Scrolls
+• Types
+• Navigates inside iframe
+• Changes tab
+• Uploads file
+
+Store state.
+
+Use:
+
+postMessage from iframe.
+
+Example:
+
+window.addEventListener("message", (event) => {
+
+ if (event.data.type === "SAVE_STATE") {
+
+   localStorage.setItem(
+     "campaign_" + campaignId,
+     JSON.stringify(event.data.payload)
+   );
+
+ }
+
+});
+
+--------------------------------------------------
+STATE DATA TO STORE
+--------------------------------------------------
+
+Store:
+
+{
+ iframeURL,
+ scrollPosition,
+ activeTab,
+ lastPrompt,
+ sessionData,
+ timestamp
+}
+
+Example:
+
+{
+ url: "https://app.mavic.ai/home/announcements/releases",
+ scrollY: 742,
+ activeSection: "video-builder",
+ lastPrompt: "Create intro animation",
+ sessionData: {...}
+}
+
+--------------------------------------------------
+RESTORE STATE WHEN CLICKING HISTORY
+--------------------------------------------------
+
+When user clicks:
+
+History → Video Campaign
+
+Do:
+
+Step 1:
+
+Load iframe URL.
+
+Step 2:
+
+After iframe loads:
+
+Send restore message.
+
+Example:
+
+iframe.onload = () => {
+
+ const savedState =
+   localStorage.getItem(
+     "campaign_" + campaignId
+   );
+
+ iframe.contentWindow.postMessage({
+
+   type: "RESTORE_STATE",
+
+   payload: JSON.parse(savedState)
+
+ }, "*");
+
+};
+
+--------------------------------------------------
+SCROLL RESTORE
+--------------------------------------------------
+
+Inside iframe:
+
+Listen for restore.
+
+Example:
+
+window.addEventListener("message", (event) => {
+
+ if (event.data.type === "RESTORE_STATE") {
+
+   window.scrollTo(
+     0,
+     event.data.payload.scrollY
+   );
+
+ }
+
+});
+
+--------------------------------------------------
+EXPECTED RESULT
+--------------------------------------------------
+
+After clicking history:
+
+Iframe should:
+
+Open correct URL  
+Scroll to last position  
+Restore last working section  
+Restore prompt context  
+
+User experience:
+
+Feels like:
+
+"Nothing was closed."
+
+Exactly like:
+
+Google Docs  
+Notion  
+Figma
+
+--------------------------------------------------
+4 — OPTIONAL BUT STRONGLY RECOMMENDED
+--------------------------------------------------
+
+Add auto-save interval:
+
+Every:
+
+5 seconds
+
+Implementation:
+
+setInterval(() => {
+
+ saveCurrentState();
+
+}, 5000);
+
+This ensures:
+
+Even if user forgets —
+
+Work is saved.
+
+--------------------------------------------------
+FINAL EXPECTED RESULT
+--------------------------------------------------
+
+After update:
+
+✔ Larger brand logo  
+✔ Softer capability colors  
+✔ Premium visual feel  
+✔ History restores exact session  
+✔ Campaign resumes exactly  
+✔ No loss of progress  
+
+System now feels:
+
+Enterprise-grade  
+Reliable  
+Production-ready

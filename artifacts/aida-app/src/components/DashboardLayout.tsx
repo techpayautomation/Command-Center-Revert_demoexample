@@ -44,8 +44,8 @@ export default function DashboardLayout({ children, title }: { children: React.R
         {/* ── Sidebar ── */}
         <aside className="w-52 flex-shrink-0 bg-white border-r border-[#E2E4EA] flex flex-col py-4 overflow-hidden">
           {/* Logo only — no text */}
-          <div className="flex items-center px-4 mb-6" style={{ marginRight: "16px" }}>
-            <img src={logoPath} alt="AIDA" className="object-contain" style={{ height: "40px" }} />
+          <div className="flex items-center mb-6" style={{ paddingLeft: "16px", paddingTop: "6px", paddingBottom: "6px" }}>
+            <img src={logoPath} alt="AIDA" className="object-contain" style={{ height: "52px", width: "auto" }} />
           </div>
 
           <nav className="flex-1 px-2 space-y-0.5 overflow-y-auto">

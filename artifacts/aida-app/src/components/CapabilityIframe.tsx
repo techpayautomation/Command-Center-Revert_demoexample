@@ -1,9 +1,38 @@
-import { useState } from "react";
-import { ArrowLeft, X, ExternalLink, Building2 } from "lucide-react";
+import { useState, useRef, useEffect } from "react";
+import { ArrowLeft, X, ExternalLink, Building2, CheckCircle2 } from "lucide-react";
 import type { Capability } from "./CapabilityGrid";
+
+interface IframeState {
+  iframeURL: string;
+  scrollY: number;
+  activeSection: string;
+  lastPrompt: string;
+  sessionData: Record<string, unknown>;
+  timestamp: number;
+}
+
+const STATE_PREFIX = "aida-session-";
+
+function loadState(projectId: string): IframeState | null {
+  try {
+    const raw = localStorage.getItem(STATE_PREFIX + projectId);
+    return raw ? (JSON.parse(raw) as IframeState) : null;
+  } catch { return null; }
+}
+
+function mergeAndSave(projectId: string, patch: Partial<IframeState>) {
+  try {
+    const existing: Partial<IframeState> = loadState(projectId) ?? {};
+    localStorage.setItem(
+      STATE_PREFIX + projectId,
+      JSON.stringify({ ...existing, ...patch, timestamp: Date.now() })
+    );
+  } catch {}
+}
 
 interface Props {
   capability: Capability;
+  projectId: string;
   brandName: string;
   brandLogo?: string | null;
   brandColor: string;
@@ -12,9 +41,50 @@ interface Props {
   onClose: () => void;
 }
 
-export default function CapabilityIframe({ capability, brandName, brandLogo, brandColor, projectName, onBack, onClose }: Props) {
+export default function CapabilityIframe({
+  capability, projectId, brandName, brandLogo, brandColor, projectName, onBack, onClose,
+}: Props) {
   const [loaded, setLoaded] = useState(false);
+  const [autoSaved, setAutoSaved] = useState(false);
+  const iframeRef = useRef<HTMLIFrameElement>(null);
   const url = capability.iframeURL;
+
+  // Listen for SAVE_STATE messages from the iframe
+  useEffect(() => {
+    const handler = (event: MessageEvent) => {
+      if (event.data?.type === "SAVE_STATE" && event.data.payload) {
+        mergeAndSave(projectId, event.data.payload);
+      }
+    };
+    window.addEventListener("message", handler);
+    return () => window.removeEventListener("message", handler);
+  }, [projectId]);
+
+  // Auto-save heartbeat every 5 seconds
+  useEffect(() => {
+    const interval = setInterval(() => {
+      mergeAndSave(projectId, { iframeURL: url });
+      setAutoSaved(true);
+      setTimeout(() => setAutoSaved(false), 1500);
+    }, 5000);
+    return () => clearInterval(interval);
+  }, [projectId, url]);
+
+  // On iframe load: send RESTORE_STATE with saved state
+  const handleLoad = () => {
+    setLoaded(true);
+    const saved = loadState(projectId);
+    if (saved && iframeRef.current?.contentWindow) {
+      try {
+        iframeRef.current.contentWindow.postMessage(
+          { type: "RESTORE_STATE", payload: saved },
+          "*"
+        );
+      } catch {}
+    }
+    // Save initial URL on first load
+    mergeAndSave(projectId, { iframeURL: url });
+  };
 
   return (
     <div className="flex flex-col h-full rounded-2xl overflow-hidden border border-[#E2E4EA] shadow-md bg-white">
@@ -44,15 +114,21 @@ export default function CapabilityIframe({ capability, brandName, brandLogo, bra
             <span className="text-[#E2E4EA] text-xs hidden sm:block">/</span>
             <span className="text-xs font-semibold text-[#374151] truncate">{projectName}</span>
             <span className="text-[#E2E4EA] text-xs">/</span>
-            <span className="text-xs font-bold text-[#6B4EFF] truncate flex items-center gap-1">
+            <span className="text-xs font-bold text-[#6B4EFF] flex items-center gap-1 flex-shrink-0">
               {capability.emoji && <span>{capability.emoji}</span>}
-              {capability.title} Workspace
+              <span className="truncate">{capability.title} Workspace</span>
             </span>
           </div>
         </div>
 
-        {/* Right — external link + close */}
+        {/* Right — autosave indicator + external link + close */}
         <div className="flex items-center gap-2 flex-shrink-0">
+          {autoSaved && (
+            <span className="flex items-center gap-1 text-[10px] text-emerald-500 font-semibold animate-pulse">
+              <CheckCircle2 className="w-3 h-3" />
+              Saved
+            </span>
+          )}
           <a
             href={url}
             target="_blank"
@@ -82,14 +158,15 @@ export default function CapabilityIframe({ capability, brandName, brandLogo, bra
         </div>
       )}
 
-      {/* Iframe — uses capability's stored URL */}
+      {/* Iframe */}
       <iframe
+        ref={iframeRef}
         key={url}
         src={url}
         title={`${capability.title} Workspace`}
         className="flex-1 w-full border-none"
         allow="fullscreen"
-        onLoad={() => setLoaded(true)}
+        onLoad={handleLoad}
         style={{ minHeight: 0 }}
       />
     </div>
