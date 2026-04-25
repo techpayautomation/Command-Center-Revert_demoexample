@@ -1,0 +1,254 @@
+Apply the following UI polish and navigation fixes across
+Brand Workspace, Capability Blocks, History Panel,
+and Header.
+
+Do NOT change data models.
+Only adjust UI styling and navigation behavior.
+
+--------------------------------------------------
+1 — CHANGE CAPABILITY BLOCK COLORS (SOOTHING THEME)
+--------------------------------------------------
+
+Update the 9 capability blocks to use
+soft, professional gradient colors.
+
+Replace bright/high-contrast colors with:
+
+Video:
+Gradient → #6C63FF → #8E87FF
+
+Social:
+Gradient → #4C6EF5 → #748FFC
+
+Content:
+Gradient → #0CA678 → #38D9A9
+
+Campaign Playbook:
+Gradient → #F06595 → #FAA2C1
+
+Event Playbook:
+Gradient → #12B886 → #63E6BE
+
+Website:
+Gradient → #339AF0 → #74C0FC
+
+ABM:
+Gradient → #E8590C → #FFA94D
+
+AEO / GEO:
+Gradient → #2F9E44 → #69DB7C
+
+MDF:
+Gradient → #7950F2 → #B197FC
+
+Also:
+
+• Reduce shadow intensity
+• Increase border radius to 16px
+• Add hover scale effect:
+
+transform: scale(1.03)
+
+Result:
+
+Blocks should feel:
+
+Soft  
+Modern  
+Enterprise  
+Not flashy
+
+--------------------------------------------------
+2 — REMOVE "+ CREATE BRAND" FROM TOP RIGHT
+--------------------------------------------------
+
+Remove completely:
+
+Top-right button:
+
+"+ Create Brand"
+
+Brand creation should now only exist:
+
+Inside:
+
+Sidebar → Brands → "+ Create Brand"
+
+Not in header.
+
+--------------------------------------------------
+3 — ENLARGE LOGO (TOP LEFT)
+--------------------------------------------------
+
+Top-left logo adjustments:
+
+Increase logo size to:
+
+40px height
+
+Remove adjacent text:
+
+"AIDA"
+
+Only show:
+
+Logo image.
+
+Add spacing:
+
+margin-right: 16px
+
+Logo should visually anchor header.
+
+--------------------------------------------------
+4 — REMOVE ACCOUNT INFO (BOTTOM LEFT)
+--------------------------------------------------
+
+Remove completely:
+
+Bottom-left:
+
+• "Spoorthi Rai"
+• Account avatar
+• "AIDA AI"
+
+Sidebar bottom must be empty.
+
+No user identity shown.
+
+System is now:
+
+Brand-centric.
+
+--------------------------------------------------
+5 — CLICKING BRAND NAME SHOULD OPEN BRAND
+--------------------------------------------------
+
+Current issue:
+
+Clicking brand name does nothing.
+
+Fix behavior:
+
+When clicking:
+
+Sidebar → Brand name (e.g. "Techpay")
+
+It should:
+
+1. Load brand workspace
+2. Set brand as active
+3. Show capability blocks
+
+Implementation:
+
+onBrandClick():
+
+setActiveBrand(brandId)
+
+navigateTo("/brand-workspace")
+
+Highlight active brand:
+
+• Purple background
+• Small green dot indicator
+
+--------------------------------------------------
+6 — HISTORY CAMPAIGNS MUST OPEN CORRECT IFRAME
+--------------------------------------------------
+
+Current issue:
+
+Clicking previous campaign
+does NOT reopen correct iframe.
+
+Fix required:
+
+Each history item must store:
+
+campaignId  
+campaignType  
+iframeURL  
+lastState  
+timestamp
+
+Example:
+
+{
+ id: "video_001",
+ name: "Video Campaign",
+ type: "video",
+ iframeURL: "https://app.mavic.ai/home/announcements/releases",
+ lastState: savedSessionData
+}
+
+--------------------------------------------------
+WHEN HISTORY ITEM IS CLICKED
+--------------------------------------------------
+
+Perform:
+
+1. Load correct iframe URL
+2. Restore previous state
+3. Scroll to last position
+
+Implementation:
+
+onHistoryClick(campaign):
+
+loadIframe(campaign.iframeURL)
+
+restoreState(campaign.lastState)
+
+--------------------------------------------------
+IFRAME BEHAVIOR FIX
+--------------------------------------------------
+
+Ensure:
+
+Iframe loads SAME page
+user previously used.
+
+Not default landing.
+
+Persist:
+
+session state  
+form progress  
+scroll position
+
+Use:
+
+localStorage
+
+Example:
+
+localStorage.setItem(
+  campaignId,
+  sessionData
+)
+
+Then reload:
+
+localStorage.getItem(campaignId)
+
+--------------------------------------------------
+EXPECTED RESULT
+--------------------------------------------------
+
+After this update:
+
+✔ Softer capability colors  
+✔ No "+ Create Brand" in header  
+✔ Larger clean logo  
+✔ No user account shown  
+✔ Clicking brand opens workspace  
+✔ History restores correct iframe  
+✔ Campaign resumes exactly where left  
+
+UI should now feel:
+
+Premium  
+Calm  
+Enterprise-grade  
+Reliable

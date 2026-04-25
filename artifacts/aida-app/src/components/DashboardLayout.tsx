@@ -1,18 +1,20 @@
 import { useState } from "react";
 import { Link, useLocation } from "wouter";
 import { LayoutDashboard, BarChart3, Settings, Activity, Building2, Plus, ChevronDown, ChevronRight } from "lucide-react";
-import { useUser, getInitials } from "@/context/UserContext";
 import { useBrand } from "@/context/BrandContext";
 import logoPath from "/aida-logo.png";
 import CreateBrandModal from "./CreateBrandModal";
 
 export default function DashboardLayout({ children, title }: { children: React.ReactNode; title: string }) {
-  const [location] = useLocation();
-  const { user } = useUser();
+  const [location, navigate] = useLocation();
   const { brands, activeBrandId, setActiveBrandId, activeBrand } = useBrand();
-  const initials = getInitials(user?.name);
   const [brandsOpen, setBrandsOpen] = useState(true);
   const [showCreateBrand, setShowCreateBrand] = useState(false);
+
+  const handleBrandClick = (brandId: string) => {
+    setActiveBrandId(brandId);
+    if (location !== "/dashboard") navigate("/dashboard");
+  };
 
   const navItem = (href: string, icon: React.FC<{ className?: string }>, label: string) => {
     const Icon = icon;
@@ -41,10 +43,9 @@ export default function DashboardLayout({ children, title }: { children: React.R
       <div className="flex h-screen overflow-hidden bg-[#F5F6FA]">
         {/* ── Sidebar ── */}
         <aside className="w-52 flex-shrink-0 bg-white border-r border-[#E2E4EA] flex flex-col py-4 overflow-hidden">
-          {/* Logo */}
-          <div className="flex items-center gap-2.5 px-4 mb-6">
-            <img src={logoPath} alt="AIDA" className="w-7 h-7 object-contain" />
-            <span className="text-sm font-black text-[#111827] tracking-tight">AIDA</span>
+          {/* Logo only — no text */}
+          <div className="flex items-center px-4 mb-6" style={{ marginRight: "16px" }}>
+            <img src={logoPath} alt="AIDA" className="object-contain" style={{ height: "40px" }} />
           </div>
 
           <nav className="flex-1 px-2 space-y-0.5 overflow-y-auto">
@@ -73,7 +74,7 @@ export default function DashboardLayout({ children, title }: { children: React.R
                       return (
                         <button
                           key={brand.id}
-                          onClick={() => setActiveBrandId(brand.id)}
+                          onClick={() => handleBrandClick(brand.id)}
                           className="w-full flex items-center gap-2 px-3 py-2 rounded-xl text-xs transition-all"
                           style={isActiveBrand
                             ? { background: "#EEE9FF", color: "#6B4EFF", fontWeight: 600 }
@@ -113,16 +114,7 @@ export default function DashboardLayout({ children, title }: { children: React.R
             <div className="relative">{navItem("/settings", Settings, "Settings")}</div>
           </nav>
 
-          {/* User footer */}
-          <div className="mx-2 mt-2 px-3 py-2.5 border-t border-[#F5F6FA] flex items-center gap-2.5">
-            <div className="w-7 h-7 bg-[#EEE9FF] rounded-full flex items-center justify-center flex-shrink-0">
-              <span className="text-[10px] font-bold text-[#6B4EFF]">{initials}</span>
-            </div>
-            <div className="min-w-0">
-              <p className="text-xs font-semibold text-[#111827] truncate">{user?.name ?? "User"}</p>
-              {user?.org && <p className="text-[10px] text-[#9CA3AF] truncate">{user.org}</p>}
-            </div>
-          </div>
+          {/* No user footer — brand-centric UI */}
         </aside>
 
         {/* ── Main area ── */}
