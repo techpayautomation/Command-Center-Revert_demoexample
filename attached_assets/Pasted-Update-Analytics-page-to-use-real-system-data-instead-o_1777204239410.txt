@@ -1,0 +1,192 @@
+Update Analytics page to use real system data instead of static values.
+
+Do NOT change layout or design.
+Only update logic to calculate values dynamically.
+
+--------------------------------------------------
+STEP 1 — CONNECT CAMPAIGN COUNT
+--------------------------------------------------
+
+Replace static value:
+
+Campaigns Created
+
+With:
+
+Total number of campaigns created.
+
+Use:
+
+campaigns.length
+
+Example:
+
+const campaignsCreated = campaigns.length;
+
+Display:
+
+Campaigns Created → campaignsCreated
+
+--------------------------------------------------
+STEP 2 — CONNECT ACTIVE CAMPAIGNS COUNT
+--------------------------------------------------
+
+Currently showing static number.
+
+Fix:
+
+Count campaigns where:
+
+status === "active"
+
+Example:
+
+const activeCampaigns =
+  campaigns.filter(c => c.status === "active");
+
+Display:
+
+Active Campaigns → activeCampaigns.length
+
+--------------------------------------------------
+STEP 3 — CONNECT ASSETS GENERATED
+--------------------------------------------------
+
+Assets should increase when:
+
+Image generated
+Video generated
+Content created
+
+Maintain:
+
+assets array
+
+Each time content is created:
+
+assets.push({
+ id: uniqueID,
+ campaignId: campaign.id,
+ type: "image" | "video" | "content",
+ createdAt: Date.now()
+});
+
+Analytics:
+
+const assetsGenerated = assets.length;
+
+Display:
+
+Assets Generated → assetsGenerated
+
+--------------------------------------------------
+STEP 4 — FIX DOWNLOAD COUNT
+--------------------------------------------------
+
+Increment downloads when:
+
+User downloads:
+
+Image
+Video
+PDF
+Asset
+
+Example:
+
+downloads++;
+
+Store:
+
+localStorage.setItem(
+ "downloads",
+ downloads
+);
+
+Display:
+
+Downloads → downloads
+
+--------------------------------------------------
+STEP 5 — FIX MONTHLY GRAPH (Assets Generated)
+--------------------------------------------------
+
+Currently static.
+
+Make dynamic:
+
+Group assets by month.
+
+Example:
+
+const monthlyData =
+ groupAssetsByMonth(assets);
+
+Display:
+
+Monthly trend from actual data.
+
+--------------------------------------------------
+STEP 6 — FIX CAMPAIGN PERFORMANCE
+--------------------------------------------------
+
+Currently showing static:
+
+Social Images
+Emails
+Brochures
+Videos
+
+Replace with:
+
+Actual asset counts by type.
+
+Example:
+
+const imageCount =
+ assets.filter(a => a.type === "image").length;
+
+const videoCount =
+ assets.filter(a => a.type === "video").length;
+
+Display real counts.
+
+--------------------------------------------------
+STEP 7 — FIX CAMPAIGN ACTIVITY LOG TABLE
+--------------------------------------------------
+
+Replace dummy rows with:
+
+Real campaign list.
+
+Display:
+
+Campaign name  
+Type  
+Asset count  
+Status  
+Date
+
+Example:
+
+campaigns.map(campaign => ({
+ name: campaign.name,
+ type: campaign.type,
+ assets: countAssets(campaign.id),
+ status: campaign.status,
+ date: formatDate(campaign.createdAt)
+}));
+
+--------------------------------------------------
+EXPECTED RESULT
+--------------------------------------------------
+
+Analytics page now reflects:
+
+✔ Real campaigns created  
+✔ Real assets generated  
+✔ Real active campaigns  
+✔ Real downloads  
+✔ Real performance metrics  
+
+No static demo numbers remain.
