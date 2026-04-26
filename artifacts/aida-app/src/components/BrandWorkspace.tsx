@@ -32,12 +32,13 @@ function saveCapabilityMap(brandId: string, map: Record<string, StoredCapability
 }
 
 export default function BrandWorkspace({ brand }: Props) {
-  const { brandProjects, activeProjectId, setActiveProjectId, createProject } = useBrand();
+  const { brandProjects, activeProjectId, setActiveProjectId, createProject, addCampaign, completeCampaign } = useBrand();
 
   const [projectView, setProjectView] = useState<ProjectView>("grid");
   const [activeCapability, setActiveCapability] = useState<Capability | null>(null);
   const [historyOpen, setHistoryOpen] = useState(false);
   const [showComingSoon, setShowComingSoon] = useState(false);
+  const [activeCampaignId, setActiveCampaignId] = useState<string | null>(null);
 
   const [capabilityMap, setCapabilityMap] = useState<Record<string, StoredCapability>>(
     () => loadCapabilityMap(brand.id)
@@ -63,7 +64,6 @@ export default function BrandWorkspace({ brand }: Props) {
   };
 
   const handleCapabilitySelect = (capability: Capability) => {
-    // Coming soon — show modal, don't create project or open iframe
     if (capability.comingSoon) {
       setShowComingSoon(true);
       return;
@@ -82,6 +82,19 @@ export default function BrandWorkspace({ brand }: Props) {
     setActiveProjectId(project.id);
     setActiveCapability(capability);
     setProjectView("iframe");
+
+    // Register in Active Campaigns
+    const campaignId = addCampaign({
+      name: capability.projectName,
+      brandId: brand.id,
+      brandName: brand.name,
+      projectId: project.id,
+      projectName: capability.projectName,
+      status: "generating",
+      progress: 60,
+      startedAt: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }),
+    });
+    setActiveCampaignId(campaignId);
   };
 
   const handleSelectProject = (project: Project) => {
@@ -107,13 +120,22 @@ export default function BrandWorkspace({ brand }: Props) {
     setHistoryOpen(false);
   };
 
+  const finishActiveCampaign = () => {
+    if (activeCampaignId) {
+      completeCampaign(activeCampaignId);
+      setActiveCampaignId(null);
+    }
+  };
+
   const handleIframeBack = () => {
+    finishActiveCampaign();
     setProjectView("grid");
     setActiveCapability(null);
     setActiveProjectId(null);
   };
 
   const handleIframeClose = () => {
+    finishActiveCampaign();
     setProjectView("grid");
     setActiveCapability(null);
   };

@@ -1,0 +1,152 @@
+Fix Active Campaign logic so newly created campaigns appear in both:
+
+Activity Log
+Active Campaigns
+
+Do NOT change UI layout.
+Only update data logic.
+
+--------------------------------------------------
+STEP 1 — ADD STATUS FIELD TO CAMPAIGNS
+--------------------------------------------------
+
+When creating a campaign, store:
+
+{
+ id: uniqueID,
+ name: "Video Campaign",
+ brand: selectedBrand,
+ type: "video",
+ iframeURL: "/proxy-playbook/login" OR correct URL,
+ status: "active",
+ createdAt: Date.now()
+}
+
+IMPORTANT:
+
+Default status must be:
+
+"active"
+
+--------------------------------------------------
+STEP 2 — UPDATE ACTIVITY LOG (NO CHANGE)
+--------------------------------------------------
+
+Continue logging:
+
+"Project 'Video Campaign' created"
+
+This part already works.
+
+Keep existing logic.
+
+--------------------------------------------------
+STEP 3 — FIX ACTIVE CAMPAIGNS FILTER
+--------------------------------------------------
+
+Currently Active Campaigns shows empty.
+
+Update logic:
+
+Show campaigns where:
+
+status === "active"
+
+Example:
+
+const activeCampaigns = campaigns.filter(
+  c => c.status === "active"
+);
+
+Display these in:
+
+Activity → Active Campaigns tab.
+
+--------------------------------------------------
+STEP 4 — MARK CAMPAIGN ACTIVE ON CREATION
+--------------------------------------------------
+
+When user clicks any block:
+
+Video  
+Social  
+Content  
+Campaign Playbook  
+Event Playbook  
+ABM  
+
+Immediately:
+
+Create campaign object.
+
+Set:
+
+status = "active"
+
+Add to campaigns list.
+
+Add to history.
+
+Log creation.
+
+--------------------------------------------------
+STEP 5 — ADD OPTIONAL "END CAMPAIGN" SUPPORT
+--------------------------------------------------
+
+When user closes workspace:
+
+Update:
+
+status = "completed"
+
+Example:
+
+campaign.status = "completed";
+
+Now:
+
+Remove from Active Campaigns.
+
+Keep in Activity Log.
+
+--------------------------------------------------
+STEP 6 — UPDATE EMPTY STATE CONDITION
+--------------------------------------------------
+
+Currently shows:
+
+"No active campaigns"
+
+Fix condition:
+
+Show this message ONLY if:
+
+activeCampaigns.length === 0
+
+--------------------------------------------------
+EXPECTED RESULT
+--------------------------------------------------
+
+When user clicks:
+
+Video Campaign
+
+You should see:
+
+Activity Log:
+
+✔ Project "Video Campaign" created
+
+Active Campaigns:
+
+✔ Video Campaign visible
+
+When user closes campaign:
+
+Active Campaigns:
+
+Removed
+
+Activity Log:
+
+Still visible
