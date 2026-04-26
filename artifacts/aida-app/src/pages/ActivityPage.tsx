@@ -168,17 +168,7 @@ function ActiveCampaignsTab() {
               </span>
             </div>
 
-            {/* Progress bar */}
-            <div className="h-1.5 bg-[#F5F6FA] rounded-full overflow-hidden">
-              <div
-                className={`h-full rounded-full transition-all duration-500 ${cfg.bar}`}
-                style={{ width: `${campaign.progress}%` }}
-              />
-            </div>
-            <div className="flex items-center justify-between mt-1.5">
-              <span className="text-[10px] text-[#9CA3AF]">Started {campaign.startedAt}</span>
-              <span className="text-[10px] font-semibold text-[#6B7280]">{campaign.progress}%</span>
-            </div>
+            <span className="text-[10px] text-[#9CA3AF]">Started {campaign.startedAt}</span>
           </div>
         );
       })}
