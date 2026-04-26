@@ -1,0 +1,135 @@
+Add a scoped reverse proxy ONLY for Campaign Playbook and Event Playbook.
+
+IMPORTANT:
+Do NOT modify the ABM block.
+Do NOT change existing working iframe URLs.
+Do NOT affect gtm.sprouts.ai (ABM block).
+
+Only create a proxy specifically for abm.sprouts.ai and use it ONLY in:
+
+Campaign Playbook
+Event Playbook
+
+--------------------------------------------------
+STEP 1 — INSTALL PROXY PACKAGE
+--------------------------------------------------
+
+Install:
+
+npm install http-proxy-middleware
+
+--------------------------------------------------
+STEP 2 — ADD LIMITED PROXY ROUTE
+--------------------------------------------------
+
+In server.js (or index.js), add:
+
+const { createProxyMiddleware } = require("http-proxy-middleware");
+
+Add ONLY this proxy:
+
+app.use(
+  "/proxy-playbook",
+  createProxyMiddleware({
+    target: "https://abm.sprouts.ai",
+    changeOrigin: true,
+    secure: false,
+    pathRewrite: {
+      "^/proxy-playbook": ""
+    },
+    onProxyReq: (proxyReq) => {
+      proxyReq.setHeader("Origin", "https://abm.sprouts.ai");
+    }
+  })
+);
+
+IMPORTANT:
+
+Do NOT create proxy for:
+
+gtm.sprouts.ai
+
+That must remain unchanged.
+
+--------------------------------------------------
+STEP 3 — UPDATE ONLY THESE TWO BLOCKS
+--------------------------------------------------
+
+Modify iframe source ONLY for:
+
+Campaign Playbook  
+Event Playbook  
+
+Change:
+
+https://abm.sprouts.ai/login
+
+TO:
+
+/proxy-playbook/login
+
+Example:
+
+if (blockType === "campaign_playbook") {
+  iframe.src = "/proxy-playbook/login";
+}
+
+if (blockType === "event_playbook") {
+  iframe.src = "/proxy-playbook/login";
+}
+
+--------------------------------------------------
+STEP 4 — DO NOT TOUCH ABM BLOCK
+--------------------------------------------------
+
+Leave this EXACTLY as is:
+
+https://gtm.sprouts.ai/login
+
+Example:
+
+if (blockType === "abm") {
+  iframe.src = "https://gtm.sprouts.ai/login";
+}
+
+Do NOT proxy this.
+
+--------------------------------------------------
+STEP 5 — UPDATE HISTORY STORAGE
+--------------------------------------------------
+
+When saving Campaign Playbook:
+
+Store:
+
+iframeURL: "/proxy-playbook/login"
+
+When saving Event Playbook:
+
+Store:
+
+iframeURL: "/proxy-playbook/login"
+
+ABM history must store:
+
+iframeURL: "https://gtm.sprouts.ai/login"
+
+--------------------------------------------------
+EXPECTED RESULT
+--------------------------------------------------
+
+Campaign Playbook:
+
+✔ Loads via proxy  
+✔ Attempts iframe load  
+✔ Does NOT affect ABM  
+
+Event Playbook:
+
+✔ Loads via proxy  
+✔ Independent of ABM  
+
+ABM:
+
+✔ Continues working exactly as before  
+✔ No regression

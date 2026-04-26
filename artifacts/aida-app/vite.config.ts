@@ -66,10 +66,34 @@ export default defineConfig({
       strict: true,
       deny: ["**/.*"],
     },
+    proxy: {
+      "/proxy-playbook": {
+        target: "https://abm.sprouts.ai",
+        changeOrigin: true,
+        secure: false,
+        rewrite: (path) => path.replace(/^\/proxy-playbook/, ""),
+        headers: {
+          Origin: "https://abm.sprouts.ai",
+          Referer: "https://abm.sprouts.ai/",
+        },
+      },
+    },
   },
   preview: {
     port,
     host: "0.0.0.0",
     allowedHosts: true,
+    proxy: {
+      "/proxy-playbook": {
+        target: "https://abm.sprouts.ai",
+        changeOrigin: true,
+        secure: false,
+        rewrite: (path) => path.replace(/^\/proxy-playbook/, ""),
+        headers: {
+          Origin: "https://abm.sprouts.ai",
+          Referer: "https://abm.sprouts.ai/",
+        },
+      },
+    },
   },
 });
