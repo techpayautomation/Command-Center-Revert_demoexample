@@ -8,11 +8,12 @@ interface Capability {
   glow: string;
   iframeURL: string;
   comingSoon?: boolean;
+  external?: boolean;      // opens as a launch screen → new tab, not embedded iframe
 }
 
-const MAVIC_URL        = "https://app.mavic.ai/home/announcements/releases";
-const SPROUTS_PROXY_URL = "/proxy-playbook/login";      // routed via Vite proxy → abm.sprouts.ai
-const GTM_URL           = "https://gtm.sprouts.ai/login"; // ABM: direct, no proxy
+const MAVIC_URL   = "https://app.mavic.ai/home/announcements/releases";
+const SPROUTS_URL = "https://abm.sprouts.ai/login";
+const GTM_URL     = "https://gtm.sprouts.ai/login";
 
 const CAPABILITIES: Capability[] = [
   {
@@ -53,7 +54,8 @@ const CAPABILITIES: Capability[] = [
     description: "Integrated multi-channel campaign workflows.",
     gradient: "linear-gradient(135deg, #F783AC, #FCC2D7)",
     glow: "rgba(247,131,172,0.22)",
-    iframeURL: SPROUTS_PROXY_URL,
+    iframeURL: SPROUTS_URL,
+    external: true,
   },
   {
     id: "event",
@@ -63,7 +65,8 @@ const CAPABILITIES: Capability[] = [
     description: "Pre-event, live-event, and post-event campaign flows.",
     gradient: "linear-gradient(135deg, #20C997, #63E6BE)",
     glow: "rgba(32,201,151,0.22)",
-    iframeURL: SPROUTS_PROXY_URL,
+    iframeURL: SPROUTS_URL,
+    external: true,
   },
   {
     id: "abm",
@@ -74,6 +77,7 @@ const CAPABILITIES: Capability[] = [
     gradient: "linear-gradient(135deg, #FF922B, #FFC078)",
     glow: "rgba(255,146,43,0.22)",
     iframeURL: GTM_URL,
+    external: true,
   },
   {
     id: "website",

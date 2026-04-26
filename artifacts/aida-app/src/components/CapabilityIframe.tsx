@@ -1,5 +1,5 @@
 import { useState, useRef, useEffect } from "react";
-import { ArrowLeft, X, ExternalLink, Building2, CheckCircle2 } from "lucide-react";
+import { ArrowLeft, X, ExternalLink, Building2, CheckCircle2, ArrowUpRight, Globe } from "lucide-react";
 import type { Capability } from "./CapabilityGrid";
 
 interface IframeState {
@@ -82,15 +82,15 @@ export default function CapabilityIframe({
         );
       } catch {}
     }
-    // Save initial URL on first load
     mergeAndSave(projectId, { iframeURL: url });
   };
+
+  const hostname = url ? (() => { try { return new URL(url).hostname; } catch { return url; } })() : "";
 
   return (
     <div className="relative flex flex-col h-full rounded-2xl overflow-hidden border border-[#E2E4EA] shadow-md bg-white">
       {/* Top nav bar */}
       <div className="flex-shrink-0 flex items-center justify-between px-4 py-3 border-b border-[#E2E4EA] bg-white">
-        {/* Left — back + breadcrumb */}
         <div className="flex items-center gap-3 min-w-0">
           <button
             onClick={onBack}
@@ -121,7 +121,6 @@ export default function CapabilityIframe({
           </div>
         </div>
 
-        {/* Right — autosave indicator + external link + close */}
         <div className="flex items-center gap-2 flex-shrink-0">
           {autoSaved && (
             <span className="flex items-center gap-1 text-[10px] text-emerald-500 font-semibold animate-pulse">
@@ -129,15 +128,17 @@ export default function CapabilityIframe({
               Saved
             </span>
           )}
-          <a
-            href={url}
-            target="_blank"
-            rel="noreferrer"
-            className="flex items-center gap-1 text-xs text-[#9CA3AF] hover:text-[#6B4EFF] transition-colors"
-            title="Open in new tab"
-          >
-            <ExternalLink className="w-3.5 h-3.5" />
-          </a>
+          {!capability.external && (
+            <a
+              href={url}
+              target="_blank"
+              rel="noreferrer"
+              className="flex items-center gap-1 text-xs text-[#9CA3AF] hover:text-[#6B4EFF] transition-colors"
+              title="Open in new tab"
+            >
+              <ExternalLink className="w-3.5 h-3.5" />
+            </a>
+          )}
           <button
             onClick={onClose}
             className="w-7 h-7 flex items-center justify-center rounded-lg text-[#C4C9D4] hover:text-[#374151] hover:bg-[#F5F6FA] transition-colors"
@@ -148,36 +149,78 @@ export default function CapabilityIframe({
         </div>
       </div>
 
-      {/* Loading progress bar */}
-      {!loaded && (
-        <div className="flex-shrink-0 h-0.5 bg-[#F5F6FA] overflow-hidden">
+      {/* External tool — launch screen */}
+      {capability.external ? (
+        <div className="flex-1 flex flex-col items-center justify-center gap-6 px-8 py-12 bg-[#F5F6FA]">
+          {/* Icon */}
           <div
-            className="h-full bg-[#6B4EFF] rounded-full"
-            style={{ width: "40%", animation: "aida-progress 1.4s ease-in-out infinite" }}
+            className="w-20 h-20 rounded-3xl flex items-center justify-center shadow-lg"
+            style={{ background: capability.gradient }}
+          >
+            <span className="text-4xl select-none">{capability.emoji}</span>
+          </div>
+
+          {/* Title + description */}
+          <div className="text-center max-w-sm">
+            <h2 className="text-xl font-bold text-[#111827] mb-2">{capability.title}</h2>
+            <p className="text-sm text-[#6B7280] leading-relaxed">{capability.description}</p>
+          </div>
+
+          {/* Domain pill */}
+          <div className="flex items-center gap-2 bg-white border border-[#E2E4EA] rounded-full px-4 py-2 shadow-sm">
+            <Globe className="w-3.5 h-3.5 text-[#9CA3AF]" />
+            <span className="text-xs text-[#6B7280] font-mono">{hostname}</span>
+          </div>
+
+          {/* Launch button */}
+          <a
+            href={url}
+            target="_blank"
+            rel="noreferrer"
+            onClick={() => mergeAndSave(projectId, { iframeURL: url })}
+            className="inline-flex items-center gap-2.5 bg-[#6B4EFF] text-white text-sm font-bold px-8 py-3.5 rounded-2xl shadow-lg hover:bg-[#5a3de8] hover:shadow-[0_8px_24px_rgba(107,78,255,.4)] transition-all active:scale-[.98]"
+          >
+            Launch {capability.title} Workspace
+            <ArrowUpRight className="w-4 h-4" />
+          </a>
+
+          <p className="text-[11px] text-[#C4C9D4] text-center max-w-xs">
+            This workspace runs on an external platform. It will open in a new tab where your session is fully supported.
+          </p>
+        </div>
+      ) : (
+        <>
+          {/* Loading progress bar */}
+          {!loaded && (
+            <div className="flex-shrink-0 h-0.5 bg-[#F5F6FA] overflow-hidden">
+              <div
+                className="h-full bg-[#6B4EFF] rounded-full"
+                style={{ width: "40%", animation: "aida-progress 1.4s ease-in-out infinite" }}
+              />
+            </div>
+          )}
+
+          {/* Loading overlay */}
+          {!loaded && (
+            <div className="absolute inset-0 top-[53px] flex flex-col items-center justify-center gap-4 bg-white z-10 pointer-events-none">
+              <div className="w-10 h-10 rounded-full border-[3px] border-[#EEE9FF] border-t-[#6B4EFF] animate-spin" />
+              <p className="text-sm font-medium text-[#6B7280]">Opening Campaign Workspace...</p>
+            </div>
+          )}
+
+          {/* Embedded iframe */}
+          <iframe
+            ref={iframeRef}
+            key={url}
+            src={url}
+            title={`${capability.title} Workspace`}
+            className="flex-1 w-full border-none"
+            allow="clipboard-write; clipboard-read; fullscreen"
+            onLoad={handleLoad}
+            style={{ minHeight: 0 }}
           />
-        </div>
+        </>
       )}
-
-      {/* Loading overlay */}
-      {!loaded && (
-        <div className="absolute inset-0 top-[53px] flex flex-col items-center justify-center gap-4 bg-white z-10 pointer-events-none">
-          <div className="w-10 h-10 rounded-full border-[3px] border-[#EEE9FF] border-t-[#6B4EFF] animate-spin" />
-          <p className="text-sm font-medium text-[#6B7280]">Opening Campaign Workspace...</p>
-        </div>
-      )}
-
-      {/* Iframe */}
-      <iframe
-        ref={iframeRef}
-        key={url}
-        src={url}
-        title={`${capability.title} Workspace`}
-        className="flex-1 w-full border-none"
-        allow="clipboard-write; clipboard-read; fullscreen"
-        sandbox="allow-same-origin allow-scripts allow-forms allow-popups allow-popups-to-escape-sandbox"
-        onLoad={handleLoad}
-        style={{ minHeight: 0 }}
-      />
     </div>
   );
 }
