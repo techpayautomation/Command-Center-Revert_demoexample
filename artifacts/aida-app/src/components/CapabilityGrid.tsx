@@ -11,7 +11,7 @@ interface Capability {
 }
 
 const MAVIC_URL  = "https://app.mavic.ai/home/announcements/releases";
-const SPROUTS_URL = "https://abm.sprouts.ai/";
+const SPROUTS_URL = "https://abm.sprouts.ai/login";
 const GTM_URL     = "https://gtm.sprouts.ai/login";
 
 const CAPABILITIES: Capability[] = [

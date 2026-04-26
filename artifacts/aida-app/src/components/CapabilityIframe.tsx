@@ -87,7 +87,7 @@ export default function CapabilityIframe({
   };
 
   return (
-    <div className="flex flex-col h-full rounded-2xl overflow-hidden border border-[#E2E4EA] shadow-md bg-white">
+    <div className="relative flex flex-col h-full rounded-2xl overflow-hidden border border-[#E2E4EA] shadow-md bg-white">
       {/* Top nav bar */}
       <div className="flex-shrink-0 flex items-center justify-between px-4 py-3 border-b border-[#E2E4EA] bg-white">
         {/* Left — back + breadcrumb */}
@@ -158,6 +158,14 @@ export default function CapabilityIframe({
         </div>
       )}
 
+      {/* Loading overlay */}
+      {!loaded && (
+        <div className="absolute inset-0 top-[53px] flex flex-col items-center justify-center gap-4 bg-white z-10 pointer-events-none">
+          <div className="w-10 h-10 rounded-full border-[3px] border-[#EEE9FF] border-t-[#6B4EFF] animate-spin" />
+          <p className="text-sm font-medium text-[#6B7280]">Opening Campaign Workspace...</p>
+        </div>
+      )}
+
       {/* Iframe */}
       <iframe
         ref={iframeRef}
@@ -165,7 +173,8 @@ export default function CapabilityIframe({
         src={url}
         title={`${capability.title} Workspace`}
         className="flex-1 w-full border-none"
-        allow="fullscreen"
+        allow="clipboard-write; clipboard-read; fullscreen"
+        sandbox="allow-same-origin allow-scripts allow-forms allow-popups allow-popups-to-escape-sandbox"
         onLoad={handleLoad}
         style={{ minHeight: 0 }}
       />

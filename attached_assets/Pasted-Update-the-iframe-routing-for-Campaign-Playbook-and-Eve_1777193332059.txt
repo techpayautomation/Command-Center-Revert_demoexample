@@ -1,0 +1,145 @@
+Update the iframe routing for Campaign Playbook and Event Playbook blocks.
+
+Do NOT change UI layout.
+Do NOT modify other working blocks.
+Only update the URLs and history handling.
+
+--------------------------------------------------
+1 — UPDATE CAMPAIGN PLAYBOOK BLOCK
+--------------------------------------------------
+
+Change iframe URL from:
+
+https://abm.sprouts.ai/
+
+To:
+
+https://abm.sprouts.ai/login
+
+When user clicks:
+
+Campaign Playbook
+
+Do:
+
+Open iframe with:
+
+https://abm.sprouts.ai/login
+
+Also:
+
+Store campaign type:
+
+"campaign_playbook"
+
+Add to history list.
+
+--------------------------------------------------
+2 — UPDATE EVENT PLAYBOOK BLOCK
+--------------------------------------------------
+
+Change iframe URL from:
+
+https://abm.sprouts.ai/
+
+To:
+
+https://abm.sprouts.ai/login
+
+When user clicks:
+
+Event Playbook
+
+Do:
+
+Open iframe with:
+
+https://abm.sprouts.ai/login
+
+Store campaign type:
+
+"event_playbook"
+
+Add to history.
+
+--------------------------------------------------
+3 — ENSURE HISTORY LOADS SAME URL
+--------------------------------------------------
+
+When user clicks:
+
+History → Campaign Playbook
+OR
+History → Event Playbook
+
+Load iframe using stored URL.
+
+Example history object:
+
+{
+ id: "campaign_002",
+ name: "Campaign Playbook",
+ type: "campaign_playbook",
+ iframeURL: "https://abm.sprouts.ai/login",
+ timestamp: Date.now()
+}
+
+Important:
+
+Do NOT load default URL.
+
+Load stored iframeURL.
+
+--------------------------------------------------
+4 — ADD LOGIN-PERSISTENCE SUPPORT
+--------------------------------------------------
+
+If user logs into sprouts.ai inside iframe:
+
+Do NOT reload iframe unnecessarily.
+
+Keep session alive.
+
+Allow cookies.
+
+Set iframe attributes:
+
+allow="clipboard-write; clipboard-read"
+
+sandbox="allow-same-origin allow-scripts allow-forms allow-popups"
+
+--------------------------------------------------
+5 — SHOW LOADING STATE
+--------------------------------------------------
+
+While iframe loads:
+
+Show loading spinner.
+
+Text:
+
+"Opening Campaign Workspace..."
+
+Hide spinner after iframe loads.
+
+--------------------------------------------------
+EXPECTED RESULT
+--------------------------------------------------
+
+Campaign Playbook:
+
+✔ Opens https://abm.sprouts.ai/login  
+✔ Login screen appears  
+✔ Works inside iframe  
+✔ Saves to history  
+
+Event Playbook:
+
+✔ Opens same login URL  
+✔ Loads correctly  
+✔ Saves to history  
+
+History:
+
+✔ Opens correct URL  
+✔ Restores previous workspace
