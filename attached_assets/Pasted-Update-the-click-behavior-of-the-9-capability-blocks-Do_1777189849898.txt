@@ -1,0 +1,225 @@
+Update the click behavior of the 9 capability blocks.
+
+Do NOT change UI layout.
+Do NOT change styling.
+Only update block click routing behavior.
+
+--------------------------------------------------
+1 — VIDEO BLOCK
+--------------------------------------------------
+
+When clicking:
+
+Video
+
+Open iframe with:
+
+https://app.mavic.ai/home/announcements/releases
+
+Behavior:
+
+• Load iframe inside workspace
+• Save campaign in history
+• Store campaign type = "video"
+
+--------------------------------------------------
+2 — SOCIAL BLOCK
+--------------------------------------------------
+
+When clicking:
+
+Social
+
+Open SAME iframe as Video.
+
+URL:
+
+https://app.mavic.ai/home/announcements/releases
+
+Campaign type:
+
+"social"
+
+Add to history list.
+
+--------------------------------------------------
+3 — CONTENT BLOCK
+--------------------------------------------------
+
+When clicking:
+
+Content
+
+Open SAME iframe as Video.
+
+URL:
+
+https://app.mavic.ai/home/announcements/releases
+
+Campaign type:
+
+"content"
+
+Add to history list.
+
+--------------------------------------------------
+4 — CAMPAIGN PLAYBOOK BLOCK
+--------------------------------------------------
+
+When clicking:
+
+Campaign Playbook
+
+Open iframe with:
+
+https://abm.sprouts.ai/
+
+Campaign type:
+
+"campaign_playbook"
+
+Add to history.
+
+--------------------------------------------------
+5 — EVENT PLAYBOOK BLOCK
+--------------------------------------------------
+
+When clicking:
+
+Event Playbook
+
+Open iframe with:
+
+https://abm.sprouts.ai/
+
+Campaign type:
+
+"event_playbook"
+
+Add to history.
+
+--------------------------------------------------
+6 — ABM BLOCK
+--------------------------------------------------
+
+When clicking:
+
+ABM
+
+Open iframe with:
+
+https://gtm.sprouts.ai/login
+
+Campaign type:
+
+"abm"
+
+Add to history.
+
+--------------------------------------------------
+7 — REMAINING BLOCKS → COMING SOON
+--------------------------------------------------
+
+For:
+
+Website  
+AEO / GEO  
+MDF  
+
+Do NOT open iframe.
+
+Instead:
+
+Show centered modal popup.
+
+--------------------------------------------------
+COMING SOON MODAL DESIGN
+--------------------------------------------------
+
+Title:
+
+Coming Soon 🚀
+
+Message:
+
+"This capability is under development and will be available soon."
+
+Buttons:
+
+Primary:
+
+OK
+
+Secondary:
+
+None
+
+Modal styling:
+
+• Rounded corners (16px)
+• Soft shadow
+• Centered screen
+• Fade animation
+
+--------------------------------------------------
+8 — HISTORY STORAGE UPDATE
+--------------------------------------------------
+
+Each block click must store:
+
+{
+ campaignId,
+ campaignName,
+ campaignType,
+ iframeURL,
+ timestamp
+}
+
+Example:
+
+{
+ id: "campaign_001",
+ name: "Social Campaign",
+ type: "social",
+ iframeURL: "https://app.mavic.ai/home/announcements/releases",
+ timestamp: Date.now()
+}
+
+--------------------------------------------------
+9 — HISTORY CLICK BEHAVIOR
+--------------------------------------------------
+
+When clicking history item:
+
+Load correct iframe URL.
+
+Restore previous session.
+
+Do NOT load default screen.
+
+Load stored URL.
+
+--------------------------------------------------
+FINAL EXPECTED RESULT
+--------------------------------------------------
+
+Block Behavior:
+
+Video → mavic.ai  
+Social → mavic.ai  
+Content → mavic.ai  
+
+Campaign Playbook → sprouts.ai  
+Event Playbook → sprouts.ai  
+
+ABM → gtm.sprouts.ai  
+
+Website → Coming Soon  
+AEO / GEO → Coming Soon  
+MDF → Coming Soon  
+
+All working blocks:
+
+✔ Save to history  
+✔ Resume session  
+✔ Load correct iframe
