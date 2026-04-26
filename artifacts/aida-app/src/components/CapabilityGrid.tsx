@@ -77,7 +77,6 @@ const CAPABILITIES: Capability[] = [
     gradient: "linear-gradient(135deg, #FF922B, #FFC078)",
     glow: "rgba(255,146,43,0.22)",
     iframeURL: GTM_URL,
-    external: true,
   },
   {
     id: "website",
