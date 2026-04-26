@@ -76,6 +76,14 @@ export default defineConfig({
           Origin: "https://abm.sprouts.ai",
           Referer: "https://abm.sprouts.ai/",
         },
+        configure: (proxy) => {
+          proxy.on("proxyRes", (proxyRes) => {
+            delete proxyRes.headers["x-frame-options"];
+            delete proxyRes.headers["content-security-policy"];
+            delete proxyRes.headers["content-security-policy-report-only"];
+            delete proxyRes.headers["x-content-type-options"];
+          });
+        },
       },
     },
   },
@@ -92,6 +100,14 @@ export default defineConfig({
         headers: {
           Origin: "https://abm.sprouts.ai",
           Referer: "https://abm.sprouts.ai/",
+        },
+        configure: (proxy) => {
+          proxy.on("proxyRes", (proxyRes) => {
+            delete proxyRes.headers["x-frame-options"];
+            delete proxyRes.headers["content-security-policy"];
+            delete proxyRes.headers["content-security-policy-report-only"];
+            delete proxyRes.headers["x-content-type-options"];
+          });
         },
       },
     },
