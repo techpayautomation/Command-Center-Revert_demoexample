@@ -66,6 +66,34 @@ export default defineConfig({
       strict: true,
       deny: ["**/.*"],
     },
+    proxy: {
+      "/proxy-abm": {
+        target: "https://abm.sprouts.ai",
+        changeOrigin: true,
+        secure: false,
+        rewrite: (path) => path.replace(/^\/proxy-abm/, ""),
+        configure: (proxy) => {
+          proxy.on("proxyRes", (proxyRes) => {
+            delete proxyRes.headers["x-frame-options"];
+            delete proxyRes.headers["content-security-policy"];
+            delete proxyRes.headers["x-content-type-options"];
+          });
+        },
+      },
+      "/proxy-gtm": {
+        target: "https://gtm.sprouts.ai",
+        changeOrigin: true,
+        secure: false,
+        rewrite: (path) => path.replace(/^\/proxy-gtm/, ""),
+        configure: (proxy) => {
+          proxy.on("proxyRes", (proxyRes) => {
+            delete proxyRes.headers["x-frame-options"];
+            delete proxyRes.headers["content-security-policy"];
+            delete proxyRes.headers["x-content-type-options"];
+          });
+        },
+      },
+    },
   },
   preview: {
     port,

@@ -1,0 +1,124 @@
+Implement a reverse proxy so that abm.sprouts.ai can load inside an iframe.
+
+Do NOT change UI layout.
+Do NOT modify existing navigation or blocks.
+Only add backend proxy support and update iframe URLs.
+
+--------------------------------------------------
+STEP 1 — INSTALL PROXY PACKAGE
+--------------------------------------------------
+
+Install dependency:
+
+npm install http-proxy-middleware
+
+--------------------------------------------------
+STEP 2 — ADD PROXY ROUTE TO SERVER
+--------------------------------------------------
+
+In server.js (or index.js), add the following:
+
+Import:
+
+const { createProxyMiddleware } = require("http-proxy-middleware");
+
+Then add proxy middleware BEFORE other routes:
+
+app.use(
+  "/proxy-abm",
+  createProxyMiddleware({
+    target: "https://abm.sprouts.ai",
+    changeOrigin: true,
+    secure: false,
+    pathRewrite: {
+      "^/proxy-abm": ""
+    },
+    onProxyReq: (proxyReq, req, res) => {
+      proxyReq.setHeader("Origin", "https://abm.sprouts.ai");
+    }
+  })
+);
+
+--------------------------------------------------
+STEP 3 — UPDATE IFRAME URL
+--------------------------------------------------
+
+Find where iframe loads:
+
+Campaign Playbook
+Event Playbook
+
+Replace iframe src:
+
+FROM:
+
+https://abm.sprouts.ai/login
+
+TO:
+
+/proxy-abm/login
+
+Example:
+
+<iframe
+  src="/proxy-abm/login"
+  width="100%"
+  height="100%"
+  allow="clipboard-read; clipboard-write"
+  sandbox="allow-scripts allow-same-origin allow-forms allow-popups">
+</iframe>
+
+--------------------------------------------------
+STEP 4 — UPDATE HISTORY STORAGE
+--------------------------------------------------
+
+When saving history item:
+
+Store proxied URL.
+
+Example:
+
+{
+ id: "campaign_001",
+ name: "Campaign Playbook",
+ iframeURL: "/proxy-abm/login",
+ timestamp: Date.now()
+}
+
+When reopening from history:
+
+Load stored iframeURL.
+
+Do NOT reload default external URL.
+
+--------------------------------------------------
+STEP 5 — ADD LOADING INDICATOR
+--------------------------------------------------
+
+Before iframe loads:
+
+Show message:
+
+"Opening Campaign Workspace..."
+
+Hide after iframe loads.
+
+--------------------------------------------------
+EXPECTED RESULT
+--------------------------------------------------
+
+Campaign Playbook:
+
+✔ Opens inside iframe  
+✔ Loads login screen  
+✔ No "refused to connect" error  
+
+Event Playbook:
+
+✔ Opens same workspace  
+✔ Loads correctly  
+
+History:
+
+✔ Reloads same iframe  
+✔ Restores workspace
