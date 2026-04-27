@@ -1,0 +1,121 @@
+Make two small visual improvements:
+
+1) Make the landing page logo more visible and prominent
+2) Make the Command Center logo background match the sidebar color (remove separate background box)
+
+Do NOT change layout structure.
+Do NOT resize sidebar logo.
+Only adjust visibility and background styling.
+
+--------------------------------------------------
+PART 1 — LANDING PAGE LOGO (MAKE MORE VISIBLE)
+--------------------------------------------------
+
+Current landing logo looks slightly faded/small.
+
+Improve visibility by:
+
+1) Slightly increasing size
+2) Increasing contrast
+3) Adding better spacing
+
+Update:
+
+.logo img {
+  height: 80px;   /* increase visibility */
+  width: auto;
+}
+
+Increase navbar height slightly:
+
+.navbar {
+  height: 96px;
+  display: flex;
+  align-items: center;
+}
+
+Improve logo sharpness:
+
+.logo img {
+  filter: contrast(1.1);
+}
+
+Add spacing:
+
+.logo {
+  margin-left: 18px;
+  margin-right: 24px;
+}
+
+Result:
+
+✔ Logo becomes clearly visible  
+✔ Looks premium  
+✔ Better brand presence  
+
+--------------------------------------------------
+PART 2 — COMMAND CENTER LOGO BACKGROUND FIX
+--------------------------------------------------
+
+Right now:
+
+Logo appears inside a slightly different background box.
+
+We want:
+
+Logo background = SAME as sidebar color.
+
+Remove extra background styling.
+
+Update:
+
+.sidebar-logo {
+  padding: 20px 12px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  background: transparent;  /* remove different color */
+  border-bottom: none;      /* remove divider if exists */
+}
+
+Ensure sidebar color controls background:
+
+.sidebar {
+  background-color: #F3F4F6;   /* or your existing sidebar color */
+}
+
+Result:
+
+✔ Logo blends naturally into sidebar  
+✔ No boxed background  
+✔ Cleaner professional look  
+
+--------------------------------------------------
+PART 3 — OPTIONAL POLISH (RECOMMENDED)
+--------------------------------------------------
+
+Add slight hover clarity to landing logo:
+
+.logo img:hover {
+  transform: scale(1.02);
+  transition: 0.2s ease;
+}
+
+This adds subtle polish.
+
+--------------------------------------------------
+EXPECTED RESULT
+--------------------------------------------------
+
+Landing Page:
+
+✔ Larger logo  
+✔ More visible  
+✔ Strong brand presence  
+
+Command Center:
+
+✔ Logo sits naturally in sidebar  
+✔ Same background color  
+✔ Cleaner visual alignment
