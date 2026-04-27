@@ -15,6 +15,7 @@ import BrandsPage from "@/pages/BrandsPage";
 import AnalyticsPage from "@/pages/AnalyticsPage";
 import ActivityPage from "@/pages/ActivityPage";
 import SettingsPage from "@/pages/SettingsPage";
+import HistoryPage from "@/pages/HistoryPage";
 import Login from "@/pages/Login";
 import Signup from "@/pages/Signup";
 
@@ -30,6 +31,7 @@ function Router() {
       <Route path="/resources" component={Resources} />
       <Route path="/dashboard" component={CommandCenter} />
       <Route path="/brands" component={BrandsPage} />
+      <Route path="/history" component={HistoryPage} />
       <Route path="/analytics" component={AnalyticsPage} />
       <Route path="/activity" component={ActivityPage} />
       <Route path="/settings" component={SettingsPage} />

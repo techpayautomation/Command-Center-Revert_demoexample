@@ -1,0 +1,242 @@
+Update UI layout to improve branding visibility and move History into the sidebar.
+
+Do NOT change business logic.
+Do NOT modify campaigns, iframe logic, or analytics.
+Only update layout and navigation structure.
+
+--------------------------------------------------
+PART 1 — MAKE LOGO VERY VISIBLE (LANDING PAGE)
+--------------------------------------------------
+
+Increase logo visibility on Landing Page.
+
+Update header logo:
+
+Increase logo size to:
+
+height: 48px to 56px
+
+Example:
+
+.logo {
+  height: 52px;
+  width: auto;
+}
+
+Make logo visually stronger:
+
+Add:
+
+margin-right: 12px;
+
+Ensure:
+
+Logo appears left side of:
+
+Platform
+Solutions
+Pricing
+Resources
+
+Do NOT show text "AIDA" next to logo.
+Logo alone should represent brand.
+
+--------------------------------------------------
+PART 2 — MAKE LOGO VERY VISIBLE (COMMAND CENTER)
+--------------------------------------------------
+
+In Command Center sidebar:
+
+Increase logo size.
+
+Current logo too small.
+
+Update:
+
+.sidebar-logo img {
+  height: 52px;
+  width: auto;
+  margin: 12px 0;
+}
+
+Also:
+
+Add slight spacing below logo:
+
+margin-bottom: 18px;
+
+Ensure:
+
+Logo is clearly visible at top left.
+
+Remove any duplicate small logos if present.
+
+--------------------------------------------------
+PART 3 — REMOVE LEFT HISTORY LONG BAR
+--------------------------------------------------
+
+Currently:
+
+There is a vertical floating history bar on left side of workspace.
+
+Remove:
+
+Entire vertical history strip.
+
+Remove component:
+
+HistorySidebarFloating
+OR
+LeftHistoryPanel
+
+Delete:
+
+Clock icon vertical strip.
+
+Delete:
+
+Slide-out history panel logic tied to that strip.
+
+Important:
+
+History data itself must NOT be deleted.
+
+Only UI removed.
+
+--------------------------------------------------
+PART 4 — ADD HISTORY INTO SIDEBAR MENU
+--------------------------------------------------
+
+Move History into main sidebar.
+
+Place:
+
+Above Analytics.
+
+Final sidebar order:
+
+Command Center  
+Brands  
+History   ← NEW POSITION  
+Analytics  
+Activity  
+Settings  
+
+Add new sidebar item:
+
+Icon: Clock icon  
+Label: History  
+
+Example:
+
+{
+  label: "History",
+  icon: ClockIcon,
+  route: "/history"
+}
+
+--------------------------------------------------
+PART 5 — CREATE HISTORY PAGE VIEW
+--------------------------------------------------
+
+When clicking:
+
+Sidebar → History
+
+Open full history page.
+
+Display:
+
+List of previous campaigns.
+
+Use existing history data.
+
+Layout:
+
+Title:
+
+History
+
+Subtitle:
+
+View previously opened campaigns and workspaces.
+
+Each history item should show:
+
+Campaign Name  
+Type  
+Brand Name  
+Last Opened Time  
+
+Example item:
+
+Video Campaign  
+Brand: Techpay  
+Last opened: 5 minutes ago
+
+Clicking history item:
+
+Open associated iframe workspace.
+
+Use stored:
+
+iframeURL
+
+--------------------------------------------------
+PART 6 — UPDATE HISTORY NAVIGATION
+--------------------------------------------------
+
+When opening history item:
+
+Load correct workspace.
+
+Example:
+
+openWorkspace(history.iframeURL);
+
+Do NOT open default screen.
+
+Restore last opened campaign.
+
+--------------------------------------------------
+PART 7 — REMOVE HISTORY COLLAPSE LOGIC
+--------------------------------------------------
+
+Remove:
+
+Expandable history sidebar logic.
+
+Remove:
+
+Collapsed history icon behavior.
+
+History now exists only in sidebar menu.
+
+--------------------------------------------------
+EXPECTED RESULT
+--------------------------------------------------
+
+Landing Page:
+
+✔ Logo large and clearly visible  
+✔ No small logo appearance  
+
+Command Center:
+
+✔ Logo large in sidebar  
+✔ Clean layout  
+
+History:
+
+✔ No floating history bar  
+✔ History accessible from sidebar  
+✔ Clicking history opens workspace  
+
+Sidebar Order:
+
+Command Center  
+Brands  
+History  
+Analytics  
+Activity  
+Settings
