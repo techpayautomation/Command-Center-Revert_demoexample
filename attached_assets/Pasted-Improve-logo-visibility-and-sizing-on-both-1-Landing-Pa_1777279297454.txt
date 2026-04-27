@@ -1,0 +1,146 @@
+Improve logo visibility and sizing on both:
+
+1) Landing Page
+2) Command Center Sidebar
+
+Do NOT change layout structure.
+Do NOT change navigation.
+Only update logo sizing and spacing.
+
+--------------------------------------------------
+PART 1 — LANDING PAGE LOGO (MAKE MORE PROMINENT)
+--------------------------------------------------
+
+Increase logo size in the top navigation bar.
+
+Current logo is too small.
+
+Update:
+
+.logo img {
+  height: 60px;
+  width: auto;
+}
+
+Add vertical alignment:
+
+.navbar-logo {
+  display: flex;
+  align-items: center;
+}
+
+Add spacing:
+
+.logo {
+  margin-right: 16px;
+}
+
+Ensure:
+
+Logo does NOT overflow navbar height.
+
+Navbar height should support logo.
+
+Set:
+
+.navbar {
+  height: 72px;
+}
+
+Result:
+
+Landing page logo becomes clearly visible and strong.
+
+--------------------------------------------------
+PART 2 — COMMAND CENTER SIDEBAR LOGO (FIT SIDEBAR WIDTH)
+--------------------------------------------------
+
+In sidebar:
+
+Make logo fill available width.
+
+But keep aspect ratio.
+
+Update:
+
+.sidebar-logo {
+  padding: 16px 12px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+Update logo:
+
+.sidebar-logo img {
+  width: 100%;
+  max-width: 150px;
+  height: auto;
+}
+
+Ensure:
+
+Logo fits perfectly inside sidebar width.
+
+Do NOT allow overflow.
+
+Do NOT stretch logo.
+
+--------------------------------------------------
+PART 3 — ADD VISUAL EMPHASIS (OPTIONAL BUT RECOMMENDED)
+--------------------------------------------------
+
+Add subtle divider under logo.
+
+Example:
+
+.sidebar-logo {
+  border-bottom: 1px solid #E5E7EB;
+  margin-bottom: 12px;
+}
+
+This visually separates:
+
+Logo
+Navigation
+
+Improves clarity.
+
+--------------------------------------------------
+PART 4 — ENSURE RESPONSIVE BEHAVIOR
+--------------------------------------------------
+
+For smaller screens:
+
+Limit logo size.
+
+Example:
+
+@media (max-width: 768px) {
+
+  .logo img {
+    height: 48px;
+  }
+
+  .sidebar-logo img {
+    max-width: 120px;
+  }
+
+}
+
+--------------------------------------------------
+EXPECTED RESULT
+--------------------------------------------------
+
+Landing Page:
+
+✔ Larger logo  
+✔ Highly visible  
+✔ Balanced with navbar  
+
+Command Center:
+
+✔ Logo fits sidebar width  
+✔ No overflow  
+✔ Clean alignment  
+✔ Strong brand presence

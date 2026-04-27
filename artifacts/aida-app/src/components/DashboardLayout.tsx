@@ -42,10 +42,13 @@ export default function DashboardLayout({ children, title }: { children: React.R
 
       <div className="flex h-screen overflow-hidden bg-[#F5F6FA]">
         {/* ── Sidebar ── */}
-        <aside className="w-52 flex-shrink-0 bg-white border-r border-[#E2E4EA] flex flex-col py-4 overflow-hidden">
+        <aside className="w-52 flex-shrink-0 bg-white border-r border-[#E2E4EA] flex flex-col pb-4 overflow-hidden">
           {/* Logo only — no text */}
-          <div className="flex items-center mb-6" style={{ paddingLeft: "16px", paddingTop: "6px", paddingBottom: "6px" }}>
-            <img src={logoPath} alt="AIDA" className="object-contain" style={{ height: "52px", width: "auto" }} />
+          <div
+            className="flex items-center justify-center"
+            style={{ padding: "16px 12px 16px 12px", borderBottom: "1px solid #E5E7EB", marginBottom: "12px" }}
+          >
+            <img src={logoPath} alt="AIDA" className="object-contain" style={{ width: "100%", maxWidth: "150px", height: "auto" }} />
           </div>
 
           <nav className="flex-1 px-2 space-y-0.5 overflow-y-auto">
