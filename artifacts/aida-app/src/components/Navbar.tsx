@@ -14,12 +14,12 @@ export default function Navbar() {
   return (
     <header className="bg-white border-b border-[#E2E4EA] sticky top-0 z-50">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-[110px]">
-          <Link href="/" className="flex items-center" style={{ transition: "transform 0.2s ease" }}
+        <div className="flex items-center justify-between h-[120px]">
+          <Link href="/" className="flex items-center h-full" style={{ transition: "transform 0.2s ease", marginLeft: "20px", marginRight: "28px", paddingTop: 0, paddingBottom: 0 }}
             onMouseEnter={e => (e.currentTarget as HTMLElement).style.transform = "scale(1.02)"}
             onMouseLeave={e => (e.currentTarget as HTMLElement).style.transform = "scale(1)"}
           >
-            <img src={logoPath} alt="AIDA AI" style={{ height: "96px", width: "auto", marginLeft: "20px", marginRight: "28px", filter: "contrast(1.12)" }} />
+            <img src={logoPath} alt="AIDA AI" style={{ height: "100%", maxHeight: "100%", width: "auto", objectFit: "contain", filter: "contrast(1.12)" }} />
           </Link>
           <nav className="hidden md:flex items-center gap-8">
             {navLinks.map((link) => (
