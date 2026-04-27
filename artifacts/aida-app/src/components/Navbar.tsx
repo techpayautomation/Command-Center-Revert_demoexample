@@ -14,9 +14,9 @@ export default function Navbar() {
   return (
     <header className="bg-white border-b border-[#E2E4EA] sticky top-0 z-50">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-[72px]">
+        <div className="flex items-center justify-between h-[90px]">
           <Link href="/" className="flex items-center">
-            <img src={logoPath} alt="AIDA AI" style={{ height: "60px", width: "auto", marginRight: "16px" }} />
+            <img src={logoPath} alt="AIDA AI" style={{ height: "72px", width: "auto", marginLeft: "16px", marginRight: "20px", filter: "contrast(1.05)" }} />
           </Link>
           <nav className="hidden md:flex items-center gap-8">
             {navLinks.map((link) => (

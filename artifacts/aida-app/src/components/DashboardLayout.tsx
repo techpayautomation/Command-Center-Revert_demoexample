@@ -46,9 +46,9 @@ export default function DashboardLayout({ children, title }: { children: React.R
           {/* Logo only — no text */}
           <div
             className="flex items-center justify-center"
-            style={{ padding: "16px 12px 16px 12px", borderBottom: "1px solid #E5E7EB", marginBottom: "12px" }}
+            style={{ padding: "20px 12px", borderBottom: "1px solid #E5E7EB", marginBottom: "12px", backgroundColor: "#F8F7FF" }}
           >
-            <img src={logoPath} alt="AIDA" className="object-contain" style={{ width: "100%", maxWidth: "150px", height: "auto" }} />
+            <img src={logoPath} alt="AIDA" className="object-contain" style={{ width: "100%", maxWidth: "180px", height: "auto" }} />
           </div>
 
           <nav className="flex-1 px-2 space-y-0.5 overflow-y-auto">

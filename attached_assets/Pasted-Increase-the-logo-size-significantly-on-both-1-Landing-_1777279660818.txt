@@ -1,0 +1,141 @@
+Increase the logo size significantly on both:
+
+1) Landing Page header
+2) Command Center sidebar
+
+Make the logo visually dominant but clean.
+Do NOT distort aspect ratio.
+Do NOT overlap layout elements.
+
+--------------------------------------------------
+PART 1 — LANDING PAGE LOGO (MAKE VERY LARGE)
+--------------------------------------------------
+
+Current logo still looks small.
+
+Increase logo size further.
+
+Update:
+
+.logo img {
+  height: 72px;
+  width: auto;
+}
+
+Increase navbar height to support larger logo.
+
+Update:
+
+.navbar {
+  height: 90px;
+  display: flex;
+  align-items: center;
+}
+
+Add spacing around logo:
+
+.logo {
+  margin-left: 16px;
+  margin-right: 20px;
+}
+
+Ensure:
+
+Navigation items (Platform, Solutions, Pricing, Resources)
+remain vertically centered.
+
+Result:
+
+Landing page logo becomes highly visible and brand-focused.
+
+--------------------------------------------------
+PART 2 — COMMAND CENTER SIDEBAR LOGO (FILL SIDEBAR)
+--------------------------------------------------
+
+Make sidebar logo fill width strongly.
+
+Current logo still too small.
+
+Update:
+
+.sidebar-logo {
+  padding: 20px 12px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+Update:
+
+.sidebar-logo img {
+  width: 100%;
+  max-width: 180px;
+  height: auto;
+}
+
+This makes logo occupy most of sidebar width.
+
+--------------------------------------------------
+PART 3 — ADD BRAND EMPHASIS BACKGROUND
+--------------------------------------------------
+
+Add subtle highlight behind sidebar logo.
+
+Update:
+
+.sidebar-logo {
+  background-color: #F8F7FF;
+  border-bottom: 1px solid #E5E7EB;
+}
+
+This visually emphasizes brand presence.
+
+--------------------------------------------------
+PART 4 — ADD LANDING PAGE LOGO EMPHASIS
+--------------------------------------------------
+
+Add slight bold presence:
+
+.logo img {
+  filter: contrast(1.05);
+}
+
+This makes logo pop slightly.
+
+--------------------------------------------------
+PART 5 — MOBILE RESPONSIVENESS
+--------------------------------------------------
+
+Ensure large logos scale properly.
+
+Add:
+
+@media (max-width: 768px) {
+
+  .logo img {
+    height: 56px;
+  }
+
+  .sidebar-logo img {
+    max-width: 140px;
+  }
+
+}
+
+--------------------------------------------------
+EXPECTED RESULT
+--------------------------------------------------
+
+Landing Page:
+
+✔ Much larger logo  
+✔ Highly visible brand  
+✔ Balanced navigation  
+
+Command Center:
+
+✔ Logo fills sidebar width  
+✔ Looks premium  
+✔ Clearly visible  
+
+Brand presence becomes visually strong.
