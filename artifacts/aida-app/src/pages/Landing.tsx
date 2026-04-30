@@ -399,28 +399,28 @@ export default function Landing() {
           </h2>
           <p className="text-[#6B7280] mt-3 text-base">Every format your marketing team needs, generated instantly.</p>
         </div>
-        <div className="grid grid-cols-3 gap-6">
-          {contentTypes.map((type, idx) => (
-            <div
-              key={type.label}
-              className="group bg-white border border-[#E2E4EA] rounded-2xl p-5 flex flex-col items-center gap-3 hover:border-[#6B4EFF]/40 hover:-translate-y-1 transition-all duration-200 cursor-default"
-              style={{
-                transitionDelay: `${idx * 30}ms`,
-              }}
-              data-testid={`content-type-${idx}`}
-            >
-              <div className="w-10 h-10 bg-[#EEE9FF] rounded-xl flex items-center justify-center group-hover:bg-[#6B4EFF] transition-colors duration-200">
-                <type.icon className="w-5 h-5 text-[#6B4EFF] group-hover:text-white transition-colors duration-200" />
+        <div className="max-w-[900px] mx-auto">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            {contentTypes.map((type, idx) => (
+              <div
+                key={type.label}
+                className="group bg-white border border-[#E2E4EA] rounded-2xl p-5 flex flex-col items-center gap-3 hover:border-[#6B4EFF]/40 hover:-translate-y-1 transition-all duration-200 cursor-default"
+                style={{ transitionDelay: `${idx * 30}ms` }}
+                data-testid={`content-type-${idx}`}
+              >
+                <div className="w-10 h-10 bg-[#EEE9FF] rounded-xl flex items-center justify-center group-hover:bg-[#6B4EFF] transition-colors duration-200">
+                  <type.icon className="w-5 h-5 text-[#6B4EFF] group-hover:text-white transition-colors duration-200" />
+                </div>
+                <span className="text-xs font-semibold text-[#374151] text-center leading-tight">{type.label}</span>
               </div>
-              <span className="text-xs font-semibold text-[#374151] text-center leading-tight">{type.label}</span>
+            ))}
+            {/* +more card */}
+            <div className="bg-gradient-to-br from-[#EEE9FF] to-[#F5F6FA] border border-[#6B4EFF]/20 rounded-2xl p-5 flex flex-col items-center justify-center gap-2 cursor-default">
+              <div className="w-10 h-10 bg-[#6B4EFF] rounded-xl flex items-center justify-center">
+                <span className="text-white font-bold text-lg leading-none">+</span>
+              </div>
+              <span className="text-xs font-semibold text-[#6B4EFF] text-center">More Coming</span>
             </div>
-          ))}
-          {/* +more card */}
-          <div className="bg-gradient-to-br from-[#EEE9FF] to-[#F5F6FA] border border-[#6B4EFF]/20 rounded-2xl p-5 flex flex-col items-center justify-center gap-2 cursor-default">
-            <div className="w-10 h-10 bg-[#6B4EFF] rounded-xl flex items-center justify-center">
-              <span className="text-white font-bold text-lg leading-none">+</span>
-            </div>
-            <span className="text-xs font-semibold text-[#6B4EFF] text-center">More Coming</span>
           </div>
         </div>
       </section>
