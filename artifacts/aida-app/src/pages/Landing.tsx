@@ -6,6 +6,7 @@ import {
   ArrowRight, Sparkles, Target, Zap, BarChart3,
   Image, Mail, Bookmark, Video, FileText, Search,
   Globe, PenLine, TrendingUp, Layers,
+  Megaphone, CalendarDays, Crosshair, DollarSign, Compass,
 } from "lucide-react";
 
 /* ─────────────────────────────────────────
@@ -200,6 +201,12 @@ const contentTypes = [
   { label: "SEO Content", icon: TrendingUp },
   { label: "Brochures", icon: Bookmark },
   { label: "Reports", icon: FileText },
+  { label: "Campaign Playbook", icon: Megaphone },
+  { label: "Event Playbook", icon: CalendarDays },
+  { label: "Website", icon: Globe },
+  { label: "ABM", icon: Crosshair },
+  { label: "AEO / GEO", icon: Compass },
+  { label: "MDF", icon: DollarSign },
 ];
 
 /* ─────────────────────────────────────────
@@ -394,7 +401,7 @@ export default function Landing() {
         <div className="text-center mb-14">
           <span className="text-xs font-bold text-[#6B4EFF] uppercase tracking-widest">Content Formats</span>
           <h2 className="text-4xl font-bold text-[#111827] mt-3 tracking-tight">
-            10+ Content Types From One Brief
+            15+ Content Types From One Brief
           </h2>
           <p className="text-[#6B7280] mt-3 text-base">Every format your marketing team needs, generated instantly.</p>
         </div>

@@ -1,0 +1,100 @@
+Add the missing content blocks to the "Content Types" section on the landing page.
+
+IMPORTANT:
+- Do NOT remove existing blocks
+- Do NOT change current layout
+- Do NOT add descriptions
+- Only add block names
+- Use same styling as existing blocks
+- Place new blocks in the same grid layout
+
+--------------------------------------------------
+PART 1 — EXISTING BLOCKS MUST REMAIN
+--------------------------------------------------
+
+Keep these unchanged:
+
+Video  
+Social Media Images  
+Blog Posts  
+Email Sequences  
+Search Ads  
+Landing Pages  
+SEO Content  
+Brochures  
+Reports  
+More Coming  
+
+--------------------------------------------------
+PART 2 — ADD THESE MISSING BLOCKS
+--------------------------------------------------
+
+Add the following new blocks using the SAME card style:
+
+Campaign Playbook  
+Event Playbook  
+Website  
+ABM  
+AEO / GEO  
+MDF  
+
+These should appear as additional cards in the grid.
+
+--------------------------------------------------
+PART 3 — MATCH EXISTING UI STYLE
+--------------------------------------------------
+
+Each new block must:
+
+✔ Use same card size  
+✔ Use same icon style  
+✔ Use same font  
+✔ Use same hover behavior  
+✔ Use same spacing  
+
+Use placeholder icons if needed.
+
+Example icons:
+
+Campaign Playbook → megaphone icon  
+Event Playbook → calendar icon  
+Website → globe icon  
+ABM → target icon  
+AEO / GEO → search icon  
+MDF → money/budget icon  
+
+--------------------------------------------------
+PART 4 — GRID SHOULD AUTO-EXPAND
+--------------------------------------------------
+
+Do NOT break layout.
+
+If needed:
+
+Automatically create new rows.
+
+Use existing grid system.
+
+Example:
+
+grid-template-columns:
+repeat(auto-fit, minmax(220px, 1fr));
+
+--------------------------------------------------
+EXPECTED RESULT
+--------------------------------------------------
+
+Landing Page Content Section:
+
+Existing blocks remain.
+
+New blocks added:
+
+Campaign Playbook  
+Event Playbook  
+Website  
+ABM  
+AEO / GEO  
+MDF  
+
+All styled exactly like existing cards.
