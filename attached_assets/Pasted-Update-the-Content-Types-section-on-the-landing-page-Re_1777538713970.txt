@@ -1,0 +1,142 @@
+Update the "Content Types" section on the landing page.
+
+Remove all existing blocks and replace them with exactly 9 fixed service blocks.
+
+Keep the layout clean and structured as a 3×3 grid.
+
+Also keep the "+ More Coming" block after these 9 blocks.
+
+--------------------------------------------------
+PART 1 — REMOVE ALL CURRENT BLOCKS
+--------------------------------------------------
+
+Delete these existing blocks:
+
+Video  
+Social Media Images  
+Blog Posts  
+Email Sequences  
+Search Ads  
+Landing Pages  
+SEO Content  
+Brochures  
+Reports  
+
+Remove all previous content-type cards completely.
+
+--------------------------------------------------
+PART 2 — ADD EXACTLY THESE 9 BLOCKS
+--------------------------------------------------
+
+Add these blocks in this exact order:
+
+Row 1:
+
+Video  
+Social  
+Content  
+
+Row 2:
+
+Campaign Playbook  
+Event Playbook  
+Website  
+
+Row 3:
+
+ABM  
+AEO / GEO  
+MDF  
+
+These must appear exactly in this sequence.
+
+Do not rename them.
+
+Use these exact labels.
+
+--------------------------------------------------
+PART 3 — KEEP "+ MORE COMING" BLOCK
+--------------------------------------------------
+
+After the 9 blocks:
+
+Add:
+
++ More Coming
+
+This should appear as the final card.
+
+So total:
+
+9 service blocks  
++ 1 More Coming block
+
+--------------------------------------------------
+PART 4 — ENFORCE 3×3 GRID STRUCTURE
+--------------------------------------------------
+
+Force fixed grid layout:
+
+Update grid:
+
+.content-grid {
+
+  display: grid;
+
+  grid-template-columns: repeat(3, 1fr);
+
+  gap: 24px;
+
+}
+
+Ensure:
+
+✔ Always 3 columns  
+✔ Always 3 rows  
+✔ Clean spacing  
+
+"+ More Coming" should appear as the next card after grid.
+
+--------------------------------------------------
+PART 5 — USE SAME CARD STYLE
+--------------------------------------------------
+
+All new blocks must:
+
+✔ Use same card design  
+✔ Same rounded corners  
+✔ Same icon style  
+✔ Same hover effect  
+✔ Same typography  
+
+Use simple icons:
+
+Video → video icon  
+Social → social/chat icon  
+Content → document icon  
+Campaign Playbook → megaphone icon  
+Event Playbook → calendar icon  
+Website → globe icon  
+ABM → target icon  
+AEO / GEO → search icon  
+MDF → money icon  
+
+--------------------------------------------------
+EXPECTED FINAL LAYOUT
+--------------------------------------------------
+
+Row 1:
+
+Video | Social | Content
+
+Row 2:
+
+Campaign Playbook | Event Playbook | Website
+
+Row 3:
+
+ABM | AEO / GEO | MDF
+
+Final Block:
+
++ More Coming
