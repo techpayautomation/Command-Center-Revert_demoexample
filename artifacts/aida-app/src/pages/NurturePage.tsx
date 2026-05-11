@@ -1,9 +1,10 @@
 import { useState, useEffect, useRef } from "react";
+import { useLocation } from "wouter";
 import {
   Mail, Linkedin, MessageSquare, Video, FileText, ArrowRight,
   Sparkles, Play, CheckCircle2, Clock, Send, RefreshCw, Edit3,
   ChevronRight, BarChart3, Users, MousePointerClick, MessageCircle,
-  Loader2, AlertCircle, Zap, X,
+  Loader2, AlertCircle, Zap, X, Phone, Calendar, ExternalLink,
 } from "lucide-react";
 import DashboardLayout from "@/components/DashboardLayout";
 
@@ -190,10 +191,76 @@ const CHANNELS = [
   { id: "content", label: "Content Download",  icon: FileText,       available: false },
 ];
 
-/* ─────────────────────────────────────────────
-   Main Page
-───────────────────────────────────────────── */
+/* ─── Booking Modal ─── */
+const SLOTS = [
+  { label: "Today",     time: "3:00 PM AEST",  date: "Mon 12 May"  },
+  { label: "Tomorrow",  time: "10:00 AM AEST", date: "Tue 13 May"  },
+  { label: "Tomorrow",  time: "2:00 PM AEST",  date: "Tue 13 May"  },
+  { label: "Wednesday", time: "11:00 AM AEST", date: "Wed 14 May"  },
+];
+
+function BookingModal({ lead, onClose, onBooked }: { lead: { company: string; contact: string } | null; onClose: () => void; onBooked: () => void }) {
+  const [selected, setSelected] = useState<number | null>(null);
+  const [confirmed, setConfirmed] = useState(false);
+  if (!lead) return null;
+  return (
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4" style={{ background: "rgba(17,24,39,0.5)", backdropFilter: "blur(4px)" }} onClick={onClose}>
+      <div className="bg-white rounded-2xl shadow-2xl p-6 max-w-md w-full" onClick={e => e.stopPropagation()}>
+        {!confirmed ? (
+          <>
+            <div className="flex items-center gap-3 mb-4">
+              <div className="w-10 h-10 bg-[#EEE9FF] rounded-xl flex items-center justify-center flex-shrink-0">
+                <Phone className="w-5 h-5 text-[#6B4EFF]" />
+              </div>
+              <div>
+                <h3 className="text-sm font-bold text-[#111827]">Book Discovery Call</h3>
+                <p className="text-xs text-[#6B7280]">{lead.contact} · {lead.company}</p>
+              </div>
+              <button onClick={onClose} className="ml-auto"><X className="w-4 h-4 text-[#9CA3AF]" /></button>
+            </div>
+            <p className="text-xs text-[#6B7280] mb-3">AIDA Sales AI will join the call and handle the full discovery conversation. Select a time slot:</p>
+            <div className="space-y-2 mb-4">
+              {SLOTS.map((s, i) => (
+                <button key={i} onClick={() => setSelected(i)}
+                  className={`w-full flex items-center justify-between px-4 py-3 rounded-xl border-2 text-sm transition-all ${selected === i ? "border-[#6B4EFF] bg-[#EEE9FF]" : "border-[#E2E4EA] hover:border-[#6B4EFF]/40"}`}>
+                  <span className="font-semibold text-[#111827]">{s.label} — {s.time}</span>
+                  <span className="text-[11px] text-[#9CA3AF]">{s.date}</span>
+                </button>
+              ))}
+            </div>
+            <div className="flex gap-2">
+              <button onClick={onClose} className="flex-1 border border-[#E2E4EA] text-xs font-semibold text-[#6B7280] py-2.5 rounded-xl hover:border-[#9CA3AF] transition-all">Cancel</button>
+              <button disabled={selected === null} onClick={() => setConfirmed(true)}
+                className="flex-1 bg-[#6B4EFF] text-white text-xs font-bold py-2.5 rounded-xl hover:bg-[#5a3de8] transition-all disabled:opacity-40 disabled:cursor-not-allowed">
+                Confirm Booking
+              </button>
+            </div>
+          </>
+        ) : (
+          <div className="text-center py-4">
+            <div className="w-14 h-14 bg-emerald-50 rounded-2xl flex items-center justify-center mx-auto mb-3">
+              <CheckCircle2 className="w-7 h-7 text-emerald-500" />
+            </div>
+            <h3 className="text-base font-bold text-[#111827] mb-1">Call Booked!</h3>
+            <p className="text-sm text-[#6B7280] mb-1">
+              {selected !== null && `${SLOTS[selected].label}, ${SLOTS[selected].date} at ${SLOTS[selected].time}`}
+            </p>
+            <p className="text-xs text-[#9CA3AF] mb-5">AIDA Sales AI will call {lead.contact} and conduct the full discovery session. You'll receive a transcript and insights after the call.</p>
+            <div className="flex gap-2">
+              <button onClick={onClose} className="flex-1 border border-[#E2E4EA] text-xs font-semibold text-[#6B7280] py-2.5 rounded-xl">Close</button>
+              <button onClick={onBooked} className="flex-1 bg-[#6B4EFF] text-white text-xs font-bold py-2.5 rounded-xl hover:bg-[#5a3de8] flex items-center justify-center gap-1.5">
+                <ExternalLink className="w-3.5 h-3.5" /> View AI Calls
+              </button>
+            </div>
+          </div>
+        )}
+      </div>
+    </div>
+  );
+}
+
 export default function NurturePage() {
+  const [, navigate] = useLocation();
   const [leads, setLeads] = useState<Lead[]>([]);
   const [campaignName, setCampaignName] = useState("Q2 Enterprise Nurture Sequence");
   const [channel, setChannel] = useState("email");
@@ -201,6 +268,7 @@ export default function NurturePage() {
   const [activeStep, setActiveStep] = useState<number | null>(null);
   const [runPhase, setRunPhase] = useState<"idle" | "running" | "done">("idle");
   const [results, setResults] = useState<{ leads: { company: string; opened: boolean; clicked: boolean; replied: boolean }[] }>({ leads: [] });
+  const [bookingLead, setBookingLead] = useState<{ company: string; contact: string } | null>(null);
   const runTimers = useRef<ReturnType<typeof setTimeout>[]>([]);
 
   useEffect(() => {
@@ -277,6 +345,11 @@ export default function NurturePage() {
 
   return (
     <DashboardLayout title="Nurture">
+      <BookingModal
+        lead={bookingLead}
+        onClose={() => setBookingLead(null)}
+        onBooked={() => { setBookingLead(null); navigate("/calls"); }}
+      />
       <div className="px-6 lg:px-8 py-6 space-y-5 overflow-auto">
 
         {/* ── Header ── */}
@@ -591,13 +664,18 @@ export default function NurturePage() {
                               {l.replied ? <CheckCircle2 className="w-4 h-4 text-emerald-500" /> : <X className="w-4 h-4 text-[#C4C9D4]" />}
                             </td>
                             <td className="px-5 py-3">
-                              <span className={`text-[11px] font-bold px-2.5 py-1 rounded-full border ${
-                                l.replied  ? "text-emerald-600 bg-emerald-50 border-emerald-200" :
-                                l.clicked  ? "text-violet-600 bg-violet-50 border-violet-200"   :
-                                             "text-amber-600 bg-amber-50 border-amber-200"
-                              }`}>
-                                {l.replied ? "Book Discovery Call" : l.clicked ? "Send Demo Invite" : "Re-engage Next Quarter"}
-                              </span>
+                              {l.replied ? (
+                                <button
+                                  onClick={() => setBookingLead({ company: l.company, contact: leads.find(ld => ld.company === l.company)?.contact ?? l.company })}
+                                  className="flex items-center gap-1.5 text-[11px] font-bold px-2.5 py-1 rounded-full border text-emerald-600 bg-emerald-50 border-emerald-200 hover:bg-emerald-500 hover:text-white transition-all"
+                                >
+                                  <Phone className="w-2.5 h-2.5" /> Book Discovery Call
+                                </button>
+                              ) : (
+                                <span className={`text-[11px] font-bold px-2.5 py-1 rounded-full border ${l.clicked ? "text-violet-600 bg-violet-50 border-violet-200" : "text-amber-600 bg-amber-50 border-amber-200"}`}>
+                                  {l.clicked ? "Send Demo Invite" : "Re-engage Next Quarter"}
+                                </span>
+                              )}
                             </td>
                           </tr>
                         ))}
