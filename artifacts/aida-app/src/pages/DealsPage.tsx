@@ -337,8 +337,6 @@ export default function DealsPage() {
 
   return (
     <DashboardLayout title="Deals">
-      {showNurture && <NurtureModal count={selected.size} onClose={() => { setShowNurture(false); setSelected(new Set()); }} />}
-
       <div className="px-6 lg:px-8 py-6 space-y-6">
 
         {/* Header */}
