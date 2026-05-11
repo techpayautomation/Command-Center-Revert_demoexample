@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link, useLocation } from "wouter";
-import { LayoutDashboard, BarChart3, Settings, Activity, Building2, Plus, ChevronDown, ChevronRight, Clock } from "lucide-react";
+import { LayoutDashboard, BarChart3, Settings, Activity, Building2, Plus, ChevronDown, ChevronRight, Clock, Briefcase } from "lucide-react";
 import { useBrand } from "@/context/BrandContext";
 import logoPath from "/aida-logo.png";
 import CreateBrandModal from "./CreateBrandModal";
@@ -53,6 +53,7 @@ export default function DashboardLayout({ children, title }: { children: React.R
 
           <nav className="flex-1 px-2 space-y-0.5 overflow-y-auto">
             <div className="relative">{navItem("/dashboard", LayoutDashboard, "Command Center")}</div>
+            <div className="relative">{navItem("/deals", Briefcase, "Deals")}</div>
 
             {/* Brands section */}
             <div>
