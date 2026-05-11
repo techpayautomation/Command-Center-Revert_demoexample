@@ -123,10 +123,8 @@ export default function CommandCenter() {
           <div className="flex items-center gap-4">
             {/* Reddington wordmark */}
             <div className="flex flex-col leading-none">
-              <span className="text-[22px] font-black tracking-tight text-[#111827]" style={{ letterSpacing: "-0.02em" }}>
-                REDDINGTON
-              </span>
-              <span className="text-[10px] font-bold tracking-[0.18em] text-[#6B4EFF] uppercase">
+              <img src="/redington-logo.webp" alt="Redington" className="h-8 object-contain" />
+              <span className="text-[10px] font-bold tracking-[0.18em] text-[#6B4EFF] uppercase mt-1">
                 CMO Dashboard
               </span>
             </div>
