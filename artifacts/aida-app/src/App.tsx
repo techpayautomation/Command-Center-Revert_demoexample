@@ -19,6 +19,7 @@ import HistoryPage from "@/pages/HistoryPage";
 import DealsPage from "@/pages/DealsPage";
 import NurturePage from "@/pages/NurturePage";
 import CallsPage from "@/pages/CallsPage";
+import AssetsPage from "@/pages/AssetsPage";
 import Login from "@/pages/Login";
 import Signup from "@/pages/Signup";
 
@@ -37,6 +38,7 @@ function Router() {
       <Route path="/deals" component={DealsPage} />
       <Route path="/nurture" component={NurturePage} />
       <Route path="/calls" component={CallsPage} />
+      <Route path="/assets" component={AssetsPage} />
       <Route path="/history" component={HistoryPage} />
       <Route path="/analytics" component={AnalyticsPage} />
       <Route path="/activity" component={ActivityPage} />
