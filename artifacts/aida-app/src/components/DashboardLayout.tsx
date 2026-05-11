@@ -152,7 +152,7 @@ export default function DashboardLayout({ children, title }: { children: React.R
                   </span>
                 </>
               ) : (
-                <span className="text-sm text-[#9CA3AF]">No Brand Selected</span>
+                <img src="/redington-logo.webp" alt="Redington" className="h-7 object-contain" />
               )}
             </div>
           </header>
