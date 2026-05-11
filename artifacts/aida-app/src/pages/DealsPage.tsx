@@ -1,7 +1,8 @@
 import { useState, useRef, useEffect } from "react";
+import { useLocation } from "wouter";
 import {
   Play, Pause, Mic, Filter, Send, CheckSquare, Square,
-  ChevronDown, Search, Tag, Building2, Wifi, Cloud, Server,
+  ChevronDown, Search, Building2, Wifi, Cloud, Server,
   TrendingUp, AlertCircle, Star, X,
 } from "lucide-react";
 import DashboardLayout from "@/components/DashboardLayout";
@@ -188,38 +189,25 @@ function BANTBadge({ deal }: { deal: Deal }) {
 }
 
 /* ─────────────────────────────────────────────
-   Nurture Toast
-───────────────────────────────────────────── */
-function NurtureModal({ count, onClose }: { count: number; onClose: () => void }) {
-  return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4" style={{ background: "rgba(17,24,39,0.45)", backdropFilter: "blur(4px)" }} onClick={onClose}>
-      <div className="bg-white rounded-2xl shadow-2xl p-8 max-w-sm w-full text-center" onClick={e => e.stopPropagation()}>
-        <div className="w-14 h-14 bg-[#EEE9FF] rounded-2xl flex items-center justify-center mx-auto mb-4">
-          <Send className="w-7 h-7 text-[#6B4EFF]" />
-        </div>
-        <h3 className="text-base font-bold text-[#111827] mb-2">Sent for Nurturing</h3>
-        <p className="text-sm text-[#6B7280] mb-5">
-          <strong className="text-[#6B4EFF]">{count} lead{count !== 1 ? "s" : ""}</strong> have been added to the AI nurturing sequence. They will receive personalised follow-up content over the next 14 days.
-        </p>
-        <button onClick={onClose} className="w-full bg-[#6B4EFF] text-white text-sm font-semibold py-2.5 rounded-xl hover:bg-[#5a3de8] transition-all">
-          Done
-        </button>
-      </div>
-    </div>
-  );
-}
-
-/* ─────────────────────────────────────────────
    Main Page
 ───────────────────────────────────────────── */
 export default function DealsPage() {
+  const [, navigate] = useLocation();
   const [search,     setSearch]     = useState("");
   const [filterOEM,  setFilterOEM]  = useState("All");
   const [filterType, setFilterType] = useState("All");
   const [filterStatus,setFilterStatus] = useState("All");
   const [filterTier, setFilterTier] = useState("All");
   const [selected,   setSelected]   = useState<Set<string>>(new Set());
-  const [showNurture, setShowNurture] = useState(false);
+
+  const sendForNurturing = () => {
+    const leads = DEALS.filter(d => selected.has(d.id)).map(d => ({
+      id: d.id, company: d.company, contact: d.contact,
+      oem: d.oem, dealSize: d.dealSize, bantPct: bantPct(d),
+    }));
+    localStorage.setItem("aida-nurture-leads", JSON.stringify(leads));
+    navigate("/nurture");
+  };
 
   const oems     = ["All","Cisco","AWS","HPE","Direct"];
   const types    = ["All","New Logo","Expansion","Renewal","Partner Led"];
@@ -396,7 +384,7 @@ export default function DealsPage() {
 
           {selected.size > 0 && (
             <button
-              onClick={() => setShowNurture(true)}
+              onClick={sendForNurturing}
               className="flex items-center gap-2 bg-[#6B4EFF] text-white text-xs font-bold px-4 py-2 rounded-xl hover:bg-[#5a3de8] transition-all shadow-md hover:shadow-[0_4px_14px_rgba(107,78,255,.4)] ml-auto"
             >
               <Send className="w-3.5 h-3.5" />
