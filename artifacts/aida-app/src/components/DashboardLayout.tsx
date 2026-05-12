@@ -53,7 +53,7 @@ export default function DashboardLayout({ children, title }: { children: React.R
 
           <nav className="flex-1 px-2 space-y-0.5 overflow-y-auto">
             <div className="relative">{navItem("/dashboard", LayoutDashboard, "Command Center")}</div>
-            <div className="relative">{navItem("/deals", Briefcase, "Deals")}</div>
+            <div className="relative">{navItem("/deals", Briefcase, "Deal Reg")}</div>
             <div className="relative">{navItem("/nurture", Mail, "Nurture")}</div>
             <div className="relative">{navItem("/calls", Phone, "AI Calls")}</div>
             <div className="relative">{navItem("/assets", Image, "Assets")}</div>
