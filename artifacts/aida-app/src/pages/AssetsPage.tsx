@@ -478,20 +478,6 @@ function AssetDetail({ asset, onClose }: { asset: Asset; onClose: () => void }) 
             {asset.duration   && <div className="bg-[#F5F6FA] rounded-xl p-3"><p className="text-[10px] font-bold text-[#9CA3AF] uppercase mb-1">Duration</p><p className="text-xs font-semibold text-[#374151]">{asset.duration}</p></div>}
           </div>
 
-          {asset.mediaUrl && (
-            <div>
-              <p className="text-[11px] font-bold text-[#9CA3AF] uppercase mb-1.5">Media URL</p>
-              <p className="text-[10px] text-[#6B4EFF] bg-[#F5F6FA] rounded-xl px-3 py-2 font-mono break-all leading-relaxed">{asset.mediaUrl}</p>
-            </div>
-          )}
-
-          <div>
-            <p className="text-[11px] font-bold text-[#9CA3AF] uppercase mb-1.5">AI Prompt</p>
-            <p className="text-xs text-[#374151] italic bg-[#F5F6FA] rounded-xl px-3 py-2 leading-relaxed">
-              {asset.prompt ? `"${asset.prompt}"` : "Prompt metadata unavailable"}
-            </p>
-          </div>
-
           {asset.tags.length > 0 && (
             <div>
               <p className="text-[11px] font-bold text-[#9CA3AF] uppercase mb-1.5">Tags</p>
@@ -503,21 +489,22 @@ function AssetDetail({ asset, onClose }: { asset: Asset; onClose: () => void }) 
         </div>
 
         <div className="flex gap-2 px-5 py-4 border-t border-[#E2E4EA] flex-shrink-0">
+          <button
+            onClick={() => console.log("Reopen Workspace")}
+            className="flex-1 flex items-center justify-center gap-1.5 text-xs font-bold py-2.5 bg-[#6B4EFF] text-white rounded-xl hover:bg-[#5a3de8] transition-colors">
+            <ExternalLink className="w-3.5 h-3.5" /> Reopen Workspace
+          </button>
           {asset.type === "text" ? (
             <button onClick={copyText}
-              className={`flex-1 flex items-center justify-center gap-1.5 text-xs font-bold py-2.5 rounded-xl transition-all ${copied ? "bg-emerald-500 text-white" : "bg-[#6B4EFF] text-white hover:bg-[#5a3de8]"}`}>
+              className={`flex-1 flex items-center justify-center gap-1.5 text-xs font-bold py-2.5 rounded-xl transition-all ${copied ? "bg-emerald-500 text-white" : "border border-[#E2E4EA] text-[#6B7280] hover:border-[#9CA3AF]"}`}>
               {copied ? <><CheckCircle2 className="w-3.5 h-3.5" /> Copied!</> : <><Copy className="w-3.5 h-3.5" /> Copy Text</>}
             </button>
           ) : asset.mediaUrl ? (
             <a href={asset.mediaUrl} target="_blank" rel="noopener noreferrer"
-              className="flex-1 flex items-center justify-center gap-1.5 text-xs font-bold py-2.5 bg-[#6B4EFF] text-white rounded-xl hover:bg-[#5a3de8]">
+              className="flex-1 flex items-center justify-center gap-1.5 text-xs font-bold py-2.5 border border-[#E2E4EA] text-[#6B7280] rounded-xl hover:border-[#9CA3AF]">
               <ExternalLink className="w-3.5 h-3.5" /> Open in New Tab
             </a>
-          ) : (
-            <button className="flex-1 flex items-center justify-center gap-1.5 text-xs font-bold py-2.5 bg-[#6B4EFF] text-white rounded-xl hover:bg-[#5a3de8]">
-              <Download className="w-3.5 h-3.5" /> Download
-            </button>
-          )}
+          ) : null}
           <button onClick={onClose} className="flex-1 border border-[#E2E4EA] text-xs font-semibold text-[#6B7280] py-2.5 rounded-xl hover:border-[#9CA3AF]">Close</button>
         </div>
       </div>
@@ -573,13 +560,15 @@ export default function AssetsPage() {
   const [assets,       setAssets]       = useState<Asset[]>(SEED_ASSETS);
   const [typeFilter,   setTypeFilter]   = useState<AssetType | "all">("all");
   const [oemFilter,    setOemFilter]    = useState("All");
+  const [groupFilter,  setGroupFilter]  = useState("All Groups");
   const [search,       setSearch]       = useState("");
   const [showGenerate, setShowGenerate] = useState(false);
   const [detailAsset,  setDetailAsset]  = useState<Asset | null>(null);
 
   const filtered = assets.filter(a => {
-    if (typeFilter !== "all" && a.type !== typeFilter) return false;
-    if (oemFilter  !== "All" && a.oem  !== oemFilter)  return false;
+    if (typeFilter  !== "all"        && a.type     !== typeFilter)  return false;
+    if (oemFilter   !== "All"        && a.oem      !== oemFilter)   return false;
+    if (groupFilter !== "All Groups" && a.campaign !== groupFilter) return false;
     const q = search.toLowerCase();
     if (q && !a.title.toLowerCase().includes(q) && !a.campaign.toLowerCase().includes(q)) return false;
     return true;
@@ -681,12 +670,21 @@ export default function AssetsPage() {
           </div>
           <div className="w-px h-5 bg-[#E2E4EA]" />
           <div className="flex gap-1.5">
-            {["All","Cisco","AWS","HPE","Direct"].map(o => (
-              <button key={o} onClick={() => setOemFilter(o)}
-                className={`text-[11px] font-bold px-2.5 py-1.5 rounded-full transition-all ${oemFilter === o ? "bg-[#6B4EFF] text-white" : "bg-white border border-[#E2E4EA] text-[#6B7280] hover:border-[#6B4EFF]/40"}`}>
+            {["All","Cisco","AWS","HPE"].map(o => (
+              <button key={o} onClick={() => { setOemFilter(o); setGroupFilter("All Groups"); }}
+                className={`text-[11px] font-bold px-2.5 py-1.5 rounded-full transition-all ${oemFilter === o && groupFilter === "All Groups" ? "bg-[#6B4EFF] text-white" : "bg-white border border-[#E2E4EA] text-[#6B7280] hover:border-[#6B4EFF]/40"}`}>
                 {o}
               </button>
             ))}
+            <div className="relative">
+              <select
+                value={groupFilter}
+                onChange={e => { setGroupFilter(e.target.value); setOemFilter("All"); }}
+                className={`appearance-none text-[11px] font-bold pl-2.5 pr-6 py-1.5 rounded-full border cursor-pointer focus:outline-none transition-all ${groupFilter !== "All Groups" ? "bg-[#6B4EFF] text-white border-[#6B4EFF]" : "bg-white border-[#E2E4EA] text-[#6B7280] hover:border-[#6B4EFF]/40"}`}>
+                <option value="All Groups">Group ▾</option>
+                {ALL_GROUPS.map(g => <option key={g} value={g}>{g}</option>)}
+              </select>
+            </div>
           </div>
           <div className="relative ml-auto">
             <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-[#9CA3AF]" />

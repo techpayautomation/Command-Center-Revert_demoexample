@@ -1,0 +1,182 @@
+Fix the Asset Library filter placement and Asset Detail Modal behavior.
+
+Do NOT redesign the UI.
+Only correct the implementation issues below.
+
+--------------------------------------------------
+1 — REMOVE "DIRECT" FILTER
+--------------------------------------------------
+
+Currently the filter row contains:
+
+All | Cisco | AWS | HPE | Direct
+
+Remove:
+
+"Direct"
+
+completely.
+
+--------------------------------------------------
+2 — ADD GROUP DROPDOWN IN FILTER ROW
+--------------------------------------------------
+
+The earlier dropdown was added in the wrong place.
+
+Correct behavior:
+
+Add ONE dropdown near the existing filters row.
+
+Place it exactly where:
+
+"Direct"
+
+currently exists.
+
+--------------------------------------------------
+EXPECTED FILTER ROW
+--------------------------------------------------
+
+Example:
+
+All | Cisco | AWS | HPE | [Group ▼]
+
+--------------------------------------------------
+DROPDOWN CONTENT
+--------------------------------------------------
+
+Populate dropdown using:
+
+groupTitle values from CSV.
+
+Examples:
+
+Glow Hearts Sakura Product Promotion
+Q2 Enterprise Nurture
+NAB GreenLake Proposal
+Generated Images
+Brand Awareness
+
+--------------------------------------------------
+DROPDOWN PURPOSE
+--------------------------------------------------
+
+For now:
+
+Visual filtering only.
+
+No advanced backend filtering needed yet.
+
+When selecting group:
+
+Show assets matching selected groupTitle.
+
+--------------------------------------------------
+3 — REMOVE "MEDIA URL" SECTION FROM MODAL
+--------------------------------------------------
+
+Inside Asset Detail Modal:
+
+Remove completely:
+
+• Media URL label
+• Raw storage URL
+• Any Google storage links
+
+Users should NOT see raw URLs.
+
+--------------------------------------------------
+4 — REMOVE "AI PROMPT" SECTION
+--------------------------------------------------
+
+Remove completely:
+
+AI Prompt
+"Prompt metadata unavailable"
+
+Do not display prompt section for now.
+
+--------------------------------------------------
+5 — ADD "REOPEN WORKSPACE" BUTTON
+--------------------------------------------------
+
+Inside Asset Detail Modal:
+
+Add new button:
+
+"Reopen Workspace"
+
+Place it:
+
+LEFT side of existing action buttons.
+
+--------------------------------------------------
+BUTTON ORDER
+--------------------------------------------------
+
+Final buttons:
+
+[ Reopen Workspace ] [ Open in New Tab ] [ Close ]
+
+--------------------------------------------------
+BUTTON STYLE
+--------------------------------------------------
+
+Use same purple CTA styling as platform buttons.
+
+Background:
+
+#6B4EFF
+
+Text:
+
+White
+
+Border radius:
+
+12px
+
+--------------------------------------------------
+BUTTON BEHAVIOR
+--------------------------------------------------
+
+For now:
+
+No navigation required.
+
+Temporary behavior only:
+
+onClick:
+
+console.log("Reopen Workspace")
+
+No routing yet.
+
+--------------------------------------------------
+6 — KEEP EXISTING MODAL DESIGN
+--------------------------------------------------
+
+Do NOT modify:
+
+• Preview image
+• Status
+• Created date
+• Tags
+• Layout structure
+
+Only clean the unnecessary technical fields.
+
+--------------------------------------------------
+EXPECTED RESULT
+--------------------------------------------------
+
+Filter Row:
+
+All | Cisco | AWS | HPE | [Group ▼]
+
+Modal:
+
+✔ No Media URL
+✔ No AI Prompt section
+✔ Reopen Workspace button added
+✔ Cleaner enterprise UX
