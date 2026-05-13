@@ -1,0 +1,337 @@
+Enhance the existing Asset Library by integrating and displaying the assets from the uploaded CSV file.
+
+IMPORTANT:
+- The uploaded CSV contains real generated assets from Mavic AI.
+- The CSV mainly contains Images and Videos.
+- Existing Text and Audio assets already present in the platform must NOT be removed.
+- Merge CSV assets into the current Asset Library.
+- Keep existing UI design and layout style.
+- Only improve data population and asset rendering.
+
+The Asset Library should now feel like a real AI-generated media repository.
+
+==================================================
+PART 1 — IMPORT CSV DATA
+==================================================
+
+Use the uploaded CSV file as the main source for:
+
+Images
+Videos
+
+Parse all rows from CSV.
+
+Each row represents one generated asset.
+
+CSV fields include:
+
+blockId
+chatId
+type
+state
+groupTitle
+title
+mediaUrl
+createdAt
+
+Map these fields into internal asset objects.
+
+==================================================
+PART 2 — TRANSFORM CSV ROWS INTO ASSET OBJECTS
+==================================================
+
+Convert each CSV row into:
+
+{
+  id: blockId,
+  chatId: chatId,
+  type: type,
+  title: title,
+  campaign: groupTitle,
+  mediaUrl: mediaUrl,
+  createdAt: createdAt,
+  status: state
+}
+
+==================================================
+PART 3 — MERGE WITH EXISTING ASSETS
+==================================================
+
+Do NOT replace current assets.
+
+Keep existing:
+
+Text assets
+Audio assets
+
+Merge CSV assets into current asset state.
+
+Example:
+
+const allAssets = [
+  ...existingAssets,
+  ...csvAssets
+];
+
+==================================================
+PART 4 — AUTO-DETECT ASSET TYPE
+==================================================
+
+Map asset types correctly.
+
+If:
+
+type === "image"
+→ show Image asset card
+
+If:
+
+type === "video"
+→ show Video asset card
+
+Keep existing handling for:
+
+text
+audio
+
+==================================================
+PART 5 — DISPLAY REAL THUMBNAILS
+==================================================
+
+Use mediaUrl from CSV as preview source.
+
+For image assets:
+
+Render actual image thumbnail.
+
+Example:
+
+<img src={mediaUrl} />
+
+For video assets:
+
+Show video thumbnail or video preview card.
+
+Overlay play icon.
+
+Show duration placeholder if unavailable.
+
+==================================================
+PART 6 — POPULATE ASSET LIBRARY GRID
+==================================================
+
+Replace placeholder/generated demo cards with real CSV assets.
+
+Display:
+
+Thumbnail
+Asset Type
+Title
+Campaign Name
+Created Date
+
+Example card:
+
+Cisco SD-WAN Enterprise Social Card
+Campaign: Q2 Enterprise Nurture
+12 May 2026
+
+==================================================
+PART 7 — UPDATE ASSET COUNTS DYNAMICALLY
+==================================================
+
+Update top statistics cards dynamically.
+
+Calculate:
+
+Total Assets
+Images
+Videos
+Text
+Audio
+
+Example:
+
+const imageCount =
+ assets.filter(a => a.type === "image").length;
+
+const videoCount =
+ assets.filter(a => a.type === "video").length;
+
+Keep existing text/audio counts.
+
+==================================================
+PART 8 — UPDATE FILTER BUTTONS
+==================================================
+
+Update filters dynamically.
+
+Example:
+
+All Assets (count)
+Images (count)
+Videos (count)
+Text (count)
+Audio (count)
+
+Counts should reflect merged data.
+
+==================================================
+PART 9 — EXTRACT BRAND NAMES
+==================================================
+
+Infer Brand names from titles or campaigns where possible.
+
+Example:
+
+If title contains:
+
+Cisco
+AWS
+HPE
+
+Auto-tag asset with corresponding brand.
+
+Display brand badge on card.
+
+==================================================
+PART 10 — IMPROVE ASSET DETAIL MODAL
+==================================================
+
+When clicking asset card:
+
+Open detail modal.
+
+Populate modal using real CSV data.
+
+Display:
+
+Preview
+Title
+Type
+Campaign
+Created Date
+Media URL
+Status
+
+==================================================
+FOR IMAGE
+==================================================
+
+Show:
+
+Large image preview.
+
+==================================================
+FOR VIDEO
+==================================================
+
+Show:
+
+Embedded video preview player if possible.
+
+Otherwise:
+
+Show thumbnail with play button.
+
+==================================================
+PART 11 — ADD "AI PROMPT" SECTION
+==================================================
+
+If prompt exists in metadata:
+
+Display:
+
+AI Prompt
+
+Otherwise show:
+
+"Prompt metadata unavailable"
+
+==================================================
+PART 12 — ADD "OPEN CAMPAIGN" BUTTON
+==================================================
+
+Inside asset modal:
+
+Add button:
+
+"Open Campaign Workspace"
+
+When clicked:
+
+Navigate to associated campaign/workspace.
+
+==================================================
+PART 13 — ADD RECENTLY GENERATED SECTION
+==================================================
+
+At top of Asset Library:
+
+Add section:
+
+Recently Generated
+
+Show latest 4 assets sorted by createdAt.
+
+==================================================
+PART 14 — SORT ASSETS BY DATE
+==================================================
+
+Default sorting:
+
+Newest first.
+
+Example:
+
+assets.sort(
+ (a,b) =>
+ new Date(b.createdAt) -
+ new Date(a.createdAt)
+)
+
+==================================================
+PART 15 — HANDLE MISSING MEDIA SAFELY
+==================================================
+
+If mediaUrl missing:
+
+Show fallback placeholder card.
+
+Do NOT break UI.
+
+==================================================
+PART 16 — KEEP EXISTING UI STYLE
+==================================================
+
+Do NOT redesign Asset Library.
+
+Keep existing:
+
+Cards
+Colors
+Spacing
+Filters
+Modal style
+Sidebar
+
+Only improve data rendering.
+
+==================================================
+EXPECTED RESULT
+==================================================
+
+Asset Library should now:
+
+✔ Display real images from CSV
+✔ Display real videos from CSV
+✔ Retain existing text/audio assets
+✔ Show actual generated campaigns
+✔ Feel like a live AI media repository
+✔ Populate cards dynamically
+✔ Update counts automatically
+✔ Use real thumbnails and metadata
+
+The platform should now feel like:
+
+A real enterprise AI asset generation system.
