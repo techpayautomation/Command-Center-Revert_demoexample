@@ -502,7 +502,6 @@ function AssetDetail({ asset, onClose }: { asset: Asset; onClose: () => void }) 
               <ExternalLink className="w-3.5 h-3.5" /> Open in New Tab
             </a>
           )}
-          <button onClick={onClose} className="flex-1 border border-[#E2E4EA] text-xs font-semibold text-[#6B7280] py-2.5 rounded-xl hover:border-[#9CA3AF]">Close</button>
         </div>
       </div>
     </div>
@@ -527,13 +526,7 @@ function AssetCard({ asset, onClick }: { asset: Asset; onClick: () => void }) {
           {asset.oem !== "Direct" ? (
             <span className={`text-[9px] font-bold px-1.5 py-0.5 rounded border flex-shrink-0 ${OEM_COLORS[asset.oem] ?? "text-[#6B7280] bg-[#F5F6FA] border-[#E2E4EA]"}`}>{asset.oem}</span>
           ) : (
-            <select
-              defaultValue={asset.campaign}
-              onClick={e => e.stopPropagation()}
-              className="text-[9px] font-semibold border border-[#E2E4EA] rounded-lg px-1.5 py-0.5 bg-white text-[#6B7280] focus:outline-none focus:border-[#6B4EFF]/50 max-w-[120px] truncate cursor-pointer"
-            >
-              {ALL_GROUPS.map(g => <option key={g} value={g}>{g}</option>)}
-            </select>
+            <span className="text-[9px] font-semibold text-[#9CA3AF] truncate max-w-[120px]">{asset.campaign}</span>
           )}
           <span className="text-[9px] text-[#C4C9D4] flex-shrink-0"><Clock className="w-2.5 h-2.5 inline mr-0.5" />{asset.createdAt}</span>
         </div>

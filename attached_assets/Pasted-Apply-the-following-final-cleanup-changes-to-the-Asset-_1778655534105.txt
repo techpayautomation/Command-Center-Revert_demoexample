@@ -1,0 +1,128 @@
+Apply the following final cleanup changes to the Asset Library UI.
+
+Do NOT redesign the layout.
+Only fix the remaining UI issues.
+
+--------------------------------------------------
+1 — REMOVE "CLOSE" BUTTON FROM MODAL
+--------------------------------------------------
+
+Inside Asset Detail Modal:
+
+Remove the "Close" button completely.
+
+Do NOT show it anymore.
+
+--------------------------------------------------
+2 — ADJUST REMAINING ACTION BUTTONS
+--------------------------------------------------
+
+After removing Close button:
+
+Re-align remaining buttons properly.
+
+Final buttons should be:
+
+[ Reopen Workspace ]
+[ Download ]
+[ Open in New Tab ]
+
+--------------------------------------------------
+BUTTON LAYOUT
+--------------------------------------------------
+
+Use equal spacing and width.
+
+Example:
+
+display: flex;
+gap: 12px;
+
+Each button:
+
+flex: 1;
+
+This creates balanced alignment.
+
+--------------------------------------------------
+BUTTON ORDER
+--------------------------------------------------
+
+Keep order:
+
+1. Reopen Workspace
+2. Download
+3. Open in New Tab
+
+--------------------------------------------------
+3 — REMOVE GROUP DROPDOWN FROM THUMBNAIL CARDS
+--------------------------------------------------
+
+Current issue:
+
+Asset thumbnail cards still show Group dropdown/select.
+
+This is incorrect.
+
+--------------------------------------------------
+EXPECTED BEHAVIOR
+--------------------------------------------------
+
+Thumbnail cards should show ONLY:
+
+Thumbnail
+Asset Title
+Campaign/Group Name (plain text)
+Date
+Type tag
+
+--------------------------------------------------
+REMOVE COMPLETELY
+--------------------------------------------------
+
+Remove from thumbnail cards:
+
+• Dropdown arrow
+• Select input
+• Group selector behavior
+
+--------------------------------------------------
+REPLACE WITH STATIC TEXT
+--------------------------------------------------
+
+Instead of dropdown:
+
+Show simple readonly text.
+
+Example:
+
+Glow Hearts Sakura Product Promotion
+
+No interaction.
+
+No dropdown.
+
+--------------------------------------------------
+4 — KEEP GROUP DROPDOWN ONLY IN FILTER ROW
+--------------------------------------------------
+
+The Group dropdown should exist ONLY in:
+
+Top filter bar.
+
+Example:
+
+All | Cisco | AWS | HPE | [Group ▼]
+
+Nowhere else.
+
+--------------------------------------------------
+EXPECTED RESULT
+--------------------------------------------------
+
+✔ Modal has only 3 action buttons
+✔ Buttons aligned cleanly
+✔ No Close button
+✔ Thumbnail cards no longer show dropdowns
+✔ Group displayed as plain text
+✔ Cleaner enterprise-style asset library
