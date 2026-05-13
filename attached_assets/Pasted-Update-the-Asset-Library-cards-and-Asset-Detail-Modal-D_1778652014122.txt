@@ -1,0 +1,98 @@
+Update the Asset Library cards and Asset Detail Modal.
+
+Do NOT redesign the layout.
+Only replace the existing "Direct" tag behavior.
+
+--------------------------------------------------
+1 — REMOVE "DIRECT" TAG
+--------------------------------------------------
+
+Remove the existing "Direct" label/tag from:
+
+• Asset cards
+• Asset detail modal
+
+Do NOT show "Direct" anywhere.
+
+--------------------------------------------------
+2 — ADD GROUP TITLE DROPDOWN
+--------------------------------------------------
+
+Instead of the "Direct" tag, add a dropdown/select field.
+
+Label:
+
+Group
+
+Populate dropdown values using:
+
+groupTitle
+
+from the CSV data.
+
+--------------------------------------------------
+DROPDOWN BEHAVIOR
+--------------------------------------------------
+
+For each asset:
+
+Show its associated groupTitle as selected value.
+
+Example:
+
+Glow Hearts Sakura Product Promotion
+Q2 Enterprise Nurture
+NAB GreenLake Proposal
+
+--------------------------------------------------
+IF MULTIPLE GROUPS EXIST
+--------------------------------------------------
+
+Dropdown should list all available groupTitle values.
+
+Users can switch/select different groups visually.
+
+For now:
+
+No filtering logic required.
+
+Dropdown is currently for display purposes only.
+
+--------------------------------------------------
+3 — APPLY IN BOTH PLACES
+--------------------------------------------------
+
+Show Group dropdown in:
+
+• Asset cards
+• Asset detail modal
+
+Use same styling as existing filters/dropdowns.
+
+--------------------------------------------------
+4 — UI STYLE
+--------------------------------------------------
+
+Dropdown should look:
+
+Minimal
+Clean
+Enterprise-style
+
+Use:
+
+Light background
+Rounded corners
+Soft border
+
+--------------------------------------------------
+EXPECTED RESULT
+--------------------------------------------------
+
+Instead of seeing:
+
+"Direct"
+
+Users now see:
+
+Group dropdown populated from CSV groupTitle values.

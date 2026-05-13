@@ -288,6 +288,11 @@ function Thumbnail({ asset, className = "w-full h-36" }: { asset: Asset; classNa
   );
 }
 
+/* ─── All unique group titles (for dropdown) ─── */
+const ALL_GROUPS: string[] = Array.from(
+  new Set(SEED_ASSETS.map(a => a.campaign).filter(Boolean))
+).sort();
+
 /* ─── Generate Modal ─── */
 const ASSET_TYPES: { type: AssetType; label: string; desc: string; icon: React.FC<{className?:string}> }[] = [
   { type:"image", label:"Image",  desc:"Banners, social cards, infographics", icon: ImageIcon },
@@ -458,8 +463,17 @@ function AssetDetail({ asset, onClose }: { asset: Asset; onClose: () => void }) 
           <div className="grid grid-cols-2 gap-3">
             <div className="bg-[#F5F6FA] rounded-xl p-3"><p className="text-[10px] font-bold text-[#9CA3AF] uppercase mb-1">Type</p><p className="text-xs font-semibold text-[#374151]">{meta.label}</p></div>
             <div className="bg-[#F5F6FA] rounded-xl p-3"><p className="text-[10px] font-bold text-[#9CA3AF] uppercase mb-1">Status</p><p className="text-xs font-semibold text-emerald-600 capitalize">{asset.status}</p></div>
-            <div className="bg-[#F5F6FA] rounded-xl p-3"><p className="text-[10px] font-bold text-[#9CA3AF] uppercase mb-1">Campaign</p><p className="text-xs font-semibold text-[#374151] truncate">{asset.campaign}</p></div>
+            <div className="bg-[#F5F6FA] rounded-xl p-3 col-span-2">
+              <p className="text-[10px] font-bold text-[#9CA3AF] uppercase mb-1.5">Group</p>
+              <select
+                defaultValue={asset.campaign}
+                className="w-full text-xs font-semibold text-[#374151] bg-white border border-[#E2E4EA] rounded-lg px-2.5 py-1.5 focus:outline-none focus:border-[#6B4EFF]/50 cursor-pointer appearance-none"
+              >
+                {ALL_GROUPS.map(g => <option key={g} value={g}>{g}</option>)}
+              </select>
+            </div>
             <div className="bg-[#F5F6FA] rounded-xl p-3"><p className="text-[10px] font-bold text-[#9CA3AF] uppercase mb-1">Created</p><p className="text-xs font-semibold text-[#374151]">{asset.createdAt}</p></div>
+            {asset.oem !== "Direct" && <div className="bg-[#F5F6FA] rounded-xl p-3"><p className="text-[10px] font-bold text-[#9CA3AF] uppercase mb-1">Brand</p><p className={`text-xs font-bold ${asset.oem === "Cisco" ? "text-sky-600" : asset.oem === "AWS" ? "text-amber-600" : "text-emerald-600"}`}>{asset.oem}</p></div>}
             {asset.wordCount  && <div className="bg-[#F5F6FA] rounded-xl p-3"><p className="text-[10px] font-bold text-[#9CA3AF] uppercase mb-1">Word Count</p><p className="text-xs font-semibold text-[#374151]">{asset.wordCount} words</p></div>}
             {asset.duration   && <div className="bg-[#F5F6FA] rounded-xl p-3"><p className="text-[10px] font-bold text-[#9CA3AF] uppercase mb-1">Duration</p><p className="text-xs font-semibold text-[#374151]">{asset.duration}</p></div>}
           </div>
@@ -525,9 +539,19 @@ function AssetCard({ asset, onClick }: { asset: Asset; onClick: () => void }) {
       <div className="p-3">
         <p className="text-xs font-bold text-[#111827] line-clamp-1">{asset.title}</p>
         <p className="text-[10px] text-[#9CA3AF] mt-0.5 line-clamp-1">{asset.campaign}</p>
-        <div className="flex items-center justify-between mt-2">
-          <span className={`text-[9px] font-bold px-1.5 py-0.5 rounded border ${OEM_COLORS[asset.oem] ?? "text-[#6B7280] bg-[#F5F6FA] border-[#E2E4EA]"}`}>{asset.oem}</span>
-          <span className="text-[9px] text-[#C4C9D4]"><Clock className="w-2.5 h-2.5 inline mr-0.5" />{asset.createdAt}</span>
+        <div className="flex items-center justify-between mt-2 gap-1">
+          {asset.oem !== "Direct" ? (
+            <span className={`text-[9px] font-bold px-1.5 py-0.5 rounded border flex-shrink-0 ${OEM_COLORS[asset.oem] ?? "text-[#6B7280] bg-[#F5F6FA] border-[#E2E4EA]"}`}>{asset.oem}</span>
+          ) : (
+            <select
+              defaultValue={asset.campaign}
+              onClick={e => e.stopPropagation()}
+              className="text-[9px] font-semibold border border-[#E2E4EA] rounded-lg px-1.5 py-0.5 bg-white text-[#6B7280] focus:outline-none focus:border-[#6B4EFF]/50 max-w-[120px] truncate cursor-pointer"
+            >
+              {ALL_GROUPS.map(g => <option key={g} value={g}>{g}</option>)}
+            </select>
+          )}
+          <span className="text-[9px] text-[#C4C9D4] flex-shrink-0"><Clock className="w-2.5 h-2.5 inline mr-0.5" />{asset.createdAt}</span>
         </div>
       </div>
     </div>
