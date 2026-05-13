@@ -1,0 +1,148 @@
+Fix the remaining Asset Library issues.
+
+Do NOT redesign the UI.
+Only correct the issues below.
+
+--------------------------------------------------
+1 — REMOVE DUPLICATE GROUP TITLE FROM THUMBNAIL CARDS
+--------------------------------------------------
+
+Current issue:
+
+Asset thumbnail cards are showing
+the group title twice.
+
+Example:
+
+Title:
+"Sakura-themed Glow Hearts..."
+
+AND again below:
+"Glow Hearts Sakura Product Promotion"
+
+This creates duplicate information.
+
+--------------------------------------------------
+EXPECTED BEHAVIOR
+--------------------------------------------------
+
+Thumbnail cards should show ONLY:
+
+• Thumbnail
+• Asset Title
+• Created Date
+• Type Tag
+
+Remove the second repeated group/campaign text completely.
+
+--------------------------------------------------
+REMOVE THIS SECTION
+--------------------------------------------------
+
+Delete:
+
+Group title text under asset title.
+
+Keep ONLY the main title.
+
+--------------------------------------------------
+2 — FIX DOWNLOAD BUTTON FUNCTIONALITY
+--------------------------------------------------
+
+Current issue:
+
+Clicking Download button does nothing.
+
+--------------------------------------------------
+EXPECTED BEHAVIOR
+--------------------------------------------------
+
+When clicking:
+
+Download
+
+The actual asset file should download
+to the user's local system.
+
+--------------------------------------------------
+IMPLEMENT DOWNLOAD LOGIC
+--------------------------------------------------
+
+Use asset.mediaUrl.
+
+Implementation example:
+
+const downloadFile = (asset) => {
+
+  const link = document.createElement("a");
+
+  link.href = asset.mediaUrl;
+
+  link.download = asset.title || "asset";
+
+  document.body.appendChild(link);
+
+  link.click();
+
+  document.body.removeChild(link);
+
+};
+
+--------------------------------------------------
+HANDLE IMAGE DOWNLOADS
+--------------------------------------------------
+
+Images should download as:
+
+PNG / JPG
+
+based on original file type.
+
+--------------------------------------------------
+HANDLE VIDEO DOWNLOADS
+--------------------------------------------------
+
+Videos should download as:
+
+MP4
+
+or original video format.
+
+--------------------------------------------------
+DOWNLOAD BUTTON BEHAVIOR
+--------------------------------------------------
+
+Button:
+
+[ Download ]
+
+should trigger:
+
+downloadFile(asset)
+
+--------------------------------------------------
+3 — KEEP EXISTING MODAL DESIGN
+--------------------------------------------------
+
+Do NOT modify:
+
+Preview
+Buttons
+Spacing
+Tags
+Layout
+
+Only fix:
+
+• Duplicate group title
+• Download functionality
+
+--------------------------------------------------
+EXPECTED RESULT
+--------------------------------------------------
+
+✔ Thumbnail cards no longer show duplicate group title
+✔ Download button downloads real asset file
+✔ Images/videos save to user's system
+✔ Cleaner asset card layout
+✔ Fully working asset modal

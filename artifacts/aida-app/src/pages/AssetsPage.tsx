@@ -491,7 +491,14 @@ function AssetDetail({ asset, onClose }: { asset: Asset; onClose: () => void }) 
           </button>
           {asset.mediaUrl && (
             <button
-              onClick={() => { const a = document.createElement("a"); a.href = asset.mediaUrl!; a.download = asset.title; a.click(); }}
+              onClick={() => {
+                const a = document.createElement("a");
+                a.href = asset.mediaUrl!;
+                a.download = asset.title || "asset";
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+              }}
               className="flex-1 flex items-center justify-center gap-1.5 text-xs font-bold py-2.5 border border-[#E2E4EA] text-[#6B7280] rounded-xl hover:border-[#9CA3AF] transition-colors">
               <Download className="w-3.5 h-3.5" /> Download
             </button>
@@ -521,7 +528,6 @@ function AssetCard({ asset, onClick }: { asset: Asset; onClick: () => void }) {
       </div>
       <div className="p-3">
         <p className="text-xs font-bold text-[#111827] line-clamp-1">{asset.title}</p>
-        <p className="text-[10px] text-[#9CA3AF] mt-0.5 line-clamp-1">{asset.campaign}</p>
         <div className="flex items-center justify-between mt-2 gap-1">
           {asset.oem !== "Direct" ? (
             <span className={`text-[9px] font-bold px-1.5 py-0.5 rounded border flex-shrink-0 ${OEM_COLORS[asset.oem] ?? "text-[#6B7280] bg-[#F5F6FA] border-[#E2E4EA]"}`}>{asset.oem}</span>
