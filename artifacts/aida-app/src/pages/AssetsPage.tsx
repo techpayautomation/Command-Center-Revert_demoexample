@@ -464,13 +464,8 @@ function AssetDetail({ asset, onClose }: { asset: Asset; onClose: () => void }) 
             <div className="bg-[#F5F6FA] rounded-xl p-3"><p className="text-[10px] font-bold text-[#9CA3AF] uppercase mb-1">Type</p><p className="text-xs font-semibold text-[#374151]">{meta.label}</p></div>
             <div className="bg-[#F5F6FA] rounded-xl p-3"><p className="text-[10px] font-bold text-[#9CA3AF] uppercase mb-1">Status</p><p className="text-xs font-semibold text-emerald-600 capitalize">{asset.status}</p></div>
             <div className="bg-[#F5F6FA] rounded-xl p-3 col-span-2">
-              <p className="text-[10px] font-bold text-[#9CA3AF] uppercase mb-1.5">Group</p>
-              <select
-                defaultValue={asset.campaign}
-                className="w-full text-xs font-semibold text-[#374151] bg-white border border-[#E2E4EA] rounded-lg px-2.5 py-1.5 focus:outline-none focus:border-[#6B4EFF]/50 cursor-pointer appearance-none"
-              >
-                {ALL_GROUPS.map(g => <option key={g} value={g}>{g}</option>)}
-              </select>
+              <p className="text-[10px] font-bold text-[#9CA3AF] uppercase mb-1">Group</p>
+              <p className="text-xs font-semibold text-[#374151]">{asset.campaign}</p>
             </div>
             <div className="bg-[#F5F6FA] rounded-xl p-3"><p className="text-[10px] font-bold text-[#9CA3AF] uppercase mb-1">Created</p><p className="text-xs font-semibold text-[#374151]">{asset.createdAt}</p></div>
             {asset.oem !== "Direct" && <div className="bg-[#F5F6FA] rounded-xl p-3"><p className="text-[10px] font-bold text-[#9CA3AF] uppercase mb-1">Brand</p><p className={`text-xs font-bold ${asset.oem === "Cisco" ? "text-sky-600" : asset.oem === "AWS" ? "text-amber-600" : "text-emerald-600"}`}>{asset.oem}</p></div>}
@@ -494,17 +489,19 @@ function AssetDetail({ asset, onClose }: { asset: Asset; onClose: () => void }) 
             className="flex-1 flex items-center justify-center gap-1.5 text-xs font-bold py-2.5 bg-[#6B4EFF] text-white rounded-xl hover:bg-[#5a3de8] transition-colors">
             <ExternalLink className="w-3.5 h-3.5" /> Reopen Workspace
           </button>
-          {asset.type === "text" ? (
-            <button onClick={copyText}
-              className={`flex-1 flex items-center justify-center gap-1.5 text-xs font-bold py-2.5 rounded-xl transition-all ${copied ? "bg-emerald-500 text-white" : "border border-[#E2E4EA] text-[#6B7280] hover:border-[#9CA3AF]"}`}>
-              {copied ? <><CheckCircle2 className="w-3.5 h-3.5" /> Copied!</> : <><Copy className="w-3.5 h-3.5" /> Copy Text</>}
+          {asset.mediaUrl && (
+            <button
+              onClick={() => { const a = document.createElement("a"); a.href = asset.mediaUrl!; a.download = asset.title; a.click(); }}
+              className="flex-1 flex items-center justify-center gap-1.5 text-xs font-bold py-2.5 border border-[#E2E4EA] text-[#6B7280] rounded-xl hover:border-[#9CA3AF] transition-colors">
+              <Download className="w-3.5 h-3.5" /> Download
             </button>
-          ) : asset.mediaUrl ? (
+          )}
+          {asset.mediaUrl && (
             <a href={asset.mediaUrl} target="_blank" rel="noopener noreferrer"
               className="flex-1 flex items-center justify-center gap-1.5 text-xs font-bold py-2.5 border border-[#E2E4EA] text-[#6B7280] rounded-xl hover:border-[#9CA3AF]">
               <ExternalLink className="w-3.5 h-3.5" /> Open in New Tab
             </a>
-          ) : null}
+          )}
           <button onClick={onClose} className="flex-1 border border-[#E2E4EA] text-xs font-semibold text-[#6B7280] py-2.5 rounded-xl hover:border-[#9CA3AF]">Close</button>
         </div>
       </div>
@@ -680,7 +677,7 @@ export default function AssetsPage() {
               <select
                 value={groupFilter}
                 onChange={e => { setGroupFilter(e.target.value); setOemFilter("All"); }}
-                className={`appearance-none text-[11px] font-bold pl-2.5 pr-6 py-1.5 rounded-full border cursor-pointer focus:outline-none transition-all ${groupFilter !== "All Groups" ? "bg-[#6B4EFF] text-white border-[#6B4EFF]" : "bg-white border-[#E2E4EA] text-[#6B7280] hover:border-[#6B4EFF]/40"}`}>
+                className={`appearance-none text-[11px] font-bold pl-2.5 pr-6 py-1.5 rounded-full border cursor-pointer focus:outline-none transition-all bg-white ${groupFilter !== "All Groups" ? "border-[#6B4EFF] text-[#6B4EFF]" : "border-[#E2E4EA] text-[#6B7280] hover:border-[#6B4EFF]/40"}`}>
                 <option value="All Groups">Group ▾</option>
                 {ALL_GROUPS.map(g => <option key={g} value={g}>{g}</option>)}
               </select>

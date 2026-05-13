@@ -1,0 +1,184 @@
+```txt id="asset_library_dropdown_modal_fix_v3"
+Fix the Asset Library group dropdown styling and Asset Detail Modal actions.
+
+Do NOT redesign the UI.
+Only correct the issues below.
+
+--------------------------------------------------
+1 — FIX GROUP DROPDOWN STYLING
+--------------------------------------------------
+
+Current issue:
+
+When selecting a group,
+the ENTIRE dropdown background becomes purple.
+
+This is incorrect.
+
+--------------------------------------------------
+EXPECTED BEHAVIOR
+--------------------------------------------------
+
+Only the selected option/item should be highlighted.
+
+Dropdown container itself must remain:
+
+White background.
+
+--------------------------------------------------
+UPDATE DROPDOWN STYLING
+--------------------------------------------------
+
+Dropdown trigger/input:
+
+background: white;
+border: 1px solid #E5E7EB;
+color: #374151;
+
+--------------------------------------------------
+SELECTED OPTION STYLE
+--------------------------------------------------
+
+Only selected option should use:
+
+background: #6B4EFF;
+color: white;
+
+--------------------------------------------------
+NON-SELECTED OPTIONS
+--------------------------------------------------
+
+All other options:
+
+background: white;
+color: #374151;
+
+--------------------------------------------------
+HOVER STATE
+--------------------------------------------------
+
+On hover:
+
+background: #F3F4F6;
+
+--------------------------------------------------
+2 — REMOVE DROPDOWN FROM MODAL
+--------------------------------------------------
+
+Current issue:
+
+The Group dropdown is still visible
+inside the Asset Detail Modal.
+
+This is incorrect.
+
+--------------------------------------------------
+EXPECTED BEHAVIOR
+--------------------------------------------------
+
+Inside modal:
+
+Show ONLY static group text.
+
+Do NOT show dropdown/select input.
+
+--------------------------------------------------
+REPLACE WITH
+--------------------------------------------------
+
+GROUP
+
+Glow Hearts Sakura Product Promotion
+
+Simple readonly text field/card.
+
+No dropdown arrow.
+
+No select behavior.
+
+--------------------------------------------------
+3 — ADD DOWNLOAD BUTTON TO MODAL
+--------------------------------------------------
+
+Current issue:
+
+Download button is missing.
+
+--------------------------------------------------
+EXPECTED BUTTONS
+--------------------------------------------------
+
+Final modal actions should be:
+
+[ Reopen Workspace ]
+[ Download ]
+[ Open in New Tab ]
+[ Close ]
+
+--------------------------------------------------
+DOWNLOAD BUTTON BEHAVIOR
+--------------------------------------------------
+
+When clicked:
+
+Download asset using mediaUrl.
+
+Example:
+
+const link = document.createElement("a");
+
+link.href = asset.mediaUrl;
+link.download = asset.title;
+
+link.click();
+
+--------------------------------------------------
+DOWNLOAD BUTTON STYLE
+--------------------------------------------------
+
+Use same styling family as:
+
+Open in New Tab
+
+Neutral white button with border.
+
+--------------------------------------------------
+BUTTON ORDER
+--------------------------------------------------
+
+Final order:
+
+1. Reopen Workspace
+2. Download
+3. Open in New Tab
+4. Close
+
+--------------------------------------------------
+4 — KEEP EXISTING MODAL LAYOUT
+--------------------------------------------------
+
+Do NOT modify:
+
+Preview image
+Status
+Created date
+Tags
+Spacing
+Modal width
+
+Only fix:
+
+Dropdown issue
+Missing Download button
+
+--------------------------------------------------
+EXPECTED RESULT
+--------------------------------------------------
+
+✔ Group dropdown styled correctly
+✔ Only selected item highlighted
+✔ Dropdown no longer appears in modal
+✔ Modal shows static group text
+✔ Download button added
+✔ Cleaner enterprise UX
+```
