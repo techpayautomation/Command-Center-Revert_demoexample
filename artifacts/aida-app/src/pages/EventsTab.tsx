@@ -1,11 +1,10 @@
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect } from "react";
 import {
-  Plus, X, Calendar, MapPin, FileText, Users, CheckSquare, Square,
-  ChevronLeft, ChevronDown, ChevronUp, Mail, Linkedin, MessageCircle,
+  Plus, X, Calendar, MapPin, FileText, Users,
+  ChevronLeft, ChevronDown, ChevronUp, Mail, MessageCircle,
   Database, Sparkles, CheckCircle2, Clock, Send, BarChart3,
-  Zap, AlertCircle, Search, Filter, UserCheck, UserX, HelpCircle,
-  Loader2, Building2, Phone, Globe, TrendingUp, ExternalLink,
-  ClipboardList, ListChecks, Bell, PartyPopper, Star,
+  Search, UserCheck, UserX, HelpCircle,
+  Loader2, Bell, PartyPopper,
 } from "lucide-react";
 
 /* ═══════════════════════════ Types ═══════════════════════════ */
@@ -35,13 +34,6 @@ interface Attendee {
   postNotes: string;
   postAction: PostAction;
   postSent: boolean;
-}
-
-interface PreChecklist {
-  id: string;
-  label: string;
-  done: boolean;
-  category: "logistics" | "comms" | "content";
 }
 
 interface EngageEmail {
@@ -97,21 +89,6 @@ const POST_ACTION_META: Record<PostAction, { label: string; icon: typeof Mail; c
   whatsapp:  { label:"WhatsApp",     icon:MessageCircle,  color:"text-emerald-700", bg:"bg-emerald-50"   },
 };
 
-function makeChecklist(): PreChecklist[] {
-  return [
-    { id:"ch1",  label:"Confirm venue booking and AV setup",              done:false, category:"logistics" },
-    { id:"ch2",  label:"Finalise event agenda and speaker lineup",        done:false, category:"content"   },
-    { id:"ch3",  label:"Prepare event brief for internal stakeholders",   done:false, category:"content"   },
-    { id:"ch4",  label:"Create event landing page / registration link",   done:false, category:"comms"     },
-    { id:"ch5",  label:"Send invite email campaign to selected contacts", done:false, category:"comms"     },
-    { id:"ch6",  label:"Prepare attendee welcome packs and materials",    done:false, category:"logistics" },
-    { id:"ch7",  label:"Send 1-week reminder to confirmed attendees",     done:false, category:"comms"     },
-    { id:"ch8",  label:"Brief Reddington sales team on attendee profiles",done:false, category:"content"   },
-    { id:"ch9",  label:"Send day-before reminder with logistics details", done:false, category:"comms"     },
-    { id:"ch10", label:"Prepare name badges and on-site check-in list",   done:false, category:"logistics" },
-  ];
-}
-
 function makeEngagementEmails(eventDate: string): EngageEmail[] {
   const d = new Date(eventDate);
   const now = new Date();
@@ -165,55 +142,6 @@ function EventCard({ event, onClick }: { event: AppEvent; onClick: () => void })
   );
 }
 
-function ChecklistSection({ items, onToggle }: { items: PreChecklist[]; onToggle: (id: string) => void }) {
-  const cats: { id: PreChecklist["category"]; label: string; icon: typeof ListChecks; color: string }[] = [
-    { id:"logistics", label:"Logistics",      icon:MapPin,      color:"text-violet-600" },
-    { id:"comms",     label:"Communications", icon:Mail,        color:"text-sky-600"    },
-    { id:"content",   label:"Content & Prep", icon:FileText,    color:"text-amber-600"  },
-  ];
-  const done = items.filter(i=>i.done).length;
-  return (
-    <div className="bg-white border border-[#E2E4EA] rounded-2xl p-5">
-      <div className="flex items-center justify-between mb-4">
-        <div>
-          <h3 className="text-sm font-black text-[#111827] flex items-center gap-2"><ListChecks className="w-4 h-4 text-[#6B4EFF]"/>Pre-Event Checklist</h3>
-          <p className="text-[11px] text-[#9CA3AF] mt-0.5">{done} of {items.length} tasks completed</p>
-        </div>
-        <div className="flex items-center gap-2">
-          <div className="w-32 h-2 bg-[#F0F1F5] rounded-full overflow-hidden">
-            <div className="h-full bg-gradient-to-r from-[#6B4EFF] to-emerald-500 rounded-full transition-all duration-500" style={{width:`${(done/items.length)*100}%`}}/>
-          </div>
-          <span className="text-xs font-black text-[#6B4EFF]">{Math.round((done/items.length)*100)}%</span>
-        </div>
-      </div>
-      <div className="space-y-4">
-        {cats.map(cat => {
-          const catItems = items.filter(i=>i.category===cat.id);
-          const CIcon = cat.icon;
-          return (
-            <div key={cat.id}>
-              <p className={`text-[10px] font-bold uppercase mb-2 flex items-center gap-1.5 ${cat.color}`}>
-                <CIcon className="w-3 h-3"/>{cat.label}
-              </p>
-              <div className="space-y-1.5">
-                {catItems.map(item => (
-                  <button key={item.id} onClick={()=>onToggle(item.id)}
-                    className="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl hover:bg-[#F5F6FA] transition-colors text-left">
-                    {item.done
-                      ? <CheckSquare className="w-4 h-4 text-[#6B4EFF] flex-shrink-0"/>
-                      : <Square className="w-4 h-4 text-[#C4C9D4] flex-shrink-0"/>}
-                    <span className={`text-xs ${item.done?"line-through text-[#C4C9D4]":"text-[#374151]"} font-medium`}>{item.label}</span>
-                    {item.done && <CheckCircle2 className="w-3 h-3 text-emerald-500 ml-auto flex-shrink-0"/>}
-                  </button>
-                ))}
-              </div>
-            </div>
-          );
-        })}
-      </div>
-    </div>
-  );
-}
 
 function ContactSelector({
   selected, onToggle, onClose,
@@ -566,7 +494,6 @@ function EventDetail({
   event, onBack, onComplete,
 }: { event: AppEvent; onBack: () => void; onComplete: (id: string) => void }) {
   const [subTab, setSubTab] = useState<"pre"|"post">("pre");
-  const [checklist, setChecklist] = useState<PreChecklist[]>(() => makeChecklist());
   const [selectedIds, setSelectedIds] = useState<Set<string>>(new Set());
   const [showSelector, setShowSelector] = useState(false);
   const [attendees, setAttendees] = useState<Attendee[]>([]);
@@ -576,9 +503,6 @@ function EventDetail({
 
   const isCompleted = event.status === "completed" || new Date(event.date) < new Date();
   const acceptedAttendees = attendees.filter(a => a.attended);
-
-  const toggleCheck = (id: string) =>
-    setChecklist(prev => prev.map(c => c.id===id ? {...c,done:!c.done} : c));
 
   const toggleContact = (id: string) =>
     setSelectedIds(prev => {
@@ -602,7 +526,6 @@ function EventDetail({
       setAttendees(simulateRSVP(built));
       setInviteSending(false);
       setInviteSent(true);
-      setChecklist(prev => prev.map(c => c.id==="ch5" ? {...c,done:true} : c));
     }, 2200);
   };
 
@@ -666,7 +589,7 @@ function EventDetail({
       <div className="flex items-center gap-2">
         <button onClick={()=>setSubTab("pre")}
           className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold border transition-all ${subTab==="pre" ? "bg-[#6B4EFF] text-white border-[#6B4EFF] shadow-md" : "bg-white text-[#374151] border-[#E2E4EA] hover:border-[#6B4EFF]/40"}`}>
-          <ClipboardList className="w-3.5 h-3.5"/>Pre-Event
+          <Calendar className="w-3.5 h-3.5"/>Pre-Event
         </button>
         <button onClick={()=>{ if(isCompleted||attendees.some(a=>a.attended)) setSubTab("post"); }}
           className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold border transition-all relative
@@ -688,9 +611,6 @@ function EventDetail({
       {/* PRE-EVENT */}
       {subTab==="pre" && (
         <div className="space-y-4">
-          {/* Checklist */}
-          <ChecklistSection items={checklist} onToggle={toggleCheck}/>
-
           {/* Contact selection + invite */}
           <div className="bg-white border border-[#E2E4EA] rounded-2xl p-5">
             <div className="flex items-center gap-2 mb-4">
