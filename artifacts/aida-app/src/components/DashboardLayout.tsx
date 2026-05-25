@@ -111,6 +111,7 @@ export default function DashboardLayout({ children, title }: { children: React.R
             <div className="relative">{navItem("/nurture", Mail, "Nurture")}</div>
             <div className="relative">{navItem("/calls", Phone, "AI Calls")}</div>
             <div className="relative">{navItem("/assets", Image, "Assets")}</div>
+            <div className="relative">{navItem("/accounts", Building2, "Enterprise Accounts")}</div>
 
             {/* Plan section */}
             <PlanSection location={location} />

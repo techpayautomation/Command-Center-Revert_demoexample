@@ -7,7 +7,7 @@ import {
   Sparkles, UserPlus, Target, Megaphone, Download, RefreshCw,
   Star, Clock, CheckCircle2, AlertCircle, Users, DollarSign,
   Zap, TrendingUp, ChevronUp, Settings2, Save, MapPin,
-  Briefcase, Layers, BookOpen, Send
+  Briefcase, Layers, BookOpen, Send, BarChart3
 } from "lucide-react";
 
 /* ─── Types ─── */
@@ -528,6 +528,11 @@ export default function AcquisitionPage() {
                           <button onClick={() => advanceStage(p.id)}
                             className="w-6 h-6 flex items-center justify-center rounded-lg bg-[#F5F6FA] border border-[#E2E4EA] hover:bg-[#EEE9FF] hover:border-[#6B4EFF]/30 transition-colors">
                             <ChevronRight className="w-3 h-3 text-[#9CA3AF]" />
+                          </button>
+                          <button onClick={() => navigate(`/accounts/${encodeURIComponent(p.company)}`)}
+                            title="View Account Intelligence"
+                            className="w-6 h-6 flex items-center justify-center rounded-lg bg-[#EEE9FF] border border-[#6B4EFF]/20 hover:bg-[#6B4EFF] hover:border-[#6B4EFF] transition-colors group/intel">
+                            <BarChart3 className="w-3 h-3 text-[#6B4EFF] group-hover/intel:text-white" />
                           </button>
                         </div>
                       </div>

@@ -1,9 +1,10 @@
 import { useState } from "react";
+import { useLocation } from "wouter";
 import DashboardLayout from "@/components/DashboardLayout";
 import {
   TrendingUp, ArrowUpRight, Shuffle, Mail, Phone, Megaphone,
   ChevronDown, Building2, DollarSign, Zap, Target, Filter,
-  Sparkles, Calendar
+  Sparkles, Calendar, BarChart3
 } from "lucide-react";
 
 type OppType = "crosssell" | "upsell";
@@ -61,6 +62,7 @@ const SEED_OPPS: Opportunity[] = [
 ];
 
 export default function OpportunitiesPage() {
+  const [, navigate] = useLocation();
   const [typeFilter, setTypeFilter] = useState<OppType | "all">("all");
   const [priFilter,  setPriFilter]  = useState<Priority | "all">("all");
   const [oemFilter,  setOemFilter]  = useState("All");
@@ -160,6 +162,12 @@ export default function OpportunitiesPage() {
                 <span className="text-[10px] font-bold text-[#9CA3AF] bg-[#F5F6FA] px-2.5 py-1 rounded-full">{opps.length} opp{opps.length > 1 ? "s" : ""}</span>
                 <span className="text-xs font-black text-[#6B4EFF]">${(accountTotal/1000).toFixed(0)}K potential</span>
                 <span className={`text-[9px] font-bold px-1.5 py-0.5 rounded border ${OEM_BADGE[opps[0].currentOem] ?? ""}`}>{opps[0].currentOem}</span>
+                <button
+                  onClick={() => navigate(`/accounts/${encodeURIComponent(account)}`)}
+                  className="flex items-center gap-1 text-[10px] font-bold text-[#6B4EFF] bg-[#EEE9FF] border border-[#6B4EFF]/20 px-2.5 py-1 rounded-xl hover:bg-[#6B4EFF] hover:text-white transition-all"
+                >
+                  <BarChart3 className="w-3 h-3" /> View Intel
+                </button>
               </div>
 
               <div className="divide-y divide-[#F5F6FA]">
