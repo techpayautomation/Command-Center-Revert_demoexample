@@ -148,6 +148,27 @@ const DEFAULT_RULES: BranchRule[] = [
   { trigger:"not_opened",  action:"none"            },
 ];
 
+const EMAIL_TEMPLATES = [
+  { name:"Introduction & Value Prop",  subject:"Modernising [Company]'s infrastructure with Reddington"      },
+  { name:"Customer Success Story",     subject:"How [Peer] cut costs by 40% — the Reddington playbook"      },
+  { name:"Personalised ROI Estimate",  subject:"Your custom ROI projection: [Company] + Reddington"         },
+  { name:"Live Demo Invitation",       subject:"Reserve your spot: exclusive live demo (30 minutes)"        },
+  { name:"Executive Escalation",       subject:"A personal note from our CEO — for [First Name]"            },
+  { name:"Follow-up & Resources",      subject:"Resources tailored for [Company]'s digital journey"         },
+  { name:"Re-engagement Nudge",        subject:"Still thinking about modernising [Company]'s stack?"        },
+  { name:"Case Study Deep Dive",       subject:"How [Industry Peer] solved the same challenge"              },
+  { name:"Decision Support",           subject:"Making the case for [Company]'s leadership team"            },
+  { name:"Last Chance",                subject:"One last thought on [Company]'s infrastructure costs"       },
+];
+
+const FREQ_OPTIONS = [
+  { value:1,  label:"Daily"        },
+  { value:3,  label:"Every 3 days" },
+  { value:7,  label:"Weekly"       },
+  { value:14, label:"Biweekly"     },
+  { value:30, label:"Monthly"      },
+];
+
 const EMAIL_RATES = [
   { open:68, click:34, reply:12 },
   { open:54, click:28, reply: 8 },
@@ -525,6 +546,131 @@ function AddEmailModal({onAdd,onClose}:{onAdd:(e:{name:string;subject:string;pre
   );
 }
 
+/* ─────────────────── New Campaign Modal ───────────────────── */
+function NewCampaignModal({ onClose, onCreate }: {
+  onClose: () => void;
+  onCreate: (cfg: { name:string; numEmails:number; startDate:string; freqDays:number; brief:string }) => void;
+}) {
+  const today = new Date().toISOString().split("T")[0];
+  const [name,      setName]      = useState("Q3 Enterprise Nurture Sequence");
+  const [numEmails, setNumEmails] = useState(5);
+  const [startDate, setStartDate] = useState(today);
+  const [freqDays,  setFreqDays]  = useState(7);
+  const [brief,     setBrief]     = useState("");
+  const [genBrief,  setGenBrief]  = useState(false);
+
+  const generateBrief = () => {
+    if (!name) return;
+    setGenBrief(true);
+    setTimeout(() => {
+      const freq = FREQ_OPTIONS.find(f=>f.value===freqDays)?.label.toLowerCase() ?? "weekly";
+      setBrief(`${name} is a ${numEmails}-touch ${freq} outreach programme targeting enterprise CIOs, CTOs, and IT decision-makers across Reddington's key accounts. The sequence combines value-first storytelling, personalised ROI insights, live demo invitations, and executive escalation — guiding prospects from awareness through to a qualified sales conversation. Each email is dynamically personalised by OEM (Cisco, AWS, HPE) and adapts based on recipient engagement signals.`);
+      setGenBrief(false);
+    }, 1600);
+  };
+
+  const canSave = name.trim() && startDate && numEmails >= 1;
+  const freqLabel = FREQ_OPTIONS.find(f=>f.value===freqDays)?.label ?? "Weekly";
+  const totalDays = 1 + (numEmails - 1) * freqDays;
+
+  return (
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4" style={{background:"rgba(17,24,39,0.5)",backdropFilter:"blur(4px)"}} onClick={onClose}>
+      <div className="bg-white rounded-2xl shadow-2xl w-full max-w-lg max-h-[90vh] overflow-y-auto" onClick={e=>e.stopPropagation()}>
+        <div className="px-6 py-4 border-b border-[#E2E4EA] flex items-center gap-3 sticky top-0 bg-white z-10">
+          <div className="w-9 h-9 bg-[#EEE9FF] rounded-xl flex items-center justify-center flex-shrink-0">
+            <Sparkles className="w-4 h-4 text-[#6B4EFF]"/>
+          </div>
+          <div className="flex-1">
+            <p className="text-sm font-black text-[#111827]">New Campaign</p>
+            <p className="text-[10px] text-[#9CA3AF]">Configure your sequence — then generate and run it in the builder</p>
+          </div>
+          <button onClick={onClose} className="w-7 h-7 rounded-xl bg-[#F5F6FA] flex items-center justify-center hover:bg-rose-50 transition-colors">
+            <X className="w-3.5 h-3.5 text-[#9CA3AF]"/>
+          </button>
+        </div>
+
+        <div className="p-6 space-y-5">
+          {/* Campaign Name */}
+          <div>
+            <label className="text-[10px] font-bold text-[#9CA3AF] uppercase mb-1.5 block">Campaign Name *</label>
+            <input value={name} onChange={e=>setName(e.target.value)} placeholder="e.g. Q3 Enterprise Nurture Sequence"
+              className="w-full text-sm border border-[#E2E4EA] rounded-xl px-3 py-2.5 focus:outline-none focus:border-[#6B4EFF]/50 text-[#111827]"/>
+          </div>
+
+          {/* Number of emails */}
+          <div>
+            <label className="text-[10px] font-bold text-[#9CA3AF] uppercase mb-1.5 block">Number of Emails</label>
+            <div className="flex items-center gap-3">
+              <div className="flex items-center border border-[#E2E4EA] rounded-xl overflow-hidden">
+                <button onClick={()=>setNumEmails(v=>Math.max(1,v-1))} className="w-9 h-9 flex items-center justify-center text-[#6B7280] hover:bg-[#F5F6FA] font-bold text-lg border-r border-[#E2E4EA] transition-colors">−</button>
+                <span className="w-10 text-center text-sm font-black text-[#111827]">{numEmails}</span>
+                <button onClick={()=>setNumEmails(v=>Math.min(10,v+1))} className="w-9 h-9 flex items-center justify-center text-[#6B7280] hover:bg-[#F5F6FA] font-bold text-lg border-l border-[#E2E4EA] transition-colors">+</button>
+              </div>
+              <div className="flex gap-1.5">
+                {[3,5,7,10].map(n=>(
+                  <button key={n} onClick={()=>setNumEmails(n)}
+                    className={`text-xs font-bold px-2.5 py-1 rounded-lg border transition-all ${numEmails===n?"bg-[#6B4EFF] text-white border-[#6B4EFF]":"bg-[#F5F6FA] text-[#6B7280] border-[#E2E4EA] hover:border-[#6B4EFF]/40"}`}>
+                    {n}
+                  </button>
+                ))}
+              </div>
+            </div>
+          </div>
+
+          {/* Start date + Frequency */}
+          <div className="grid grid-cols-2 gap-3">
+            <div>
+              <label className="text-[10px] font-bold text-[#9CA3AF] uppercase mb-1.5 block">Start Date *</label>
+              <input type="date" value={startDate} min={today} onChange={e=>setStartDate(e.target.value)}
+                className="w-full text-sm border border-[#E2E4EA] rounded-xl px-3 py-2.5 focus:outline-none focus:border-[#6B4EFF]/50 text-[#374151]"/>
+            </div>
+            <div>
+              <label className="text-[10px] font-bold text-[#9CA3AF] uppercase mb-1.5 block">Send Frequency</label>
+              <select value={freqDays} onChange={e=>setFreqDays(Number(e.target.value))}
+                className="w-full text-sm border border-[#E2E4EA] rounded-xl px-3 py-2.5 focus:outline-none focus:border-[#6B4EFF]/50 text-[#374151] cursor-pointer">
+                {FREQ_OPTIONS.map(f=><option key={f.value} value={f.value}>{f.label}</option>)}
+              </select>
+            </div>
+          </div>
+
+          {/* Preview pill */}
+          <div className="flex items-center gap-2 bg-[#EEE9FF] border border-[#6B4EFF]/20 rounded-xl px-3 py-2.5">
+            <Calendar className="w-3.5 h-3.5 text-[#6B4EFF] flex-shrink-0"/>
+            <p className="text-xs text-[#6B4EFF] font-semibold">
+              {numEmails} email{numEmails>1?"s":""} · {freqLabel} · spans ~{totalDays} day{totalDays>1?"s":""}
+              {startDate && ` · starts ${new Date(startDate+"T00:00").toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric"})}`}
+            </p>
+          </div>
+
+          {/* Brief */}
+          <div>
+            <div className="flex items-center justify-between mb-1.5">
+              <label className="text-[10px] font-bold text-[#9CA3AF] uppercase">Campaign Brief <span className="text-[#C4C9D4] normal-case font-normal">(optional)</span></label>
+              <button onClick={generateBrief} disabled={!name.trim() || genBrief}
+                className="flex items-center gap-1 text-[10px] font-bold text-[#6B4EFF] bg-[#EEE9FF] border border-[#6B4EFF]/20 px-2.5 py-1 rounded-lg hover:bg-[#6B4EFF] hover:text-white transition-all disabled:opacity-40 disabled:cursor-not-allowed">
+                {genBrief ? <Loader2 className="w-2.5 h-2.5 animate-spin"/> : <Sparkles className="w-2.5 h-2.5"/>}
+                {genBrief ? "Generating…" : "Generate with AI"}
+              </button>
+            </div>
+            <textarea value={brief} onChange={e=>setBrief(e.target.value)}
+              placeholder="Describe the goal of this campaign, the target audience, and key messages…"
+              rows={4}
+              className="w-full text-xs border border-[#E2E4EA] rounded-xl px-3 py-2.5 focus:outline-none focus:border-[#6B4EFF]/50 text-[#374151] resize-none leading-relaxed"/>
+          </div>
+        </div>
+
+        <div className="px-6 pb-6 flex gap-2 sticky bottom-0 bg-white border-t border-[#F0F1F5] pt-4">
+          <button onClick={onClose} className="flex-1 border border-[#E2E4EA] text-xs font-bold text-[#374151] py-2.5 rounded-xl hover:border-[#6B4EFF]/40 transition-colors">Cancel</button>
+          <button onClick={()=>{ if(canSave){ onCreate({name:name.trim(),numEmails,startDate,freqDays,brief}); onClose(); }}} disabled={!canSave}
+            className="flex-1 bg-[#6B4EFF] text-white text-xs font-bold py-2.5 rounded-xl hover:bg-[#5a3de8] disabled:opacity-40 disabled:cursor-not-allowed shadow-md transition-all flex items-center justify-center gap-1.5">
+            <Sparkles className="w-3.5 h-3.5"/>Open Campaign Builder
+          </button>
+        </div>
+      </div>
+    </div>
+  );
+}
+
 /* ──────────────────────── Main Page ────────────────────────── */
 const CHANNELS = [
   {id:"email",    label:"Email Campaign",    icon:Mail,          available:true },
@@ -547,6 +693,9 @@ export default function NurturePage() {
   const [leads,setLeads]                   = useState<Lead[]>([]);
   const [campaignName,setCampaignName]     = useState("Q2 Enterprise Nurture Sequence");
   const [channel,setChannel]               = useState("email");
+  const [showNewCampaign,setShowNewCampaign] = useState(false);
+  const [customSequence,setCustomSequence] = useState<{id:number;name:string;subject:string;preview:string;day:number}[]|null>(null);
+  const [campaignBrief,setCampaignBrief]   = useState("");
 
   /* Idle drafts: per-email subject, body, rule, expanded state */
   const [idleDrafts,setIdleDrafts]         = useState<Record<number,IdleEmailDraft>>(() =>
@@ -577,7 +726,7 @@ export default function NurturePage() {
     } catch {/**/}
   },[]);
 
-  const allBaseEmails = [...BASE_EMAILS,...extraEmails].sort((a,b)=>a.day-b.day);
+  const allBaseEmails = customSequence ?? [...BASE_EMAILS,...extraEmails].sort((a,b)=>a.day-b.day);
 
   /* ── Update a single idle draft field ── */
   const patchDraft = (id:number, patch:Partial<IdleEmailDraft>) =>
@@ -677,11 +826,29 @@ export default function NurturePage() {
     setIdleDrafts(prev=>({...prev,[newId]:makeDefaultDraft(newId,allBaseEmails.length,e.subject)}));
   };
 
+  const createNewCampaign=(cfg:{name:string;numEmails:number;startDate:string;freqDays:number;brief:string})=>{
+    const seq = Array.from({length:cfg.numEmails},(_,i)=>{
+      const tpl = EMAIL_TEMPLATES[i] ?? EMAIL_TEMPLATES[EMAIL_TEMPLATES.length-1];
+      return { id:i+1, name:tpl.name, subject:tpl.subject, preview:tpl.subject, day:1+i*cfg.freqDays };
+    });
+    setCustomSequence(seq);
+    setCampaignName(cfg.name);
+    setCampaignBrief(cfg.brief);
+    campaignStart.current = new Date(cfg.startDate+"T00:00");
+    setIdleDrafts(Object.fromEntries(seq.map((e,i)=>[e.id, makeDefaultDraft(e.id,i,e.subject)])));
+    setExtraEmails([]);
+    setPhase("idle");
+    setEmails([]);
+    setChannel("email");
+    setView("builder");
+  };
+
   /* ────────────────────────── Render ──────────────────────────── */
   return (
     <DashboardLayout title="Nurture">
       <BookingModal lead={bookingLead} onClose={()=>setBookingLead(null)} onBooked={()=>{setBookingLead(null);navigate("/calls");}}/>
       {showAddEmail&&<AddEmailModal onAdd={addEmailToSequence} onClose={()=>setShowAddEmail(false)}/>}
+      {showNewCampaign&&<NewCampaignModal onClose={()=>setShowNewCampaign(false)} onCreate={createNewCampaign}/>}
 
       <div className="px-6 lg:px-8 py-6 space-y-5 overflow-auto">
 
@@ -836,10 +1003,14 @@ export default function NurturePage() {
               </div>
               <p className="text-sm text-[#6B7280] ml-6">{leads.length>0?`${leads.length} lead${leads.length!==1?"s":""} in sequence`:"No leads — go to Deals or New Acquisition to add leads"}</p>
             </div>
-            <div className="flex items-center gap-3">
-              {phase==="idle"&&(
+            <div className="flex items-center gap-2 flex-wrap">
+              <button onClick={()=>setShowNewCampaign(true)}
+                className="flex items-center gap-1.5 border border-[#6B4EFF]/30 text-[#6B4EFF] bg-[#EEE9FF] text-xs font-bold px-3 py-2.5 rounded-xl hover:bg-[#6B4EFF] hover:text-white transition-all">
+                <Plus className="w-3.5 h-3.5"/>New Campaign
+              </button>
+              {phase==="idle"&&channel==="email"&&(
                 <>
-                  {extraEmails.length<5&&(
+                  {!customSequence&&extraEmails.length<5&&(
                     <button onClick={()=>setShowAddEmail(true)} className="flex items-center gap-1.5 border border-[#E2E4EA] text-[#374151] text-xs font-bold px-3 py-2.5 rounded-xl hover:border-[#6B4EFF]/40">
                       <Plus className="w-3.5 h-3.5"/>Add Email
                     </button>
@@ -859,6 +1030,15 @@ export default function NurturePage() {
               )}
             </div>
           </div>
+
+          {/* Campaign brief banner */}
+          {campaignBrief&&phase==="idle"&&(
+            <div className="flex items-start gap-3 bg-[#EEE9FF] border border-[#6B4EFF]/20 rounded-2xl px-4 py-3">
+              <FileText className="w-3.5 h-3.5 text-[#6B4EFF] flex-shrink-0 mt-0.5"/>
+              <p className="text-xs text-[#6B4EFF] leading-relaxed line-clamp-2 font-medium">{campaignBrief}</p>
+              <button onClick={()=>setCampaignBrief("")} className="ml-auto flex-shrink-0"><X className="w-3.5 h-3.5 text-[#9CA3AF]"/></button>
+            </div>
+          )}
 
           {/* Leads strip */}
           {leads.length>0&&(
