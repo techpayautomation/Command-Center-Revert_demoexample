@@ -7,9 +7,10 @@ import {
   Loader2, AlertCircle, Zap, X, Phone, ExternalLink,
   Megaphone, UserPlus, TrendingUp, Calendar, Trash2,
   ChevronDown, ChevronUp, GitBranch, Eye, EyeOff,
-  Plus, Sparkles,
+  Plus, Sparkles, CalendarDays,
 } from "lucide-react";
 import DashboardLayout from "@/components/DashboardLayout";
+import EventsTab from "./EventsTab";
 
 /* ─────────────────────────── Types ──────────────────────────── */
 interface Lead { id: string; company: string; contact: string; oem: string; dealSize: number; bantPct: number; }
@@ -526,11 +527,11 @@ function AddEmailModal({onAdd,onClose}:{onAdd:(e:{name:string;subject:string;pre
 
 /* ──────────────────────── Main Page ────────────────────────── */
 const CHANNELS = [
-  {id:"email",    label:"Email Campaign",    icon:Mail,         available:true },
-  {id:"linkedin", label:"LinkedIn Sequence", icon:Linkedin,     available:false},
-  {id:"sms",      label:"SMS Nurture",       icon:MessageSquare,available:false},
-  {id:"webinar",  label:"Webinar Invite",    icon:Video,        available:false},
-  {id:"content",  label:"Content Download",  icon:FileText,     available:false},
+  {id:"email",    label:"Email Campaign",    icon:Mail,          available:true },
+  {id:"linkedin", label:"LinkedIn Sequence", icon:Linkedin,      available:false},
+  {id:"events",   label:"Events",            icon:CalendarDays,  available:true },
+  {id:"webinar",  label:"Webinar Invite",    icon:Video,         available:false},
+  {id:"content",  label:"Content Download",  icon:FileText,      available:false},
 ];
 
 function makeDefaultDraft(emailId: number, emailIdx: number, subject: string): IdleEmailDraft {
@@ -882,7 +883,9 @@ export default function NurturePage() {
             ))}
           </div>
 
-          {channel!=="email"&&(
+          {channel==="events"&&<EventsTab/>}
+
+          {channel!=="email"&&channel!=="events"&&(
             <div className="bg-white border border-[#E2E4EA] rounded-2xl py-16 flex flex-col items-center gap-3">
               <AlertCircle className="w-6 h-6 text-[#C4C9D4]"/>
               <p className="text-sm font-semibold text-[#9CA3AF]">This channel is coming soon</p>
