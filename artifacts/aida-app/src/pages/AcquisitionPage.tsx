@@ -1,11 +1,12 @@
 import { useState, useMemo } from "react";
+import { useLocation } from "wouter";
 import DashboardLayout from "@/components/DashboardLayout";
 import {
-  Search, Filter, SlidersHorizontal, ChevronDown, ChevronRight,
-  Building2, Mail, Phone, Globe, Linkedin, Plus, X, Check,
+  Search, ChevronDown, ChevronRight,
+  Building2, Mail, Globe, Linkedin, Plus, X, Check,
   Sparkles, UserPlus, Target, Megaphone, Download, RefreshCw,
   Star, Clock, CheckCircle2, AlertCircle, Users, DollarSign,
-  Zap, TrendingUp, ChevronUp, Settings2, Save, Tag, MapPin,
+  Zap, TrendingUp, ChevronUp, Settings2, Save, MapPin,
   Briefcase, Layers, BookOpen, Send
 } from "lucide-react";
 
@@ -263,157 +264,18 @@ function ICPPanel({ icp, onUpdate, onClose }: { icp: ICP; onUpdate: (icp: ICP) =
   );
 }
 
-/* ─── Campaign Modal ─── */
-function CampaignModal({ contacts, onClose }: { contacts: { name: string; company: string; email: string }[]; onClose: () => void }) {
-  const [step, setStep] = useState<1|2>(1);
-  const [campaignName, setCampaignName] = useState("");
-  const [template, setTemplate] = useState("cold_intro");
-  const [oem, setOem] = useState("Cisco");
-  const [startDate, setStartDate] = useState("2026-06-01");
-
-  const templates = [
-    { id:"cold_intro",   label:"Cold Intro — Problem-led",  desc:"Opens with a pain point question, no product pitch in email 1" },
-    { id:"oemvalue",     label:"OEM Value Proposition",     desc:"Leads with OEM capability proof point and customer story"       },
-    { id:"event_invite", label:"Event / Webinar Invite",    desc:"Invite to Reddington executive briefing or partner event"       },
-    { id:"eol_urgency",  label:"EoL / Renewal Urgency",     desc:"End-of-life or contract expiry triggers immediate action"      },
-  ];
-
-  return (
-    <div className="fixed inset-0 bg-black/30 backdrop-blur-sm z-50 flex items-center justify-center p-4">
-      <div className="bg-white rounded-2xl border border-[#E2E4EA] shadow-2xl w-full max-w-lg overflow-hidden">
-        {/* Header */}
-        <div className="px-5 py-4 border-b border-[#E2E4EA] flex items-center justify-between">
-          <div>
-            <p className="text-sm font-black text-[#111827]">Create Outreach Campaign</p>
-            <p className="text-[11px] text-[#9CA3AF] mt-0.5">{contacts.length} contact{contacts.length > 1 ? "s" : ""} selected</p>
-          </div>
-          <button onClick={onClose}><X className="w-4 h-4 text-[#9CA3AF] hover:text-[#374151]" /></button>
-        </div>
-
-        {step === 1 && (
-          <div className="p-5 space-y-4">
-            {/* Contacts preview */}
-            <div className="bg-[#F5F6FA] rounded-xl p-3 max-h-28 overflow-y-auto">
-              {contacts.map((c, i) => (
-                <div key={i} className="flex items-center gap-2 py-1">
-                  <div className="w-5 h-5 bg-[#6B4EFF] rounded-full flex items-center justify-center flex-shrink-0">
-                    <span className="text-[8px] font-black text-white">{c.name[0]}</span>
-                  </div>
-                  <p className="text-[11px] font-semibold text-[#374151] truncate">{c.name}</p>
-                  <span className="text-[10px] text-[#9CA3AF]">·</span>
-                  <p className="text-[10px] text-[#9CA3AF] truncate">{c.company}</p>
-                </div>
-              ))}
-            </div>
-
-            <div>
-              <label className="text-[10px] font-bold text-[#9CA3AF] uppercase mb-1.5 block">Campaign Name</label>
-              <input value={campaignName} onChange={e => setCampaignName(e.target.value)} placeholder="e.g. SA FinServ — Cisco SD-WAN Q2"
-                className="w-full text-xs border border-[#E2E4EA] rounded-xl px-3 py-2.5 focus:outline-none focus:border-[#6B4EFF]/50 text-[#111827]" />
-            </div>
-
-            <div>
-              <label className="text-[10px] font-bold text-[#9CA3AF] uppercase mb-1.5 block">OEM Focus</label>
-              <div className="flex gap-2">
-                {["Cisco","AWS","HPE"].map(o => (
-                  <button key={o} onClick={() => setOem(o)}
-                    className={`flex-1 text-xs font-bold py-2 rounded-xl border transition-all ${oem === o ? "bg-[#6B4EFF] text-white border-[#6B4EFF]" : "bg-[#F5F6FA] text-[#6B7280] border-[#E2E4EA] hover:border-[#6B4EFF]/40"}`}>
-                    {o}
-                  </button>
-                ))}
-              </div>
-            </div>
-
-            <div>
-              <label className="text-[10px] font-bold text-[#9CA3AF] uppercase mb-2 block">Email Sequence Template</label>
-              <div className="space-y-2">
-                {templates.map(t => (
-                  <button key={t.id} onClick={() => setTemplate(t.id)}
-                    className={`w-full text-left p-3 rounded-xl border transition-all ${template === t.id ? "border-[#6B4EFF] bg-[#F5F1FF]" : "border-[#E2E4EA] hover:border-[#6B4EFF]/40"}`}>
-                    <div className="flex items-center gap-2">
-                      <div className={`w-3.5 h-3.5 rounded-full border-2 flex items-center justify-center ${template === t.id ? "border-[#6B4EFF]" : "border-[#E2E4EA]"}`}>
-                        {template === t.id && <div className="w-2 h-2 rounded-full bg-[#6B4EFF]" />}
-                      </div>
-                      <p className="text-xs font-bold text-[#111827]">{t.label}</p>
-                    </div>
-                    <p className="text-[10px] text-[#9CA3AF] mt-1 ml-5">{t.desc}</p>
-                  </button>
-                ))}
-              </div>
-            </div>
-          </div>
-        )}
-
-        {step === 2 && (
-          <div className="p-5 space-y-4">
-            <div className="bg-[#F5F1FF] border border-[#6B4EFF]/20 rounded-xl p-4 flex items-start gap-3">
-              <Sparkles className="w-4 h-4 text-[#6B4EFF] flex-shrink-0 mt-0.5" />
-              <div>
-                <p className="text-xs font-bold text-[#6B4EFF]">AI will personalise each email</p>
-                <p className="text-[11px] text-[#6B7280] mt-0.5 leading-relaxed">AIDA will use each contact's company, industry, and pain points to generate a personalised 3-email sequence using the {templates.find(t => t.id === template)?.label} template.</p>
-              </div>
-            </div>
-
-            <div>
-              <label className="text-[10px] font-bold text-[#9CA3AF] uppercase mb-1.5 block">Schedule Start Date</label>
-              <input type="date" value={startDate} onChange={e => setStartDate(e.target.value)}
-                className="w-full text-xs border border-[#E2E4EA] rounded-xl px-3 py-2.5 focus:outline-none focus:border-[#6B4EFF]/50 text-[#111827]" />
-            </div>
-
-            <div className="bg-[#F5F6FA] rounded-xl p-4 space-y-2">
-              <p className="text-[10px] font-bold text-[#9CA3AF] uppercase">Campaign Summary</p>
-              <div className="space-y-1.5">
-                {[
-                  ["Name",      campaignName || "Untitled Campaign"],
-                  ["OEM",       oem],
-                  ["Template",  templates.find(t=>t.id===template)?.label ?? ""],
-                  ["Contacts",  `${contacts.length} recipient${contacts.length>1?"s":""}`],
-                  ["Start",     startDate],
-                  ["Sequence",  "3 emails over 10 days"],
-                ].map(([k,v]) => (
-                  <div key={k} className="flex items-center justify-between">
-                    <span className="text-[10px] text-[#9CA3AF]">{k}</span>
-                    <span className="text-[10px] font-bold text-[#374151]">{v}</span>
-                  </div>
-                ))}
-              </div>
-            </div>
-          </div>
-        )}
-
-        {/* Footer */}
-        <div className="px-5 py-4 border-t border-[#E2E4EA] flex gap-2">
-          {step === 2 && (
-            <button onClick={() => setStep(1)}
-              className="flex items-center gap-1.5 border border-[#E2E4EA] text-[#374151] text-xs font-bold px-4 py-2.5 rounded-xl hover:border-[#6B4EFF]/40 transition-colors">
-              Back
-            </button>
-          )}
-          <button
-            onClick={() => step === 1 ? setStep(2) : onClose()}
-            className="flex-1 flex items-center justify-center gap-1.5 bg-[#6B4EFF] text-white text-xs font-bold py-2.5 rounded-xl hover:bg-[#5a3de8] transition-colors">
-            {step === 1
-              ? <><ChevronRight className="w-3.5 h-3.5" /> Review & Schedule</>
-              : <><Send className="w-3.5 h-3.5" /> Launch Campaign</>}
-          </button>
-        </div>
-      </div>
-    </div>
-  );
-}
-
 /* ─── Main Page ─── */
 export default function AcquisitionPage() {
-  const [icp, setIcp]                   = useState<ICP>(DEFAULT_ICP);
-  const [showIcp, setShowIcp]           = useState(true);
-  const [search, setSearch]             = useState("");
-  const [stageFilter, setStageFilter]   = useState<Stage | "all">("all");
-  const [oemFilter, setOemFilter]       = useState<OEM | "all">("all");
-  const [listOnly, setListOnly]         = useState(false);
-  const [selectedIds, setSelectedIds]   = useState<Set<string>>(new Set());
-  const [expandedId, setExpandedId]     = useState<string | null>(null);
-  const [showCampaign, setShowCampaign] = useState(false);
-  const [prospects, setProspects]       = useState<Prospect[]>(SEED_PROSPECTS);
+  const [, navigate]                  = useLocation();
+  const [icp, setIcp]                 = useState<ICP>(DEFAULT_ICP);
+  const [showIcp, setShowIcp]         = useState(true);
+  const [search, setSearch]           = useState("");
+  const [stageFilter, setStageFilter] = useState<Stage | "all">("all");
+  const [oemFilter, setOemFilter]     = useState<OEM | "all">("all");
+  const [listOnly, setListOnly]       = useState(false);
+  const [selectedIds, setSelectedIds] = useState<Set<string>>(new Set());
+  const [expandedId, setExpandedId]   = useState<string | null>(null);
+  const [prospects, setProspects]     = useState<Prospect[]>(SEED_PROSPECTS);
 
   /* Filter prospects against ICP + UI filters */
   const filtered = useMemo(() => {
@@ -461,16 +323,26 @@ export default function AcquisitionPage() {
     }));
   };
 
-  /* Collect selected contacts for campaign */
-  const selectedContacts = filtered
-    .filter(p => selectedIds.has(p.id))
-    .flatMap(p => p.contacts.slice(0, 1).map(c => ({ name: c.name, company: p.company, email: c.email })));
+  /* Navigate to Nurture with selected contacts pre-loaded */
+  const handleCreateCampaign = (prospectIds?: Set<string>) => {
+    const ids = prospectIds ?? selectedIds;
+    const leads = filtered
+      .filter(p => ids.has(p.id))
+      .map((p, i) => ({
+        id: `acq-${p.id}`,
+        company: p.company,
+        contact: p.contacts[0]?.name ?? p.company,
+        oem: p.recommendedOem === "Multi" ? "Cisco" : p.recommendedOem,
+        dealSize: 250000 + i * 75000,
+        bantPct: p.matchScore,
+      }));
+    localStorage.setItem("aida-nurture-leads", JSON.stringify(leads));
+    localStorage.setItem("aida-nurture-source", "acquisition");
+    navigate("/nurture");
+  };
 
   return (
     <DashboardLayout title="New Customer Acquisition">
-      {showCampaign && (
-        <CampaignModal contacts={selectedContacts} onClose={() => { setShowCampaign(false); setSelectedIds(new Set()); }} />
-      )}
 
       <div className="flex h-full overflow-hidden">
         {/* ── ICP Panel ── */}
@@ -559,7 +431,7 @@ export default function AcquisitionPage() {
             <div className="mx-4 mt-3 bg-[#6B4EFF] rounded-2xl px-4 py-2.5 flex items-center gap-3">
               <span className="text-white text-xs font-bold">{selectedIds.size} selected</span>
               <div className="flex-1" />
-              <button onClick={() => setShowCampaign(true)}
+              <button onClick={() => handleCreateCampaign()}
                 className="flex items-center gap-1.5 bg-white text-[#6B4EFF] text-xs font-bold px-3 py-1.5 rounded-xl hover:bg-[#F5F1FF] transition-colors">
                 <Megaphone className="w-3.5 h-3.5" /> Create Campaign
               </button>
@@ -720,7 +592,7 @@ export default function AcquisitionPage() {
                             <div className="bg-white rounded-xl border border-[#E2E4EA] p-3.5">
                               <p className="text-[10px] font-bold text-[#9CA3AF] uppercase mb-3">Actions</p>
                               <div className="space-y-2">
-                                <button onClick={() => { setSelectedIds(new Set([p.id])); setShowCampaign(true); }}
+                                <button onClick={() => handleCreateCampaign(new Set([p.id]))}
                                   className="w-full flex items-center gap-2 bg-[#6B4EFF] text-white text-xs font-bold px-3 py-2.5 rounded-xl hover:bg-[#5a3de8] transition-colors">
                                   <Megaphone className="w-3.5 h-3.5" /> Create Campaign
                                 </button>

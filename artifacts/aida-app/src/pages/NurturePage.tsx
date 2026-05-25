@@ -4,13 +4,28 @@ import {
   Mail, Linkedin, MessageSquare, Video, FileText, ArrowRight,
   Sparkles, Play, CheckCircle2, Clock, Send, RefreshCw, Edit3,
   ChevronRight, BarChart3, Users, MousePointerClick, MessageCircle,
-  Loader2, AlertCircle, Zap, X, Phone, Calendar, ExternalLink,
+  Loader2, AlertCircle, Zap, X, Phone, ExternalLink,
+  Megaphone, UserPlus, TrendingUp, Calendar, Eye, Trash2,
 } from "lucide-react";
 import DashboardLayout from "@/components/DashboardLayout";
 
 /* ─── Types ─── */
 interface Lead { id: string; company: string; contact: string; oem: string; dealSize: number; bantPct: number; }
 type StepStatus = "draft" | "generating" | "generated" | "approved" | "sending" | "sent";
+
+interface CampaignRecord {
+  id: string;
+  name: string;
+  createdAt: string;
+  status: "running" | "completed" | "paused";
+  source: "nurture" | "acquisition";
+  leadsCount: number;
+  sentEmails: number;
+  avgOpenRate: number;
+  avgClickRate: number;
+  replies: number;
+  leads: { company: string; contact: string; oem: string }[];
+}
 interface EmailStep {
   id: number; day: number; name: string; subject: string;
   preview: string; fullContent: string; status: StepStatus;
@@ -261,20 +276,30 @@ function BookingModal({ lead, onClose, onBooked }: { lead: { company: string; co
 
 export default function NurturePage() {
   const [, navigate] = useLocation();
-  const [leads, setLeads] = useState<Lead[]>([]);
+  const [view, setView]         = useState<"builder" | "campaigns">("builder");
+  const [leads, setLeads]       = useState<Lead[]>([]);
+  const [fromAcquisition, setFromAcquisition] = useState(false);
   const [campaignName, setCampaignName] = useState("Q2 Enterprise Nurture Sequence");
-  const [channel, setChannel] = useState("email");
-  const [steps, setSteps] = useState<EmailStep[]>(BASE_STEPS.map(s => ({ ...s, status: "draft" })));
+  const [channel, setChannel]   = useState("email");
+  const [steps, setSteps]       = useState<EmailStep[]>(BASE_STEPS.map(s => ({ ...s, status: "draft" })));
   const [activeStep, setActiveStep] = useState<number | null>(null);
   const [runPhase, setRunPhase] = useState<"idle" | "running" | "done">("idle");
-  const [results, setResults] = useState<{ leads: { company: string; opened: boolean; clicked: boolean; replied: boolean }[] }>({ leads: [] });
+  const [results, setResults]   = useState<{ leads: { company: string; opened: boolean; clicked: boolean; replied: boolean }[] }>({ leads: [] });
   const [bookingLead, setBookingLead] = useState<{ company: string; contact: string } | null>(null);
+  const [campaigns, setCampaigns] = useState<CampaignRecord[]>([]);
   const runTimers = useRef<ReturnType<typeof setTimeout>[]>([]);
 
   useEffect(() => {
     try {
       const raw = localStorage.getItem("aida-nurture-leads");
       if (raw) setLeads(JSON.parse(raw));
+      const source = localStorage.getItem("aida-nurture-source");
+      if (source === "acquisition") {
+        setFromAcquisition(true);
+        localStorage.removeItem("aida-nurture-source");
+      }
+      const hist = localStorage.getItem("aida-campaigns-history");
+      if (hist) setCampaigns(JSON.parse(hist));
     } catch { /* ignore */ }
   }, []);
 
@@ -320,15 +345,40 @@ export default function NurturePage() {
 
     setTimeout(() => {
       setRunPhase("done");
-      setResults({
-        leads: leads.map((l, idx) => ({
-          company: l.company,
-          opened:  true,
-          clicked: idx % 3 !== 2,
-          replied: idx % 4 === 0,
-        })),
-      });
+      const resultLeads = leads.map((l, idx) => ({
+        company: l.company,
+        opened:  true,
+        clicked: idx % 3 !== 2,
+        replied: idx % 4 === 0,
+      }));
+      setResults({ leads: resultLeads });
+      saveCampaignToHistory(
+        campaignName,
+        leads,
+        fromAcquisition ? "acquisition" : "nurture"
+      );
     }, delays[4] + 1000);
+  };
+
+  const saveCampaignToHistory = (name: string, currentLeads: Lead[], source: "nurture" | "acquisition") => {
+    const record: CampaignRecord = {
+      id: `camp-${Date.now()}`,
+      name,
+      createdAt: new Date().toISOString(),
+      status: "completed",
+      source,
+      leadsCount: currentLeads.length,
+      sentEmails: currentLeads.length * 5,
+      avgOpenRate: 55,
+      avgClickRate: 37,
+      replies: Math.max(1, Math.round(currentLeads.length * 1.5)),
+      leads: currentLeads.map(l => ({ company: l.company, contact: l.contact, oem: l.oem })),
+    };
+    setCampaigns(prev => {
+      const next = [record, ...prev];
+      localStorage.setItem("aida-campaigns-history", JSON.stringify(next));
+      return next;
+    });
   };
 
   const resetCampaign = () => {
@@ -337,6 +387,14 @@ export default function NurturePage() {
     setRunPhase("idle");
     setResults({ leads: [] });
     setActiveStep(null);
+  };
+
+  const deleteCampaign = (id: string) => {
+    setCampaigns(prev => {
+      const next = prev.filter(c => c.id !== id);
+      localStorage.setItem("aida-campaigns-history", JSON.stringify(next));
+      return next;
+    });
   };
 
   const activeStepData = activeStep != null ? steps.find(s => s.id === activeStep) : null;
@@ -352,12 +410,193 @@ export default function NurturePage() {
       />
       <div className="px-6 lg:px-8 py-6 space-y-5 overflow-auto">
 
+        {/* ── Top tab switcher ── */}
+        <div className="flex items-center gap-1 bg-[#F5F6FA] rounded-2xl p-1 w-fit border border-[#E2E4EA]">
+          {([
+            { id: "builder",   label: "Campaign Builder", icon: Zap       },
+            { id: "campaigns", label: "All Campaigns",    icon: Megaphone },
+          ] as const).map(t => {
+            const TIcon = t.icon;
+            return (
+              <button key={t.id} onClick={() => setView(t.id)}
+                className={`flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-bold transition-all ${
+                  view === t.id ? "bg-white text-[#111827] shadow-sm border border-[#E2E4EA]" : "text-[#6B7280] hover:text-[#374151]"
+                }`}>
+                <TIcon className="w-3.5 h-3.5" />{t.label}
+                {t.id === "campaigns" && campaigns.length > 0 && (
+                  <span className="bg-[#6B4EFF] text-white text-[9px] font-black w-4 h-4 rounded-full flex items-center justify-center">
+                    {campaigns.length}
+                  </span>
+                )}
+              </button>
+            );
+          })}
+        </div>
+
+        {/* ── Source banner (when landing from Acquisition) ── */}
+        {fromAcquisition && view === "builder" && leads.length > 0 && (
+          <div className="bg-[#F5F1FF] border border-[#6B4EFF]/25 rounded-2xl px-4 py-3 flex items-center gap-3">
+            <UserPlus className="w-4 h-4 text-[#6B4EFF] flex-shrink-0" />
+            <p className="text-xs font-semibold text-[#6B4EFF]">
+              {leads.length} prospect{leads.length > 1 ? "s" : ""} from New Acquisition loaded — configure your sequence below and hit <strong>Run Campaign</strong>
+            </p>
+            <button onClick={() => setFromAcquisition(false)} className="ml-auto"><X className="w-3.5 h-3.5 text-[#9CA3AF]" /></button>
+          </div>
+        )}
+
+        {/* ══════════════════════════════════════════════════ */}
+        {/* ── CAMPAIGNS VIEW ── */}
+        {/* ══════════════════════════════════════════════════ */}
+        {view === "campaigns" && (
+          <div className="space-y-4">
+            {/* KPI strip */}
+            <div className="grid grid-cols-4 gap-3">
+              {[
+                { label: "Total Campaigns",  value: String(campaigns.length),                                              icon: Megaphone,        color: "text-[#6B4EFF]"  },
+                { label: "Emails Sent",       value: String(campaigns.reduce((s,c) => s + c.sentEmails, 0)),               icon: Send,             color: "text-sky-600"    },
+                { label: "Total Replies",     value: String(campaigns.reduce((s,c) => s + c.replies, 0)),                  icon: MessageCircle,    color: "text-emerald-600"},
+                { label: "Avg Open Rate",     value: campaigns.length ? `${Math.round(campaigns.reduce((s,c)=>s+c.avgOpenRate,0)/campaigns.length)}%` : "—", icon: BarChart3, color: "text-amber-600" },
+              ].map(k => {
+                const KIcon = k.icon;
+                return (
+                  <div key={k.label} className="bg-white border border-[#E2E4EA] rounded-2xl p-4 flex items-center gap-3">
+                    <div className="w-9 h-9 bg-[#F5F6FA] rounded-xl flex items-center justify-center flex-shrink-0">
+                      <KIcon className={`w-4 h-4 ${k.color}`} />
+                    </div>
+                    <div>
+                      <p className={`text-lg font-black ${k.color}`}>{k.value}</p>
+                      <p className="text-[10px] font-semibold text-[#9CA3AF]">{k.label}</p>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+
+            {/* Campaigns list */}
+            {campaigns.length === 0 ? (
+              <div className="bg-white border border-[#E2E4EA] rounded-2xl py-20 flex flex-col items-center gap-3">
+                <div className="w-12 h-12 bg-[#F5F6FA] rounded-2xl flex items-center justify-center border border-[#E2E4EA]">
+                  <Megaphone className="w-6 h-6 text-[#C4C9D4]" />
+                </div>
+                <p className="text-sm font-semibold text-[#9CA3AF]">No campaigns yet</p>
+                <p className="text-xs text-[#C4C9D4]">Run a campaign from the Campaign Builder or New Acquisition page</p>
+                <button onClick={() => setView("builder")}
+                  className="mt-2 flex items-center gap-1.5 bg-[#6B4EFF] text-white text-xs font-bold px-4 py-2 rounded-xl hover:bg-[#5a3de8] transition-colors">
+                  <Zap className="w-3.5 h-3.5" /> Go to Builder
+                </button>
+              </div>
+            ) : (
+              <div className="space-y-3">
+                {campaigns.map(c => {
+                  const isRunning = c.status === "running";
+                  return (
+                    <div key={c.id} className="bg-white border border-[#E2E4EA] rounded-2xl overflow-hidden">
+                      {/* Card header */}
+                      <div className="px-5 py-4 flex items-center gap-4">
+                        {/* Status dot */}
+                        <div className={`w-2.5 h-2.5 rounded-full flex-shrink-0 ${isRunning ? "bg-amber-400 animate-pulse" : "bg-emerald-400"}`} />
+
+                        {/* Campaign info */}
+                        <div className="flex-1 min-w-0">
+                          <div className="flex items-center gap-2.5 flex-wrap">
+                            <p className="text-sm font-bold text-[#111827]">{c.name}</p>
+                            {/* Status pill */}
+                            <span className={`text-[10px] font-bold px-2 py-0.5 rounded-full border ${
+                              isRunning ? "text-amber-700 bg-amber-50 border-amber-200"
+                                        : "text-emerald-700 bg-emerald-50 border-emerald-200"
+                            }`}>
+                              {isRunning ? "In Progress" : "Completed"}
+                            </span>
+                            {/* Source badge */}
+                            <span className={`text-[10px] font-bold px-2 py-0.5 rounded-full border flex items-center gap-1 ${
+                              c.source === "acquisition"
+                                ? "text-violet-700 bg-violet-50 border-violet-200"
+                                : "text-sky-700 bg-sky-50 border-sky-200"
+                            }`}>
+                              {c.source === "acquisition"
+                                ? <><UserPlus className="w-2.5 h-2.5" /> New Acquisition</>
+                                : <><Users className="w-2.5 h-2.5" /> Nurture</>}
+                            </span>
+                          </div>
+                          <div className="flex items-center gap-3 mt-1">
+                            <span className="text-[11px] text-[#9CA3AF] flex items-center gap-1">
+                              <Calendar className="w-2.5 h-2.5" />{new Date(c.createdAt).toLocaleDateString("en-GB", { day:"numeric", month:"short", year:"numeric" })}
+                            </span>
+                            <span className="text-[11px] text-[#9CA3AF] flex items-center gap-1">
+                              <Users className="w-2.5 h-2.5" />{c.leadsCount} recipient{c.leadsCount !== 1 ? "s" : ""}
+                            </span>
+                          </div>
+                        </div>
+
+                        {/* Stats */}
+                        <div className="hidden sm:flex items-center gap-6">
+                          {[
+                            { label: "Sent",     value: String(c.sentEmails),   color: "text-[#6B4EFF]"   },
+                            { label: "Open",     value: `${c.avgOpenRate}%`,    color: "text-sky-600"     },
+                            { label: "Click",    value: `${c.avgClickRate}%`,   color: "text-violet-600"  },
+                            { label: "Replies",  value: String(c.replies),      color: "text-emerald-600" },
+                          ].map(s => (
+                            <div key={s.label} className="text-center">
+                              <p className={`text-base font-black ${s.color}`}>{s.value}</p>
+                              <p className="text-[9px] text-[#9CA3AF] font-semibold uppercase">{s.label}</p>
+                            </div>
+                          ))}
+                        </div>
+
+                        {/* Actions */}
+                        <div className="flex items-center gap-2 ml-2">
+                          <button
+                            onClick={() => {
+                              setLeads(c.leads.map((l, i) => ({ id: `hist-${i}`, company: l.company, contact: l.contact, oem: l.oem, dealSize: 250000, bantPct: 80 })));
+                              setCampaignName(c.name);
+                              setView("builder");
+                            }}
+                            className="flex items-center gap-1.5 border border-[#E2E4EA] text-[#374151] text-xs font-bold px-3 py-1.5 rounded-xl hover:border-[#6B4EFF]/40 hover:text-[#6B4EFF] transition-colors">
+                            <TrendingUp className="w-3 h-3" /> Re-run
+                          </button>
+                          <button onClick={() => deleteCampaign(c.id)}
+                            className="w-7 h-7 flex items-center justify-center rounded-xl border border-[#E2E4EA] hover:border-rose-200 hover:bg-rose-50 transition-colors">
+                            <Trash2 className="w-3 h-3 text-[#C4C9D4] hover:text-rose-400" />
+                          </button>
+                        </div>
+                      </div>
+
+                      {/* Recipients strip */}
+                      {c.leads.length > 0 && (
+                        <div className="px-5 pb-4 flex items-center gap-2 flex-wrap border-t border-[#F5F6FA] pt-3">
+                          <span className="text-[10px] font-bold text-[#9CA3AF] uppercase mr-1">Recipients:</span>
+                          {c.leads.slice(0, 6).map((l, i) => (
+                            <div key={i} className={`flex items-center gap-1.5 text-[10px] font-semibold px-2 py-0.5 rounded-full border ${OEM_COLORS[l.oem] ?? "text-slate-600 bg-slate-50 border-slate-200"}`}>
+                              <div className="w-3.5 h-3.5 bg-[#6B4EFF] rounded-full flex items-center justify-center flex-shrink-0">
+                                <span className="text-[7px] font-black text-white">{l.company[0]}</span>
+                              </div>
+                              {l.company}
+                            </div>
+                          ))}
+                          {c.leads.length > 6 && (
+                            <span className="text-[10px] text-[#9CA3AF] font-semibold">+{c.leads.length - 6} more</span>
+                          )}
+                        </div>
+                      )}
+                    </div>
+                  );
+                })}
+              </div>
+            )}
+          </div>
+        )}
+
+        {/* ══════════════════════════════════════════════════ */}
+        {/* ── CAMPAIGN BUILDER VIEW ── */}
+        {/* ══════════════════════════════════════════════════ */}
+        {view === "builder" && (
+        <>
         {/* ── Header ── */}
         <div className="flex items-start justify-between gap-4 flex-wrap">
           <div className="flex-1 min-w-0">
-            <h2 className="text-xl font-bold text-[#111827]">Nurture Campaign Builder</h2>
+            <h2 className="text-xl font-bold text-[#111827]">Campaign Builder</h2>
             <p className="text-sm text-[#6B7280] mt-0.5">
-              {leads.length > 0 ? `${leads.length} lead${leads.length !== 1 ? "s" : ""} queued for nurturing` : "No leads queued — go to Deals to select leads"}
+              {leads.length > 0 ? `${leads.length} lead${leads.length !== 1 ? "s" : ""} queued for nurturing` : "No leads queued — go to Deals or New Acquisition to select leads"}
             </p>
           </div>
           <div className="flex items-center gap-3">
@@ -694,6 +933,8 @@ export default function NurturePage() {
             <p className="text-sm font-semibold text-[#9CA3AF]">This channel is coming soon</p>
             <p className="text-xs text-[#C4C9D4]">LinkedIn, SMS, Webinar, and Content Download nurture sequences are in development.</p>
           </div>
+        )}
+        </>
         )}
 
       </div>
