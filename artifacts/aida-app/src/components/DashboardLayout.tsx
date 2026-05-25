@@ -1,9 +1,63 @@
 import { useState } from "react";
 import { Link, useLocation } from "wouter";
-import { LayoutDashboard, BarChart3, Settings, Activity, Building2, Plus, ChevronDown, ChevronRight, Clock, Briefcase, Mail, Phone, Image, CalendarDays } from "lucide-react";
+import { LayoutDashboard, BarChart3, Settings, Activity, Building2, Plus, ChevronDown, ChevronRight, Clock, Briefcase, Mail, Phone, Image, CalendarDays, TrendingUp, UserPlus } from "lucide-react";
 import { useBrand } from "@/context/BrandContext";
 import logoPath from "/aida-logo.png";
 import CreateBrandModal from "./CreateBrandModal";
+
+/* ─── Plan sub-menu (collapsible) ─── */
+function PlanSection({ location }: { location: string }) {
+  const isPlanActive = location === "/plan" || location.startsWith("/plan/");
+  const [open, setOpen] = useState(isPlanActive);
+
+  const subItems = [
+    { href: "/plan",               icon: CalendarDays, label: "Calendar"         },
+    { href: "/plan/opportunities", icon: TrendingUp,   label: "Cross-sell / Up-sell" },
+    { href: "/plan/acquisition",   icon: UserPlus,     label: "New Acquisition"  },
+  ];
+
+  return (
+    <div>
+      <button
+        onClick={() => setOpen(v => !v)}
+        className="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-semibold transition-all"
+        style={isPlanActive
+          ? { background: "#EEE9FF", color: "#6B4EFF" }
+          : { color: "#9CA3AF" }}
+        onMouseEnter={e => { if (!isPlanActive) { (e.currentTarget as HTMLElement).style.background = "#F5F6FA"; (e.currentTarget as HTMLElement).style.color = "#374151"; } }}
+        onMouseLeave={e => { if (!isPlanActive) { (e.currentTarget as HTMLElement).style.background = "transparent"; (e.currentTarget as HTMLElement).style.color = "#9CA3AF"; } }}
+      >
+        <CalendarDays className="w-4 h-4 flex-shrink-0" />
+        <span className="flex-1 text-left truncate">Plan</span>
+        {open ? <ChevronDown className="w-3 h-3" /> : <ChevronRight className="w-3 h-3" />}
+      </button>
+
+      {open && (
+        <div className="ml-2 mt-0.5 space-y-0.5">
+          {subItems.map(({ href, icon: Icon, label }) => {
+            const isActive = location === href;
+            return (
+              <a
+                key={href}
+                href={href}
+                className="flex items-center gap-2 px-3 py-2 rounded-xl text-xs transition-all"
+                style={isActive
+                  ? { background: "#EEE9FF", color: "#6B4EFF", fontWeight: 600 }
+                  : { color: "#6B7280", fontWeight: 500 }}
+                onMouseEnter={e => { if (!isActive) (e.currentTarget as HTMLElement).style.background = "#F5F6FA"; }}
+                onMouseLeave={e => { if (!isActive) (e.currentTarget as HTMLElement).style.background = "transparent"; }}
+              >
+                <Icon className="w-3.5 h-3.5 flex-shrink-0" />
+                <span className="truncate">{label}</span>
+                {isActive && <span className="w-1.5 h-1.5 rounded-full bg-[#6B4EFF] ml-auto flex-shrink-0" />}
+              </a>
+            );
+          })}
+        </div>
+      )}
+    </div>
+  );
+}
 
 export default function DashboardLayout({ children, title }: { children: React.ReactNode; title: string }) {
   const [location, navigate] = useLocation();
@@ -57,7 +111,9 @@ export default function DashboardLayout({ children, title }: { children: React.R
             <div className="relative">{navItem("/nurture", Mail, "Nurture")}</div>
             <div className="relative">{navItem("/calls", Phone, "AI Calls")}</div>
             <div className="relative">{navItem("/assets", Image, "Assets")}</div>
-            <div className="relative">{navItem("/plan", CalendarDays, "Plan")}</div>
+
+            {/* Plan section */}
+            <PlanSection location={location} />
 
             {/* Brands section */}
             <div>
