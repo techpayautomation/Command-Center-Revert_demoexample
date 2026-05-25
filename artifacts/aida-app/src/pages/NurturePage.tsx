@@ -2,22 +2,65 @@ import { useState, useEffect, useRef } from "react";
 import { useLocation } from "wouter";
 import {
   Mail, Linkedin, MessageSquare, Video, FileText, ArrowRight,
-  Sparkles, Play, CheckCircle2, Clock, Send, RefreshCw, Edit3,
+  CheckCircle2, Clock, Send, RefreshCw, Edit3,
   ChevronRight, BarChart3, Users, MousePointerClick, MessageCircle,
   Loader2, AlertCircle, Zap, X, Phone, ExternalLink,
-  Megaphone, UserPlus, TrendingUp, Calendar, Eye, Trash2,
+  Megaphone, UserPlus, TrendingUp, Calendar, Trash2,
+  ChevronDown, ChevronUp, GitBranch, Eye, EyeOff,
+  SkipForward, Plus, Sparkles,
 } from "lucide-react";
 import DashboardLayout from "@/components/DashboardLayout";
 
-/* ─── Types ─── */
+/* ─────────────────────────── Types ──────────────────────────── */
 interface Lead { id: string; company: string; contact: string; oem: string; dealSize: number; bantPct: number; }
-type StepStatus = "draft" | "generating" | "generated" | "approved" | "sending" | "sent";
+
+type BranchAction  = "none" | "resend_subject" | "skip_to_next" | "switch_channel" | "mark_cold";
+type BranchTrigger = "not_opened" | "not_clicked" | "not_replied";
+
+interface BranchRule {
+  trigger: BranchTrigger;
+  action: BranchAction;
+  altSubject?: string;
+  channel?: "linkedin" | "sms";
+}
+
+interface RecipientStatus {
+  id: string;
+  company: string;
+  contact: string;
+  email: string;
+  eligible: boolean;
+  opened: boolean;
+  clicked: boolean;
+  replied: boolean;
+  appliedAction?: BranchAction;
+}
+
+interface EmailMetrics {
+  sent: number; opened: number; openRate: number;
+  clicked: number; clickRate: number;
+  replied: number; replyRate: number;
+}
+
+interface RunningEmail {
+  id: number;
+  name: string;
+  subject: string;
+  preview: string;
+  day: number;
+  scheduledDate: string;
+  status: "pending" | "sending" | "sent" | "scheduled" | "skipped";
+  sentAt?: string;
+  metrics: EmailMetrics;
+  recipients: RecipientStatus[];
+  rule: BranchRule;
+}
 
 interface CampaignRecord {
   id: string;
   name: string;
   createdAt: string;
-  status: "running" | "completed" | "paused";
+  status: "running" | "completed";
   source: "nurture" | "acquisition";
   leadsCount: number;
   sentEmails: number;
@@ -25,219 +68,125 @@ interface CampaignRecord {
   avgClickRate: number;
   replies: number;
   leads: { company: string; contact: string; oem: string }[];
-}
-interface EmailStep {
-  id: number; day: number; name: string; subject: string;
-  preview: string; fullContent: string; status: StepStatus;
-  openRate?: number; clickRate?: number; replies?: number;
+  emailMetrics?: { id: number; name: string; subject: string; day: number; status: "sent"|"skipped"; openRate: number; clickRate: number; replyRate: number; sent: number; }[];
 }
 
-/* ─── Email Content Library ─── */
-const BASE_STEPS: Omit<EmailStep, "status">[] = [
-  {
-    id: 1, day: 1,
-    name: "Introduction & Value Prop",
-    subject: "Modernising enterprise infrastructure with Reddington + Cisco",
-    preview: "We help organisations like yours reduce network complexity and cut costs...",
-    fullContent: `Dear [First Name],
-
-I hope this message finds you well. My name is Alex Chen, and I lead partnerships at Reddington — Australia's leading Cisco, AWS, and HPE alliance partner.
-
-I wanted to reach out personally because, based on your recent interaction with our AI sales advisor, I believe Reddington can help [Company] achieve significant results in your infrastructure modernisation journey.
-
-Here's what we're seeing with similar organisations right now:
-
-• 35–45% reduction in WAN costs through Cisco SD-WAN migration
-• 60% faster cloud workload deployment on AWS managed services  
-• 40% improvement in compute utilisation with HPE GreenLake
-
-We've recently completed a major transformation for Telstra Enterprise — I'd love to share the playbook with you.
-
-Would you be open to a brief 20-minute conversation this week?
-
-Best regards,
-Alex Chen
-Head of Strategic Partnerships — Reddington
-📞 +61 2 8001 4500`,
-  },
-  {
-    id: 2, day: 3,
-    name: "Customer Success Story",
-    subject: "How BHP cut WAN costs by 42% — the Reddington playbook",
-    preview: "Here's a real-world case study from a company in your industry...",
-    fullContent: `Dear [First Name],
-
-Following up on my previous note — I wanted to share a case study I think will resonate with [Company].
-
-**BHP Billiton: 42% WAN Cost Reduction in 9 Months**
-
-Challenge: BHP operated 18 remote mining sites across Western Australia with aging MPLS circuits costing $4.2M/year. Latency issues were impacting operational technology systems.
-
-Solution: Reddington deployed Cisco SD-WAN with direct internet breakout, integrated Umbrella for security, and migrated critical applications to AWS.
-
-Results:
-• $1.8M annual WAN savings (42% reduction)
-• 68ms average latency improvement across sites  
-• Zero security incidents post-deployment
-• Full ROI achieved in 7 months
-
-We designed, deployed, and managed the entire transformation — BHP's team had minimal disruption throughout.
-
-I've attached the full case study. Happy to walk you through the architecture if that would be helpful.
-
-Warm regards,
-Alex Chen | Reddington`,
-  },
-  {
-    id: 3, day: 7,
-    name: "Personalised ROI Estimate",
-    subject: "Your custom ROI projection: [Company] + Reddington",
-    preview: "Based on your profile, here's what infrastructure modernisation could deliver...",
-    fullContent: `Dear [First Name],
-
-Our solutions team has put together a preliminary ROI model based on what we know about [Company]'s profile and typical organisations of your size in your sector.
-
-**Indicative ROI Projection — [Company]**
-
-Scenario: Cisco SD-WAN + AWS Cloud Migration (12-month program)
-
-Investment: $[Budget Range]
-Projected Savings (Year 1):
-  › Network infrastructure: $XXX,000
-  › Operational efficiency: $XXX,000
-  › Reduced downtime: $XXX,000
-
-Projected Revenue Impact:
-  › Faster time-to-market: +8–12%
-  › Improved customer experience: +15% NPS
-  
-Estimated Payback Period: 8–11 months
-3-Year ROI: 280–340%
-
-These are conservative estimates. We'd sharpen them significantly once we understand your current environment in more detail.
-
-Would a 30-minute discovery session make sense this week?
-
-Alex Chen | Reddington Strategic Partnerships`,
-  },
-  {
-    id: 4, day: 12,
-    name: "Live Demo Invitation",
-    subject: "Reserve your spot: Cisco SD-WAN live demo (30 minutes)",
-    preview: "See a live demonstration of the exact solution we'd recommend for your environment...",
-    fullContent: `Dear [First Name],
-
-I'd like to invite you to an exclusive live demonstration tailored specifically for [Company].
-
-**What You'll See:**
-• Cisco SD-WAN dashboard — real-time visibility across all sites
-• AWS integration for cloud-first workloads
-• Zero-touch provisioning for remote site deployment
-• Security posture with Cisco Umbrella + SecureX
-
-**Session Details:**
-📅 Format: 30-minute live demo + Q&A
-👥 Audience: You + any technical stakeholders
-🖥️ Platform: Zoom (link provided on booking)
-🎯 Tailored to: [Company]'s specific environment
-
-This is not a generic vendor pitch. Our team will configure the demo environment to reflect your actual use case before the session.
-
-[→ Book Your Preferred Slot]
-https://calendly.com/reddington/ciscodemo
-
-Sessions fill quickly — I'd recommend securing your spot in the next few days.
-
-Looking forward to it,
-Alex Chen | Reddington`,
-  },
-  {
-    id: 5, day: 18,
-    name: "Executive Escalation",
-    subject: "A personal note from our CEO — for [First Name]",
-    preview: "Our CEO wanted to reach out directly given the scale of opportunity we've identified...",
-    fullContent: `Dear [First Name],
-
-My name is Sarah Reddington, CEO of Reddington. Alex Chen from our partnerships team has shared the details of our conversations with [Company], and I wanted to reach out personally.
-
-The opportunity we've identified for [Company] is significant — and I believe we're uniquely positioned to help you get there faster than any other partner in Australia.
-
-What sets Reddington apart:
-• We are a Diamond Cisco Partner, AWS Premier Partner, and HPE Platinum Partner — one of only three organisations in ANZ with all three elite certifications.
-• We have delivered 340+ enterprise transformations since 2018, with a 97% customer satisfaction score.
-• We offer a 90-day value guarantee — if you don't see measurable ROI in 90 days, we work for free until you do.
-
-I'd love to host you and your leadership team for an executive briefing at our Sydney Briefing Centre — no obligation, just a candid conversation about your strategic direction and where we might help.
-
-Would Thursday or Friday next week work?
-
-Warm regards,
-Sarah Reddington
-CEO, Reddington | sarah@reddington.com.au | +61 2 8001 4501`,
-  },
+/* ─────────────────────── Email content ──────────────────────── */
+const BASE_EMAILS = [
+  { id:1, day:1,  name:"Introduction & Value Prop",    subject:"Modernising enterprise infrastructure with Reddington + Cisco",  preview:"We help organisations like yours reduce network complexity…" },
+  { id:2, day:3,  name:"Customer Success Story",       subject:"How BHP cut WAN costs by 42% — the Reddington playbook",         preview:"Here's a case study I think will resonate with your team…" },
+  { id:3, day:7,  name:"Personalised ROI Estimate",    subject:"Your custom ROI projection: [Company] + Reddington",             preview:"Our solutions team has built a preliminary ROI model for you…" },
+  { id:4, day:12, name:"Live Demo Invitation",         subject:"Reserve your spot: Cisco SD-WAN live demo (30 minutes)",         preview:"I'd like to invite you to an exclusive live demonstration…" },
+  { id:5, day:18, name:"Executive Escalation",         subject:"A personal note from our CEO — for [First Name]",               preview:"Sarah Reddington, CEO, wanted to reach out directly…" },
 ];
 
-const STEP_ICONS = [Mail, Mail, BarChart3, Play, Zap];
+const DEFAULT_RULES: BranchRule[] = [
+  { trigger:"not_opened",  action:"resend_subject", altSubject:"Quick question about [Company]'s network costs" },
+  { trigger:"not_opened",  action:"skip_to_next"   },
+  { trigger:"not_clicked", action:"switch_channel", channel:"linkedin"                                            },
+  { trigger:"not_replied", action:"mark_cold"       },
+  { trigger:"not_opened",  action:"none"            },
+];
+
+const EMAIL_RATES = [
+  { open:68, click:34, reply:12 },
+  { open:54, click:28, reply: 8 },
+  { open:61, click:41, reply:10 },
+  { open:49, click:52, reply: 7 },
+  { open:43, click:29, reply: 5 },
+];
 
 const OEM_COLORS: Record<string, string> = {
-  Cisco: "text-sky-600 bg-sky-50 border-sky-200",
-  AWS:   "text-amber-600 bg-amber-50 border-amber-200",
-  HPE:   "text-emerald-600 bg-emerald-50 border-emerald-200",
-  Direct:"text-violet-600 bg-violet-50 border-violet-200",
+  Cisco:"text-sky-600 bg-sky-50 border-sky-200", AWS:"text-amber-600 bg-amber-50 border-amber-200",
+  HPE:"text-emerald-600 bg-emerald-50 border-emerald-200", Direct:"text-violet-600 bg-violet-50 border-violet-200",
 };
 
-const fmt = (n: number) =>
-  n >= 1000000 ? `$${(n/1000000).toFixed(1)}M` : `$${(n/1000).toFixed(0)}K`;
+const fmt = (n: number) => n >= 1_000_000 ? `$${(n/1_000_000).toFixed(1)}M` : `$${(n/1000).toFixed(0)}K`;
 
-const STATUS_META: Record<StepStatus, { label: string; color: string }> = {
-  draft:      { label: "Draft",      color: "text-slate-500 bg-slate-50 border-slate-200"     },
-  generating: { label: "Generating", color: "text-violet-500 bg-violet-50 border-violet-200"  },
-  generated:  { label: "Generated",  color: "text-sky-600 bg-sky-50 border-sky-200"           },
-  approved:   { label: "Approved",   color: "text-emerald-600 bg-emerald-50 border-emerald-200"},
-  sending:    { label: "Sending…",   color: "text-amber-600 bg-amber-50 border-amber-200"     },
-  sent:       { label: "Sent",       color: "text-emerald-700 bg-emerald-50 border-emerald-200"},
+const ACTION_META: Record<BranchAction, { label: string; color: string; bg: string; border: string }> = {
+  none:           { label:"Continue sequence",         color:"text-slate-600",   bg:"bg-slate-50",   border:"border-slate-200"  },
+  resend_subject: { label:"Re-send: new subject line", color:"text-violet-700",  bg:"bg-violet-50",  border:"border-violet-200" },
+  skip_to_next:   { label:"Skip to next email",        color:"text-amber-700",   bg:"bg-amber-50",   border:"border-amber-200"  },
+  switch_channel: { label:"Switch channel",            color:"text-sky-700",     bg:"bg-sky-50",     border:"border-sky-200"    },
+  mark_cold:      { label:"Mark as cold",              color:"text-slate-500",   bg:"bg-slate-50",   border:"border-slate-200"  },
 };
 
-const CHANNELS = [
-  { id: "email",   label: "Email Campaign",    icon: Mail,           available: true  },
-  { id: "linkedin",label: "LinkedIn Sequence", icon: Linkedin,       available: false },
-  { id: "sms",     label: "SMS Nurture",       icon: MessageSquare,  available: false },
-  { id: "webinar", label: "Webinar Invite",    icon: Video,          available: false },
-  { id: "content", label: "Content Download",  icon: FileText,       available: false },
-];
+const TRIGGER_LABELS: Record<BranchTrigger, string> = {
+  not_opened:"not opened", not_clicked:"not clicked", not_replied:"not replied",
+};
 
-/* ─── Booking Modal ─── */
+/* ────────────────────── Helper: generate recipients ────────────── */
+function buildRecipients(leads: Lead[], eligible: boolean[], rates: typeof EMAIL_RATES[0]): RecipientStatus[] {
+  return leads.map((l, i) => {
+    const isEligible = eligible[i] ?? true;
+    const opened  = isEligible && Math.random() < rates.open  / 100;
+    const clicked = opened    && Math.random() < rates.click  / 100;
+    const replied = clicked   && Math.random() < rates.reply  / 100;
+    return {
+      id: l.id, company: l.company, contact: l.contact,
+      email: `${l.contact.split(" ")[0].toLowerCase()}@${l.company.toLowerCase().replace(/\s+/g, "")}.com`,
+      eligible: isEligible, opened, clicked, replied,
+    };
+  });
+}
+
+function applyRule(recipients: RecipientStatus[], rule: BranchRule): boolean[] {
+  return recipients.map(r => {
+    if (!r.eligible) return false;
+    const triggered =
+      rule.trigger === "not_opened"  ? !r.opened  :
+      rule.trigger === "not_clicked" ? !r.clicked :
+      !r.replied;
+    if (triggered && rule.action === "mark_cold")    return false;
+    if (triggered && rule.action === "skip_to_next") return false;
+    return true;
+  });
+}
+
+function buildMetrics(recs: RecipientStatus[]): EmailMetrics {
+  const eligible = recs.filter(r => r.eligible);
+  const sent     = eligible.length;
+  const opened   = eligible.filter(r => r.opened).length;
+  const clicked  = eligible.filter(r => r.clicked).length;
+  const replied  = eligible.filter(r => r.replied).length;
+  return {
+    sent, opened,  openRate:  sent ? Math.round(opened  / sent * 100) : 0,
+          clicked, clickRate: sent ? Math.round(clicked / sent * 100) : 0,
+          replied, replyRate: sent ? Math.round(replied / sent * 100) : 0,
+  };
+}
+
+function scheduledDate(day: number, baseDate: Date): string {
+  const d = new Date(baseDate);
+  d.setDate(d.getDate() + day - 1);
+  return d.toLocaleDateString("en-GB", { day:"numeric", month:"short", year:"numeric" });
+}
+
+/* ──────────────────────── BookingModal ─────────────────────── */
 const SLOTS = [
-  { label: "Today",     time: "3:00 PM AEST",  date: "Mon 12 May"  },
-  { label: "Tomorrow",  time: "10:00 AM AEST", date: "Tue 13 May"  },
-  { label: "Tomorrow",  time: "2:00 PM AEST",  date: "Tue 13 May"  },
-  { label: "Wednesday", time: "11:00 AM AEST", date: "Wed 14 May"  },
+  { label:"Today",     time:"3:00 PM AEST",  date:"Mon 26 May"  },
+  { label:"Tomorrow",  time:"10:00 AM AEST", date:"Tue 27 May"  },
+  { label:"Tomorrow",  time:"2:00 PM AEST",  date:"Tue 27 May"  },
+  { label:"Wednesday", time:"11:00 AM AEST", date:"Wed 28 May"  },
 ];
-
-function BookingModal({ lead, onClose, onBooked }: { lead: { company: string; contact: string } | null; onClose: () => void; onBooked: () => void }) {
-  const [selected, setSelected] = useState<number | null>(null);
+function BookingModal({ lead, onClose, onBooked }: { lead:{company:string;contact:string}|null; onClose:()=>void; onBooked:()=>void }) {
+  const [selected, setSelected] = useState<number|null>(null);
   const [confirmed, setConfirmed] = useState(false);
   if (!lead) return null;
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4" style={{ background: "rgba(17,24,39,0.5)", backdropFilter: "blur(4px)" }} onClick={onClose}>
-      <div className="bg-white rounded-2xl shadow-2xl p-6 max-w-md w-full" onClick={e => e.stopPropagation()}>
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4" style={{background:"rgba(17,24,39,0.5)",backdropFilter:"blur(4px)"}} onClick={onClose}>
+      <div className="bg-white rounded-2xl shadow-2xl p-6 max-w-md w-full" onClick={e=>e.stopPropagation()}>
         {!confirmed ? (
           <>
             <div className="flex items-center gap-3 mb-4">
-              <div className="w-10 h-10 bg-[#EEE9FF] rounded-xl flex items-center justify-center flex-shrink-0">
-                <Phone className="w-5 h-5 text-[#6B4EFF]" />
-              </div>
-              <div>
-                <h3 className="text-sm font-bold text-[#111827]">Book Discovery Call</h3>
-                <p className="text-xs text-[#6B7280]">{lead.contact} · {lead.company}</p>
-              </div>
-              <button onClick={onClose} className="ml-auto"><X className="w-4 h-4 text-[#9CA3AF]" /></button>
+              <div className="w-10 h-10 bg-[#EEE9FF] rounded-xl flex items-center justify-center flex-shrink-0"><Phone className="w-5 h-5 text-[#6B4EFF]"/></div>
+              <div><h3 className="text-sm font-bold text-[#111827]">Book Discovery Call</h3><p className="text-xs text-[#6B7280]">{lead.contact} · {lead.company}</p></div>
+              <button onClick={onClose} className="ml-auto"><X className="w-4 h-4 text-[#9CA3AF]"/></button>
             </div>
             <p className="text-xs text-[#6B7280] mb-3">AIDA Sales AI will join the call and handle the full discovery conversation. Select a time slot:</p>
             <div className="space-y-2 mb-4">
-              {SLOTS.map((s, i) => (
-                <button key={i} onClick={() => setSelected(i)}
-                  className={`w-full flex items-center justify-between px-4 py-3 rounded-xl border-2 text-sm transition-all ${selected === i ? "border-[#6B4EFF] bg-[#EEE9FF]" : "border-[#E2E4EA] hover:border-[#6B4EFF]/40"}`}>
+              {SLOTS.map((s,i) => (
+                <button key={i} onClick={()=>setSelected(i)} className={`w-full flex items-center justify-between px-4 py-3 rounded-xl border-2 text-sm transition-all ${selected===i?"border-[#6B4EFF] bg-[#EEE9FF]":"border-[#E2E4EA] hover:border-[#6B4EFF]/40"}`}>
                   <span className="font-semibold text-[#111827]">{s.label} — {s.time}</span>
                   <span className="text-[11px] text-[#9CA3AF]">{s.date}</span>
                 </button>
@@ -245,27 +194,18 @@ function BookingModal({ lead, onClose, onBooked }: { lead: { company: string; co
             </div>
             <div className="flex gap-2">
               <button onClick={onClose} className="flex-1 border border-[#E2E4EA] text-xs font-semibold text-[#6B7280] py-2.5 rounded-xl hover:border-[#9CA3AF] transition-all">Cancel</button>
-              <button disabled={selected === null} onClick={() => setConfirmed(true)}
-                className="flex-1 bg-[#6B4EFF] text-white text-xs font-bold py-2.5 rounded-xl hover:bg-[#5a3de8] transition-all disabled:opacity-40 disabled:cursor-not-allowed">
-                Confirm Booking
-              </button>
+              <button disabled={selected===null} onClick={()=>setConfirmed(true)} className="flex-1 bg-[#6B4EFF] text-white text-xs font-bold py-2.5 rounded-xl hover:bg-[#5a3de8] transition-all disabled:opacity-40 disabled:cursor-not-allowed">Confirm Booking</button>
             </div>
           </>
         ) : (
           <div className="text-center py-4">
-            <div className="w-14 h-14 bg-emerald-50 rounded-2xl flex items-center justify-center mx-auto mb-3">
-              <CheckCircle2 className="w-7 h-7 text-emerald-500" />
-            </div>
+            <div className="w-14 h-14 bg-emerald-50 rounded-2xl flex items-center justify-center mx-auto mb-3"><CheckCircle2 className="w-7 h-7 text-emerald-500"/></div>
             <h3 className="text-base font-bold text-[#111827] mb-1">Call Booked!</h3>
-            <p className="text-sm text-[#6B7280] mb-1">
-              {selected !== null && `${SLOTS[selected].label}, ${SLOTS[selected].date} at ${SLOTS[selected].time}`}
-            </p>
-            <p className="text-xs text-[#9CA3AF] mb-5">AIDA Sales AI will call {lead.contact} and conduct the full discovery session. You'll receive a transcript and insights after the call.</p>
+            <p className="text-sm text-[#6B7280] mb-1">{selected!==null && `${SLOTS[selected].label}, ${SLOTS[selected].date} at ${SLOTS[selected].time}`}</p>
+            <p className="text-xs text-[#9CA3AF] mb-5">AIDA Sales AI will call {lead.contact} and conduct the full discovery session.</p>
             <div className="flex gap-2">
               <button onClick={onClose} className="flex-1 border border-[#E2E4EA] text-xs font-semibold text-[#6B7280] py-2.5 rounded-xl">Close</button>
-              <button onClick={onBooked} className="flex-1 bg-[#6B4EFF] text-white text-xs font-bold py-2.5 rounded-xl hover:bg-[#5a3de8] flex items-center justify-center gap-1.5">
-                <ExternalLink className="w-3.5 h-3.5" /> View AI Calls
-              </button>
+              <button onClick={onBooked} className="flex-1 bg-[#6B4EFF] text-white text-xs font-bold py-2.5 rounded-xl hover:bg-[#5a3de8] flex items-center justify-center gap-1.5"><ExternalLink className="w-3.5 h-3.5"/> View AI Calls</button>
             </div>
           </div>
         )}
@@ -274,669 +214,812 @@ function BookingModal({ lead, onClose, onBooked }: { lead: { company: string; co
   );
 }
 
+/* ──────────────────────── BranchRuleEditor ─────────────────────── */
+function BranchRuleEditor({ rule, onChange, readOnly=false }: { rule:BranchRule; onChange:(r:BranchRule)=>void; readOnly?:boolean }) {
+  const actions: BranchAction[] = ["none","resend_subject","skip_to_next","switch_channel","mark_cold"];
+  return (
+    <div className="space-y-2.5">
+      <div className="flex items-center gap-2 flex-wrap">
+        <span className="text-[10px] font-bold text-[#9CA3AF] uppercase">If recipient</span>
+        {readOnly ? (
+          <span className="text-[11px] font-bold text-[#374151] bg-[#F5F6FA] border border-[#E2E4EA] px-2 py-0.5 rounded-lg">{TRIGGER_LABELS[rule.trigger]}</span>
+        ) : (
+          <select value={rule.trigger} onChange={e=>onChange({...rule,trigger:e.target.value as BranchTrigger})}
+            className="text-[11px] font-bold border border-[#E2E4EA] rounded-lg px-2 py-0.5 bg-white text-[#374151] focus:outline-none focus:border-[#6B4EFF]/50 cursor-pointer">
+            <option value="not_opened">is not opened</option>
+            <option value="not_clicked">is not clicked</option>
+            <option value="not_replied">has no reply</option>
+          </select>
+        )}
+        <span className="text-[10px] font-bold text-[#9CA3AF] uppercase">then</span>
+        {readOnly ? (
+          <span className={`text-[11px] font-bold px-2 py-0.5 rounded-lg border ${ACTION_META[rule.action].color} ${ACTION_META[rule.action].bg} ${ACTION_META[rule.action].border}`}>{ACTION_META[rule.action].label}</span>
+        ) : (
+          <select value={rule.action} onChange={e=>onChange({...rule,action:e.target.value as BranchAction})}
+            className="text-[11px] font-bold border border-[#E2E4EA] rounded-lg px-2 py-0.5 bg-white text-[#374151] focus:outline-none focus:border-[#6B4EFF]/50 cursor-pointer">
+            {actions.map(a => <option key={a} value={a}>{ACTION_META[a].label}</option>)}
+          </select>
+        )}
+      </div>
+      {!readOnly && rule.action === "resend_subject" && (
+        <input value={rule.altSubject ?? ""} onChange={e=>onChange({...rule,altSubject:e.target.value})} placeholder="Alternative subject line…"
+          className="w-full text-xs border border-[#E2E4EA] rounded-xl px-3 py-1.5 focus:outline-none focus:border-[#6B4EFF]/50 text-[#374151]"/>
+      )}
+      {!readOnly && rule.action === "switch_channel" && (
+        <div className="flex gap-2">
+          {(["linkedin","sms"] as const).map(ch => (
+            <button key={ch} onClick={()=>onChange({...rule,channel:ch})}
+              className={`flex items-center gap-1.5 text-[11px] font-bold px-3 py-1 rounded-xl border transition-all ${rule.channel===ch?"bg-[#6B4EFF] text-white border-[#6B4EFF]":"bg-[#F5F6FA] text-[#6B7280] border-[#E2E4EA] hover:border-[#6B4EFF]/40"}`}>
+              {ch === "linkedin" ? <Linkedin className="w-3 h-3"/> : <MessageSquare className="w-3 h-3"/>}
+              {ch === "linkedin" ? "LinkedIn" : "SMS"}
+            </button>
+          ))}
+        </div>
+      )}
+    </div>
+  );
+}
+
+/* ──────────────────── EmailTimelineCard ────────────────────── */
+function EmailTimelineCard({
+  email, isFirst, showRuleEditor, onSendNow, onRuleChange, onBookCall, prevMetrics,
+}: {
+  email: RunningEmail; isFirst: boolean; showRuleEditor: boolean;
+  onSendNow: ()=>void; onRuleChange: (r:BranchRule)=>void;
+  onBookCall: (c:{company:string;contact:string})=>void;
+  prevMetrics?: EmailMetrics;
+}) {
+  const [showRecipients, setShowRecipients] = useState(false);
+  const [showRule, setShowRule] = useState(false);
+
+  const statusMeta = {
+    pending:   { color:"text-slate-400",   bg:"bg-slate-50",   border:"border-slate-200",  dot:"bg-slate-300",  label:"Pending"    },
+    sending:   { color:"text-amber-600",   bg:"bg-amber-50",   border:"border-amber-200",  dot:"bg-amber-400",  label:"Sending…"   },
+    sent:      { color:"text-emerald-700", bg:"bg-emerald-50", border:"border-emerald-200",dot:"bg-emerald-500",label:"Sent"       },
+    scheduled: { color:"text-sky-700",     bg:"bg-sky-50",     border:"border-sky-200",    dot:"bg-sky-400",    label:"Scheduled"  },
+    skipped:   { color:"text-slate-500",   bg:"bg-slate-50",   border:"border-slate-200",  dot:"bg-slate-300",  label:"Skipped"    },
+  }[email.status];
+
+  const eligibleCount = email.recipients.filter(r=>r.eligible).length;
+  const notOpenedCount = email.recipients.filter(r=>r.eligible && !r.opened).length;
+
+  return (
+    <div className="flex gap-4">
+      {/* Timeline spine */}
+      <div className="flex flex-col items-center flex-shrink-0 pt-4">
+        <div className={`w-3 h-3 rounded-full border-2 ${email.status==="sending" ? "border-amber-400 animate-pulse" : email.status==="sent" ? "border-emerald-500 bg-emerald-500" : email.status==="skipped" ? "border-slate-300 bg-slate-300" : "border-sky-400 bg-white"}`}/>
+        <div className="w-px flex-1 bg-[#E2E4EA] mt-1"/>
+      </div>
+
+      {/* Card */}
+      <div className={`flex-1 mb-3 rounded-2xl border overflow-hidden ${email.status==="sent" ? "border-emerald-200" : email.status==="sending" ? "border-amber-200" : email.status==="skipped" ? "border-slate-200 opacity-60" : "border-[#E2E4EA]"}`}>
+
+        {/* Card header */}
+        <div className={`px-4 py-3.5 flex items-center gap-3 ${email.status==="sent" ? "bg-emerald-50/60" : email.status==="sending" ? "bg-amber-50/60" : email.status==="skipped" ? "bg-slate-50" : "bg-white"}`}>
+          <div className="flex-1 min-w-0">
+            <div className="flex items-center gap-2 flex-wrap">
+              <span className="text-[10px] font-bold text-[#9CA3AF] uppercase"><Clock className="w-2.5 h-2.5 inline mr-0.5"/>Day {email.day}</span>
+              <span className={`text-[10px] font-bold px-2 py-0.5 rounded-full border flex items-center gap-1 ${statusMeta.bg} ${statusMeta.color} ${statusMeta.border}`}>
+                <span className={`w-1.5 h-1.5 rounded-full ${statusMeta.dot} ${email.status==="sending"?"animate-pulse":""}`}/>
+                {statusMeta.label}
+                {email.status==="sent" && email.sentAt && <span className="font-normal ml-1 opacity-70">{email.sentAt}</span>}
+              </span>
+              {email.status==="scheduled" && prevMetrics && prevMetrics.sent > 0 && (
+                <span className="text-[10px] text-[#9CA3AF]">~{eligibleCount} of {prevMetrics.sent} recipients eligible</span>
+              )}
+            </div>
+            <p className="text-sm font-bold text-[#111827] mt-0.5 truncate">{email.name}</p>
+            <p className="text-[11px] text-[#6B7280] truncate">{email.subject}</p>
+          </div>
+          {email.status==="sending" && <Loader2 className="w-4 h-4 text-amber-500 animate-spin flex-shrink-0"/>}
+          {email.status==="sent" && <CheckCircle2 className="w-4 h-4 text-emerald-500 flex-shrink-0"/>}
+          {email.status==="scheduled" && (
+            <div className="flex items-center gap-2 flex-shrink-0">
+              <div className="text-right">
+                <p className="text-[10px] font-bold text-[#9CA3AF] uppercase">Scheduled</p>
+                <p className="text-xs font-bold text-[#374151]">{email.scheduledDate}</p>
+              </div>
+              <button onClick={onSendNow}
+                className="flex items-center gap-1.5 bg-[#6B4EFF] text-white text-xs font-bold px-3 py-2 rounded-xl hover:bg-[#5a3de8] transition-colors shadow-sm">
+                <Send className="w-3 h-3"/> Send Now
+              </button>
+            </div>
+          )}
+        </div>
+
+        {/* Sent: metrics strip */}
+        {email.status==="sent" && (
+          <div className="px-4 py-3 border-t border-emerald-100 bg-white">
+            <div className="grid grid-cols-4 gap-4 mb-3">
+              {[
+                { label:"Sent",      value:email.metrics.sent,              suffix:"",  color:"text-[#6B4EFF]"   },
+                { label:"Opened",    value:`${email.metrics.openRate}%`,    suffix:"",  color:"text-sky-600"     },
+                { label:"Clicked",   value:`${email.metrics.clickRate}%`,   suffix:"",  color:"text-violet-600"  },
+                { label:"Replied",   value:email.metrics.replied,           suffix:"",  color:"text-emerald-600" },
+              ].map(m => (
+                <div key={m.label} className="text-center">
+                  <p className={`text-xl font-black ${m.color}`}>{m.value}</p>
+                  <p className="text-[9px] font-bold text-[#9CA3AF] uppercase">{m.label}</p>
+                </div>
+              ))}
+            </div>
+
+            {/* Progress bars */}
+            <div className="space-y-1.5">
+              {[
+                { label:"Open",  pct:email.metrics.openRate,  color:"bg-sky-400"     },
+                { label:"Click", pct:email.metrics.clickRate, color:"bg-violet-400"  },
+                { label:"Reply", pct:email.metrics.replyRate, color:"bg-emerald-400" },
+              ].map(b => (
+                <div key={b.label} className="flex items-center gap-2">
+                  <span className="text-[10px] font-bold text-[#9CA3AF] w-8">{b.label}</span>
+                  <div className="flex-1 h-1.5 bg-[#F0F1F5] rounded-full overflow-hidden">
+                    <div className={`h-full rounded-full transition-all duration-700 ${b.color}`} style={{width:`${b.pct}%`}}/>
+                  </div>
+                  <span className="text-[10px] font-bold text-[#374151] w-8 text-right">{b.pct}%</span>
+                </div>
+              ))}
+            </div>
+
+            {/* Toggle recipients */}
+            <button onClick={()=>setShowRecipients(v=>!v)}
+              className="mt-3 flex items-center gap-1.5 text-xs font-bold text-[#6B7280] hover:text-[#6B4EFF] transition-colors">
+              {showRecipients ? <EyeOff className="w-3.5 h-3.5"/> : <Eye className="w-3.5 h-3.5"/>}
+              {showRecipients ? "Hide" : "View"} per-recipient engagement ({email.recipients.filter(r=>r.eligible).length})
+              {notOpenedCount > 0 && (
+                <span className="ml-1 text-[9px] font-black text-amber-600 bg-amber-50 border border-amber-200 px-1.5 py-0.5 rounded-full">{notOpenedCount} didn't open</span>
+              )}
+            </button>
+
+            {showRecipients && (
+              <div className="mt-2 rounded-xl border border-[#E2E4EA] overflow-hidden">
+                <table className="w-full">
+                  <thead>
+                    <tr className="bg-[#F5F6FA]">
+                      {["Company","Contact","Opened","Clicked","Replied","Branch Action"].map(h=>(
+                        <th key={h} className="text-left px-3 py-2 text-[9px] font-bold text-[#9CA3AF] uppercase">{h}</th>
+                      ))}
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {email.recipients.filter(r=>r.eligible).map(r => {
+                      const triggered = email.rule.trigger==="not_opened" ? !r.opened : email.rule.trigger==="not_clicked" ? !r.clicked : !r.replied;
+                      const appliedAction = triggered ? email.rule.action : "none";
+                      const am = ACTION_META[appliedAction];
+                      return (
+                        <tr key={r.id} className="border-t border-[#F5F6FA] hover:bg-[#FAFBFF]">
+                          <td className="px-3 py-2 text-[11px] font-bold text-[#111827]">{r.company}</td>
+                          <td className="px-3 py-2 text-[11px] text-[#6B7280]">{r.contact}</td>
+                          <td className="px-3 py-2">{r.opened ? <CheckCircle2 className="w-3.5 h-3.5 text-emerald-500"/> : <span className="w-3.5 h-3.5 rounded-full border-2 border-slate-300 inline-block"/>}</td>
+                          <td className="px-3 py-2">{r.clicked ? <CheckCircle2 className="w-3.5 h-3.5 text-emerald-500"/> : <span className="w-3.5 h-3.5 rounded-full border-2 border-slate-300 inline-block"/>}</td>
+                          <td className="px-3 py-2">{r.replied ? <CheckCircle2 className="w-3.5 h-3.5 text-emerald-500"/> : <span className="w-3.5 h-3.5 rounded-full border-2 border-slate-300 inline-block"/>}</td>
+                          <td className="px-3 py-2">
+                            {r.replied ? (
+                              <button onClick={()=>onBookCall({company:r.company,contact:r.contact})}
+                                className="text-[9px] font-bold text-emerald-600 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded-full hover:bg-emerald-500 hover:text-white transition-all">
+                                📞 Book Call
+                              </button>
+                            ) : appliedAction !== "none" ? (
+                              <span className={`text-[9px] font-bold px-2 py-0.5 rounded-full border ${am.color} ${am.bg} ${am.border}`}>{am.label}</span>
+                            ) : (
+                              <span className="text-[9px] text-[#C4C9D4]">Next email</span>
+                            )}
+                          </td>
+                        </tr>
+                      );
+                    })}
+                  </tbody>
+                </table>
+              </div>
+            )}
+          </div>
+        )}
+
+        {/* Branch rule editor (for scheduled/sent emails, not last) */}
+        {showRuleEditor && email.status !== "skipped" && (
+          <div className="px-4 py-3 border-t border-[#F0F1F5] bg-[#FAFAFA]">
+            <button onClick={()=>setShowRule(v=>!v)} className="flex items-center gap-1.5 text-[10px] font-bold text-[#9CA3AF] hover:text-[#6B4EFF] transition-colors mb-2">
+              <GitBranch className="w-3 h-3"/>
+              Dynamic Rule{showRule ? <ChevronUp className="w-3 h-3"/> : <ChevronDown className="w-3 h-3"/>}
+            </button>
+            {showRule && (
+              <BranchRuleEditor rule={email.rule} onChange={onRuleChange} readOnly={email.status==="sent"}/>
+            )}
+            {!showRule && (
+              <p className="text-[10px] text-[#9CA3AF]">
+                If <strong className="text-[#374151]">{TRIGGER_LABELS[email.rule.trigger]}</strong> → <strong className={ACTION_META[email.rule.action].color}>{ACTION_META[email.rule.action].label}</strong>
+              </p>
+            )}
+          </div>
+        )}
+      </div>
+    </div>
+  );
+}
+
+/* ──────────────────────── Add Email Modal ─────────────────────── */
+function AddEmailModal({ onAdd, onClose }: { onAdd:(e:{name:string;subject:string;preview:string;day:number})=>void; onClose:()=>void }) {
+  const [name, setName]       = useState("");
+  const [subject, setSubject] = useState("");
+  const [day, setDay]         = useState(25);
+  return (
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4" style={{background:"rgba(17,24,39,0.4)",backdropFilter:"blur(4px)"}} onClick={onClose}>
+      <div className="bg-white rounded-2xl border border-[#E2E4EA] shadow-2xl w-full max-w-md" onClick={e=>e.stopPropagation()}>
+        <div className="px-5 py-4 border-b border-[#E2E4EA] flex items-center justify-between">
+          <p className="text-sm font-black text-[#111827]">Add Email to Sequence</p>
+          <button onClick={onClose}><X className="w-4 h-4 text-[#9CA3AF]"/></button>
+        </div>
+        <div className="p-5 space-y-4">
+          <div>
+            <label className="text-[10px] font-bold text-[#9CA3AF] uppercase mb-1.5 block">Step Name</label>
+            <input value={name} onChange={e=>setName(e.target.value)} placeholder="e.g. Re-engagement Nudge"
+              className="w-full text-xs border border-[#E2E4EA] rounded-xl px-3 py-2.5 focus:outline-none focus:border-[#6B4EFF]/50 text-[#111827]"/>
+          </div>
+          <div>
+            <label className="text-[10px] font-bold text-[#9CA3AF] uppercase mb-1.5 block">Subject Line</label>
+            <input value={subject} onChange={e=>setSubject(e.target.value)} placeholder="e.g. One last thought on [Company]'s network costs"
+              className="w-full text-xs border border-[#E2E4EA] rounded-xl px-3 py-2.5 focus:outline-none focus:border-[#6B4EFF]/50 text-[#111827]"/>
+          </div>
+          <div>
+            <label className="text-[10px] font-bold text-[#9CA3AF] uppercase mb-1.5 block">Send on Day</label>
+            <input type="number" value={day} onChange={e=>setDay(Number(e.target.value))} min={1} max={90}
+              className="w-full text-xs border border-[#E2E4EA] rounded-xl px-3 py-2.5 focus:outline-none focus:border-[#6B4EFF]/50 text-[#111827]"/>
+          </div>
+        </div>
+        <div className="px-5 pb-5 flex gap-2">
+          <button onClick={onClose} className="flex-1 border border-[#E2E4EA] text-xs font-bold text-[#374151] py-2.5 rounded-xl hover:border-[#6B4EFF]/40">Cancel</button>
+          <button onClick={()=>{ if(name&&subject){ onAdd({name,subject,preview:subject,day}); onClose(); }}}
+            disabled={!name||!subject}
+            className="flex-1 bg-[#6B4EFF] text-white text-xs font-bold py-2.5 rounded-xl hover:bg-[#5a3de8] disabled:opacity-40 disabled:cursor-not-allowed">
+            Add Email
+          </button>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+/* ──────────────────────────── Main Page ────────────────────────── */
+const CHANNELS = [
+  { id:"email",    label:"Email Campaign",    icon:Mail,         available:true  },
+  { id:"linkedin", label:"LinkedIn Sequence", icon:Linkedin,     available:false },
+  { id:"sms",      label:"SMS Nurture",       icon:MessageSquare,available:false },
+  { id:"webinar",  label:"Webinar Invite",    icon:Video,        available:false },
+  { id:"content",  label:"Content Download",  icon:FileText,     available:false },
+];
+
 export default function NurturePage() {
   const [, navigate] = useLocation();
-  const [view, setView]         = useState<"builder" | "campaigns">("builder");
-  const [leads, setLeads]       = useState<Lead[]>([]);
+
+  /* Navigation state */
+  const [view, setView]                   = useState<"builder"|"campaigns">("builder");
   const [fromAcquisition, setFromAcquisition] = useState(false);
-  const [campaignName, setCampaignName] = useState("Q2 Enterprise Nurture Sequence");
-  const [channel, setChannel]   = useState("email");
-  const [steps, setSteps]       = useState<EmailStep[]>(BASE_STEPS.map(s => ({ ...s, status: "draft" })));
-  const [activeStep, setActiveStep] = useState<number | null>(null);
-  const [runPhase, setRunPhase] = useState<"idle" | "running" | "done">("idle");
-  const [results, setResults]   = useState<{ leads: { company: string; opened: boolean; clicked: boolean; replied: boolean }[] }>({ leads: [] });
-  const [bookingLead, setBookingLead] = useState<{ company: string; contact: string } | null>(null);
-  const [campaigns, setCampaigns] = useState<CampaignRecord[]>([]);
+
+  /* Leads */
+  const [leads, setLeads]                 = useState<Lead[]>([]);
+  const [campaignName, setCampaignName]   = useState("Q2 Enterprise Nurture Sequence");
+  const [channel, setChannel]             = useState("email");
+
+  /* Campaign execution */
+  const [phase, setPhase]                 = useState<"idle"|"running"|"done">("idle");
+  const [emails, setEmails]               = useState<RunningEmail[]>([]);
+  const [extraEmails, setExtraEmails]     = useState<{id:number;name:string;subject:string;preview:string;day:number}[]>([]);
+  const [showAddEmail, setShowAddEmail]   = useState(false);
+
+  /* Campaigns history */
+  const [campaigns, setCampaigns]         = useState<CampaignRecord[]>([]);
+  const [expandedCamp, setExpandedCamp]   = useState<string|null>(null);
+
+  /* Modals */
+  const [bookingLead, setBookingLead]     = useState<{company:string;contact:string}|null>(null);
+
   const runTimers = useRef<ReturnType<typeof setTimeout>[]>([]);
+  const campaignStart = useRef<Date>(new Date());
 
   useEffect(() => {
     try {
-      const raw = localStorage.getItem("aida-nurture-leads");
+      const raw  = localStorage.getItem("aida-nurture-leads");
       if (raw) setLeads(JSON.parse(raw));
-      const source = localStorage.getItem("aida-nurture-source");
-      if (source === "acquisition") {
-        setFromAcquisition(true);
-        localStorage.removeItem("aida-nurture-source");
-      }
+      const src  = localStorage.getItem("aida-nurture-source");
+      if (src === "acquisition") { setFromAcquisition(true); localStorage.removeItem("aida-nurture-source"); }
       const hist = localStorage.getItem("aida-campaigns-history");
       if (hist) setCampaigns(JSON.parse(hist));
     } catch { /* ignore */ }
   }, []);
 
-  /* Generate content for a step */
-  const generateContent = (stepId: number) => {
-    setSteps(prev => prev.map(s => s.id === stepId ? { ...s, status: "generating" } : s));
-    setActiveStep(stepId);
-    setTimeout(() => {
-      setSteps(prev => prev.map(s => s.id === stepId ? { ...s, status: "generated" } : s));
-    }, 1400);
+  /* ── Build initial email list from BASE_EMAILS + extras ── */
+  const allBaseEmails = [...BASE_EMAILS, ...extraEmails].sort((a,b)=>a.day-b.day);
+
+  const initRunningEmails = (): RunningEmail[] => {
+    const base = campaignStart.current;
+    return allBaseEmails.map((e, i) => ({
+      ...e,
+      status:        i === 0 ? "sending" : "scheduled",
+      scheduledDate: scheduledDate(e.day, base),
+      metrics:       { sent:0, opened:0, openRate:0, clicked:0, clickRate:0, replied:0, replyRate:0 },
+      recipients:    leads.map(l => ({ id:l.id, company:l.company, contact:l.contact, email:`${l.contact.split(" ")[0].toLowerCase()}@example.com`, eligible:true, opened:false, clicked:false, replied:false })),
+      rule:          DEFAULT_RULES[Math.min(i, DEFAULT_RULES.length-1)],
+    }));
   };
 
-  const approveStep = (stepId: number) => {
-    setSteps(prev => prev.map(s => s.id === stepId ? { ...s, status: "approved" } : s));
+  /* ── Simulate sending one email ── */
+  const simulateSend = (emailIndex: number, prevEligible: boolean[], currentEmails: RunningEmail[]): RunningEmail[] => {
+    const rates   = EMAIL_RATES[Math.min(emailIndex, EMAIL_RATES.length-1)];
+    const recs    = buildRecipients(leads, prevEligible, rates);
+    const metrics = buildMetrics(recs);
+    return currentEmails.map((e, i) =>
+      i === emailIndex
+        ? { ...e, status:"sent" as const, sentAt:`Today ${new Date().toLocaleTimeString("en-AU",{hour:"2-digit",minute:"2-digit"})}`, recipients:recs, metrics }
+        : e
+    );
   };
 
-  /* Run campaign simulation */
+  /* ── Run campaign: send email 0 immediately ── */
   const runCampaign = () => {
-    if (runPhase !== "idle") return;
-    // Approve any un-approved steps first
-    setSteps(prev => prev.map(s => s.status === "draft" || s.status === "generated" ? { ...s, status: "approved" } : s));
-    setRunPhase("running");
-    setActiveStep(null);
+    if (phase !== "idle" || leads.length === 0) return;
+    campaignStart.current = new Date();
+    const init = initRunningEmails();
+    setEmails(init);
+    setPhase("running");
 
-    const delays = [600, 1400, 2200, 3000, 3800];
-    const rates  = [
-      { openRate: 68, clickRate: 34, replies: Math.max(1, Math.round(leads.length * 0.6)) },
-      { openRate: 54, clickRate: 28, replies: Math.max(1, Math.round(leads.length * 0.5)) },
-      { openRate: 61, clickRate: 41, replies: Math.max(1, Math.round(leads.length * 0.4)) },
-      { openRate: 49, clickRate: 52, replies: Math.max(1, Math.round(leads.length * 0.35)) },
-      { openRate: 43, clickRate: 29, replies: Math.max(1, Math.round(leads.length * 0.3)) },
-    ];
-
-    BASE_STEPS.forEach((_, i) => {
-      const t1 = setTimeout(() => {
-        setSteps(prev => prev.map(s => s.id === i + 1 ? { ...s, status: "sending" } : s));
-      }, delays[i]);
-      const t2 = setTimeout(() => {
-        setSteps(prev => prev.map(s => s.id === i + 1 ? { ...s, status: "sent", ...rates[i] } : s));
-      }, delays[i] + 700);
-      runTimers.current.push(t1, t2);
-    });
-
-    setTimeout(() => {
-      setRunPhase("done");
-      const resultLeads = leads.map((l, idx) => ({
-        company: l.company,
-        opened:  true,
-        clicked: idx % 3 !== 2,
-        replied: idx % 4 === 0,
-      }));
-      setResults({ leads: resultLeads });
-      saveCampaignToHistory(
-        campaignName,
-        leads,
-        fromAcquisition ? "acquisition" : "nurture"
-      );
-    }, delays[4] + 1000);
+    const t = setTimeout(() => {
+      setEmails(prev => {
+        const allEligible = leads.map(() => true);
+        return simulateSend(0, allEligible, prev);
+      });
+    }, 900);
+    runTimers.current.push(t);
   };
 
-  const saveCampaignToHistory = (name: string, currentLeads: Lead[], source: "nurture" | "acquisition") => {
-    const record: CampaignRecord = {
-      id: `camp-${Date.now()}`,
-      name,
-      createdAt: new Date().toISOString(),
-      status: "completed",
-      source,
-      leadsCount: currentLeads.length,
-      sentEmails: currentLeads.length * 5,
-      avgOpenRate: 55,
-      avgClickRate: 37,
-      replies: Math.max(1, Math.round(currentLeads.length * 1.5)),
-      leads: currentLeads.map(l => ({ company: l.company, contact: l.contact, oem: l.oem })),
-    };
-    setCampaigns(prev => {
-      const next = [record, ...prev];
-      localStorage.setItem("aida-campaigns-history", JSON.stringify(next));
-      return next;
+  /* ── Send now: a specific scheduled email ── */
+  const sendNow = (emailIndex: number) => {
+    setEmails(prev => {
+      // mark as sending
+      const sending = prev.map((e,i) => i===emailIndex ? {...e, status:"sending" as const} : e);
+      return sending;
     });
+    const t = setTimeout(() => {
+      setEmails(prev => {
+        // figure out eligible recipients based on previous email's rule
+        let eligible = leads.map(() => true);
+        for (let i = 0; i < emailIndex; i++) {
+          const pe = prev[i];
+          if (pe.status === "sent") eligible = applyRule(pe.recipients, pe.rule);
+        }
+        const updated = simulateSend(emailIndex, eligible, prev);
+        // Check if all non-skipped emails are now sent
+        const allDone = updated.every(e => e.status==="sent" || e.status==="skipped");
+        if (allDone) {
+          saveCampaign(campaignName, leads, fromAcquisition ? "acquisition":"nurture", updated);
+          setPhase("done");
+        }
+        return updated;
+      });
+    }, 900);
+    runTimers.current.push(t);
+  };
+
+  /* ── Update branch rule for an email ── */
+  const updateRule = (emailIndex: number, rule: BranchRule) => {
+    setEmails(prev => prev.map((e,i) => i===emailIndex ? {...e, rule} : e));
+  };
+
+  /* ── Save to history ── */
+  const saveCampaign = (name:string, currentLeads:Lead[], source:"nurture"|"acquisition", runEmails:RunningEmail[]) => {
+    const sentEmails = runEmails.filter(e=>e.status==="sent");
+    const avgOpen    = sentEmails.length ? Math.round(sentEmails.reduce((s,e)=>s+e.metrics.openRate,0)/sentEmails.length) : 0;
+    const avgClick   = sentEmails.length ? Math.round(sentEmails.reduce((s,e)=>s+e.metrics.clickRate,0)/sentEmails.length) : 0;
+    const totalReplies = sentEmails.reduce((s,e)=>s+e.metrics.replied,0);
+    const record: CampaignRecord = {
+      id: `camp-${Date.now()}`, name, createdAt: new Date().toISOString(),
+      status:"completed", source, leadsCount:currentLeads.length,
+      sentEmails:sentEmails.reduce((s,e)=>s+e.metrics.sent,0),
+      avgOpenRate:avgOpen, avgClickRate:avgClick, replies:totalReplies,
+      leads:currentLeads.map(l=>({company:l.company,contact:l.contact,oem:l.oem})),
+      emailMetrics: runEmails.map(e=>({
+        id:e.id, name:e.name, subject:e.subject, day:e.day,
+        status: e.status==="sent" ? "sent" : "skipped",
+        openRate:e.metrics.openRate, clickRate:e.metrics.clickRate,
+        replyRate:e.metrics.replyRate, sent:e.metrics.sent,
+      })),
+    };
+    setCampaigns(prev => { const next=[record,...prev]; localStorage.setItem("aida-campaigns-history",JSON.stringify(next)); return next; });
   };
 
   const resetCampaign = () => {
     runTimers.current.forEach(clearTimeout);
-    setSteps(BASE_STEPS.map(s => ({ ...s, status: "draft" })));
-    setRunPhase("idle");
-    setResults({ leads: [] });
-    setActiveStep(null);
+    setEmails([]);
+    setPhase("idle");
+    setFromAcquisition(false);
   };
 
-  const deleteCampaign = (id: string) => {
-    setCampaigns(prev => {
-      const next = prev.filter(c => c.id !== id);
-      localStorage.setItem("aida-campaigns-history", JSON.stringify(next));
-      return next;
-    });
+  const deleteCampaign = (id:string) => {
+    setCampaigns(prev => { const next=prev.filter(c=>c.id!==id); localStorage.setItem("aida-campaigns-history",JSON.stringify(next)); return next; });
   };
 
-  const activeStepData = activeStep != null ? steps.find(s => s.id === activeStep) : null;
-  const allApproved    = steps.every(s => s.status === "approved" || s.status === "sent" || s.status === "sending");
-  const sentCount      = steps.filter(s => s.status === "sent").length;
+  const addEmailToSequence = (e:{name:string;subject:string;preview:string;day:number}) => {
+    const maxId = Math.max(...BASE_EMAILS.map(b=>b.id), ...extraEmails.map(ex=>ex.id), 5);
+    setExtraEmails(prev => [...prev, {...e, id:maxId+1}]);
+  };
 
+  /* ─────────────────── Render ─────────────────────── */
   return (
     <DashboardLayout title="Nurture">
-      <BookingModal
-        lead={bookingLead}
-        onClose={() => setBookingLead(null)}
-        onBooked={() => { setBookingLead(null); navigate("/calls"); }}
-      />
+      <BookingModal lead={bookingLead} onClose={()=>setBookingLead(null)} onBooked={()=>{setBookingLead(null);navigate("/calls");}}/>
+      {showAddEmail && <AddEmailModal onAdd={addEmailToSequence} onClose={()=>setShowAddEmail(false)}/>}
+
       <div className="px-6 lg:px-8 py-6 space-y-5 overflow-auto">
 
-        {/* ── Top tab switcher ── */}
+        {/* ── Tab switcher ── */}
         <div className="flex items-center gap-1 bg-[#F5F6FA] rounded-2xl p-1 w-fit border border-[#E2E4EA]">
           {([
-            { id: "builder",   label: "Campaign Builder", icon: Zap       },
-            { id: "campaigns", label: "All Campaigns",    icon: Megaphone },
+            {id:"builder",   label:"Campaign Builder", icon:Zap      },
+            {id:"campaigns", label:"All Campaigns",    icon:Megaphone},
           ] as const).map(t => {
             const TIcon = t.icon;
             return (
-              <button key={t.id} onClick={() => setView(t.id)}
-                className={`flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-bold transition-all ${
-                  view === t.id ? "bg-white text-[#111827] shadow-sm border border-[#E2E4EA]" : "text-[#6B7280] hover:text-[#374151]"
-                }`}>
-                <TIcon className="w-3.5 h-3.5" />{t.label}
-                {t.id === "campaigns" && campaigns.length > 0 && (
-                  <span className="bg-[#6B4EFF] text-white text-[9px] font-black w-4 h-4 rounded-full flex items-center justify-center">
-                    {campaigns.length}
-                  </span>
+              <button key={t.id} onClick={()=>setView(t.id)}
+                className={`flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-bold transition-all ${view===t.id?"bg-white text-[#111827] shadow-sm border border-[#E2E4EA]":"text-[#6B7280] hover:text-[#374151]"}`}>
+                <TIcon className="w-3.5 h-3.5"/>{t.label}
+                {t.id==="campaigns" && campaigns.length>0 && (
+                  <span className="bg-[#6B4EFF] text-white text-[9px] font-black w-4 h-4 rounded-full flex items-center justify-center">{campaigns.length}</span>
                 )}
               </button>
             );
           })}
         </div>
 
-        {/* ── Source banner (when landing from Acquisition) ── */}
-        {fromAcquisition && view === "builder" && leads.length > 0 && (
-          <div className="bg-[#F5F1FF] border border-[#6B4EFF]/25 rounded-2xl px-4 py-3 flex items-center gap-3">
-            <UserPlus className="w-4 h-4 text-[#6B4EFF] flex-shrink-0" />
-            <p className="text-xs font-semibold text-[#6B4EFF]">
-              {leads.length} prospect{leads.length > 1 ? "s" : ""} from New Acquisition loaded — configure your sequence below and hit <strong>Run Campaign</strong>
-            </p>
-            <button onClick={() => setFromAcquisition(false)} className="ml-auto"><X className="w-3.5 h-3.5 text-[#9CA3AF]" /></button>
-          </div>
-        )}
-
-        {/* ══════════════════════════════════════════════════ */}
-        {/* ── CAMPAIGNS VIEW ── */}
-        {/* ══════════════════════════════════════════════════ */}
-        {view === "campaigns" && (
+        {/* ══════════════════════════════════════════════════
+            ALL CAMPAIGNS TAB
+        ══════════════════════════════════════════════════ */}
+        {view==="campaigns" && (
           <div className="space-y-4">
             {/* KPI strip */}
             <div className="grid grid-cols-4 gap-3">
               {[
-                { label: "Total Campaigns",  value: String(campaigns.length),                                              icon: Megaphone,        color: "text-[#6B4EFF]"  },
-                { label: "Emails Sent",       value: String(campaigns.reduce((s,c) => s + c.sentEmails, 0)),               icon: Send,             color: "text-sky-600"    },
-                { label: "Total Replies",     value: String(campaigns.reduce((s,c) => s + c.replies, 0)),                  icon: MessageCircle,    color: "text-emerald-600"},
-                { label: "Avg Open Rate",     value: campaigns.length ? `${Math.round(campaigns.reduce((s,c)=>s+c.avgOpenRate,0)/campaigns.length)}%` : "—", icon: BarChart3, color: "text-amber-600" },
+                {label:"Total Campaigns", value:String(campaigns.length),                                                          icon:Megaphone,     color:"text-[#6B4EFF]"  },
+                {label:"Emails Sent",      value:String(campaigns.reduce((s,c)=>s+c.sentEmails,0)),                                icon:Send,          color:"text-sky-600"    },
+                {label:"Total Replies",    value:String(campaigns.reduce((s,c)=>s+c.replies,0)),                                   icon:MessageCircle, color:"text-emerald-600"},
+                {label:"Avg Open Rate",    value:campaigns.length ? `${Math.round(campaigns.reduce((s,c)=>s+c.avgOpenRate,0)/campaigns.length)}%`:"—", icon:BarChart3, color:"text-amber-600" },
               ].map(k => {
-                const KIcon = k.icon;
+                const KIcon=k.icon;
                 return (
                   <div key={k.label} className="bg-white border border-[#E2E4EA] rounded-2xl p-4 flex items-center gap-3">
-                    <div className="w-9 h-9 bg-[#F5F6FA] rounded-xl flex items-center justify-center flex-shrink-0">
-                      <KIcon className={`w-4 h-4 ${k.color}`} />
-                    </div>
-                    <div>
-                      <p className={`text-lg font-black ${k.color}`}>{k.value}</p>
-                      <p className="text-[10px] font-semibold text-[#9CA3AF]">{k.label}</p>
-                    </div>
+                    <div className="w-9 h-9 bg-[#F5F6FA] rounded-xl flex items-center justify-center flex-shrink-0"><KIcon className={`w-4 h-4 ${k.color}`}/></div>
+                    <div><p className={`text-lg font-black ${k.color}`}>{k.value}</p><p className="text-[10px] font-semibold text-[#9CA3AF]">{k.label}</p></div>
                   </div>
                 );
               })}
             </div>
 
-            {/* Campaigns list */}
-            {campaigns.length === 0 ? (
+            {campaigns.length===0 ? (
               <div className="bg-white border border-[#E2E4EA] rounded-2xl py-20 flex flex-col items-center gap-3">
-                <div className="w-12 h-12 bg-[#F5F6FA] rounded-2xl flex items-center justify-center border border-[#E2E4EA]">
-                  <Megaphone className="w-6 h-6 text-[#C4C9D4]" />
-                </div>
+                <div className="w-12 h-12 bg-[#F5F6FA] rounded-2xl flex items-center justify-center border border-[#E2E4EA]"><Megaphone className="w-6 h-6 text-[#C4C9D4]"/></div>
                 <p className="text-sm font-semibold text-[#9CA3AF]">No campaigns yet</p>
-                <p className="text-xs text-[#C4C9D4]">Run a campaign from the Campaign Builder or New Acquisition page</p>
-                <button onClick={() => setView("builder")}
-                  className="mt-2 flex items-center gap-1.5 bg-[#6B4EFF] text-white text-xs font-bold px-4 py-2 rounded-xl hover:bg-[#5a3de8] transition-colors">
-                  <Zap className="w-3.5 h-3.5" /> Go to Builder
-                </button>
+                <button onClick={()=>setView("builder")} className="flex items-center gap-1.5 bg-[#6B4EFF] text-white text-xs font-bold px-4 py-2 rounded-xl hover:bg-[#5a3de8]"><Zap className="w-3.5 h-3.5"/> Go to Builder</button>
               </div>
             ) : (
               <div className="space-y-3">
-                {campaigns.map(c => {
-                  const isRunning = c.status === "running";
-                  return (
-                    <div key={c.id} className="bg-white border border-[#E2E4EA] rounded-2xl overflow-hidden">
-                      {/* Card header */}
-                      <div className="px-5 py-4 flex items-center gap-4">
-                        {/* Status dot */}
-                        <div className={`w-2.5 h-2.5 rounded-full flex-shrink-0 ${isRunning ? "bg-amber-400 animate-pulse" : "bg-emerald-400"}`} />
-
-                        {/* Campaign info */}
-                        <div className="flex-1 min-w-0">
-                          <div className="flex items-center gap-2.5 flex-wrap">
-                            <p className="text-sm font-bold text-[#111827]">{c.name}</p>
-                            {/* Status pill */}
-                            <span className={`text-[10px] font-bold px-2 py-0.5 rounded-full border ${
-                              isRunning ? "text-amber-700 bg-amber-50 border-amber-200"
-                                        : "text-emerald-700 bg-emerald-50 border-emerald-200"
-                            }`}>
-                              {isRunning ? "In Progress" : "Completed"}
-                            </span>
-                            {/* Source badge */}
-                            <span className={`text-[10px] font-bold px-2 py-0.5 rounded-full border flex items-center gap-1 ${
-                              c.source === "acquisition"
-                                ? "text-violet-700 bg-violet-50 border-violet-200"
-                                : "text-sky-700 bg-sky-50 border-sky-200"
-                            }`}>
-                              {c.source === "acquisition"
-                                ? <><UserPlus className="w-2.5 h-2.5" /> New Acquisition</>
-                                : <><Users className="w-2.5 h-2.5" /> Nurture</>}
-                            </span>
-                          </div>
-                          <div className="flex items-center gap-3 mt-1">
-                            <span className="text-[11px] text-[#9CA3AF] flex items-center gap-1">
-                              <Calendar className="w-2.5 h-2.5" />{new Date(c.createdAt).toLocaleDateString("en-GB", { day:"numeric", month:"short", year:"numeric" })}
-                            </span>
-                            <span className="text-[11px] text-[#9CA3AF] flex items-center gap-1">
-                              <Users className="w-2.5 h-2.5" />{c.leadsCount} recipient{c.leadsCount !== 1 ? "s" : ""}
-                            </span>
-                          </div>
+                {campaigns.map(c => (
+                  <div key={c.id} className="bg-white border border-[#E2E4EA] rounded-2xl overflow-hidden">
+                    {/* Campaign header */}
+                    <div className="px-5 py-4 flex items-center gap-4">
+                      <div className="w-2.5 h-2.5 rounded-full bg-emerald-400 flex-shrink-0"/>
+                      <div className="flex-1 min-w-0">
+                        <div className="flex items-center gap-2 flex-wrap">
+                          <p className="text-sm font-bold text-[#111827]">{c.name}</p>
+                          <span className="text-[10px] font-bold px-2 py-0.5 rounded-full border text-emerald-700 bg-emerald-50 border-emerald-200">Completed</span>
+                          <span className={`text-[10px] font-bold px-2 py-0.5 rounded-full border flex items-center gap-1 ${c.source==="acquisition"?"text-violet-700 bg-violet-50 border-violet-200":"text-sky-700 bg-sky-50 border-sky-200"}`}>
+                            {c.source==="acquisition"?<><UserPlus className="w-2.5 h-2.5"/>New Acquisition</>:<><Users className="w-2.5 h-2.5"/>Nurture</>}
+                          </span>
                         </div>
-
-                        {/* Stats */}
-                        <div className="hidden sm:flex items-center gap-6">
-                          {[
-                            { label: "Sent",     value: String(c.sentEmails),   color: "text-[#6B4EFF]"   },
-                            { label: "Open",     value: `${c.avgOpenRate}%`,    color: "text-sky-600"     },
-                            { label: "Click",    value: `${c.avgClickRate}%`,   color: "text-violet-600"  },
-                            { label: "Replies",  value: String(c.replies),      color: "text-emerald-600" },
-                          ].map(s => (
-                            <div key={s.label} className="text-center">
-                              <p className={`text-base font-black ${s.color}`}>{s.value}</p>
-                              <p className="text-[9px] text-[#9CA3AF] font-semibold uppercase">{s.label}</p>
-                            </div>
-                          ))}
-                        </div>
-
-                        {/* Actions */}
-                        <div className="flex items-center gap-2 ml-2">
-                          <button
-                            onClick={() => {
-                              setLeads(c.leads.map((l, i) => ({ id: `hist-${i}`, company: l.company, contact: l.contact, oem: l.oem, dealSize: 250000, bantPct: 80 })));
-                              setCampaignName(c.name);
-                              setView("builder");
-                            }}
-                            className="flex items-center gap-1.5 border border-[#E2E4EA] text-[#374151] text-xs font-bold px-3 py-1.5 rounded-xl hover:border-[#6B4EFF]/40 hover:text-[#6B4EFF] transition-colors">
-                            <TrendingUp className="w-3 h-3" /> Re-run
-                          </button>
-                          <button onClick={() => deleteCampaign(c.id)}
-                            className="w-7 h-7 flex items-center justify-center rounded-xl border border-[#E2E4EA] hover:border-rose-200 hover:bg-rose-50 transition-colors">
-                            <Trash2 className="w-3 h-3 text-[#C4C9D4] hover:text-rose-400" />
-                          </button>
+                        <div className="flex items-center gap-3 mt-1">
+                          <span className="text-[11px] text-[#9CA3AF] flex items-center gap-1"><Calendar className="w-2.5 h-2.5"/>{new Date(c.createdAt).toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric"})}</span>
+                          <span className="text-[11px] text-[#9CA3AF] flex items-center gap-1"><Users className="w-2.5 h-2.5"/>{c.leadsCount} recipients</span>
                         </div>
                       </div>
-
-                      {/* Recipients strip */}
-                      {c.leads.length > 0 && (
-                        <div className="px-5 pb-4 flex items-center gap-2 flex-wrap border-t border-[#F5F6FA] pt-3">
-                          <span className="text-[10px] font-bold text-[#9CA3AF] uppercase mr-1">Recipients:</span>
-                          {c.leads.slice(0, 6).map((l, i) => (
-                            <div key={i} className={`flex items-center gap-1.5 text-[10px] font-semibold px-2 py-0.5 rounded-full border ${OEM_COLORS[l.oem] ?? "text-slate-600 bg-slate-50 border-slate-200"}`}>
-                              <div className="w-3.5 h-3.5 bg-[#6B4EFF] rounded-full flex items-center justify-center flex-shrink-0">
-                                <span className="text-[7px] font-black text-white">{l.company[0]}</span>
-                              </div>
-                              {l.company}
-                            </div>
-                          ))}
-                          {c.leads.length > 6 && (
-                            <span className="text-[10px] text-[#9CA3AF] font-semibold">+{c.leads.length - 6} more</span>
-                          )}
-                        </div>
-                      )}
+                      {/* Overall stats */}
+                      <div className="hidden sm:flex items-center gap-5">
+                        {[{l:"Sent",v:String(c.sentEmails),c:"text-[#6B4EFF]"},{l:"Open",v:`${c.avgOpenRate}%`,c:"text-sky-600"},{l:"Click",v:`${c.avgClickRate}%`,c:"text-violet-600"},{l:"Replies",v:String(c.replies),c:"text-emerald-600"}].map(s=>(
+                          <div key={s.l} className="text-center"><p className={`text-base font-black ${s.c}`}>{s.v}</p><p className="text-[9px] text-[#9CA3AF] font-bold uppercase">{s.l}</p></div>
+                        ))}
+                      </div>
+                      {/* Actions */}
+                      <div className="flex items-center gap-2">
+                        <button onClick={()=>setExpandedCamp(expandedCamp===c.id ? null : c.id)}
+                          className="flex items-center gap-1.5 border border-[#E2E4EA] text-xs font-bold text-[#374151] px-3 py-1.5 rounded-xl hover:border-[#6B4EFF]/40 hover:text-[#6B4EFF] transition-colors">
+                          {expandedCamp===c.id?<ChevronUp className="w-3 h-3"/>:<ChevronDown className="w-3 h-3"/>} Report
+                        </button>
+                        <button onClick={()=>{
+                          setLeads(c.leads.map((l,i)=>({id:`hist-${i}`,company:l.company,contact:l.contact,oem:l.oem,dealSize:250000,bantPct:80})));
+                          setCampaignName(c.name);
+                          setPhase("idle"); setEmails([]);
+                          setView("builder");
+                        }} className="flex items-center gap-1.5 border border-[#E2E4EA] text-xs font-bold text-[#374151] px-3 py-1.5 rounded-xl hover:border-[#6B4EFF]/40 transition-colors">
+                          <TrendingUp className="w-3 h-3"/> Re-run
+                        </button>
+                        <button onClick={()=>deleteCampaign(c.id)} className="w-7 h-7 flex items-center justify-center rounded-xl border border-[#E2E4EA] hover:border-rose-200 hover:bg-rose-50 transition-colors">
+                          <Trash2 className="w-3 h-3 text-[#C4C9D4]"/>
+                        </button>
+                      </div>
                     </div>
-                  );
-                })}
-              </div>
-            )}
-          </div>
-        )}
 
-        {/* ══════════════════════════════════════════════════ */}
-        {/* ── CAMPAIGN BUILDER VIEW ── */}
-        {/* ══════════════════════════════════════════════════ */}
-        {view === "builder" && (
-        <>
-        {/* ── Header ── */}
-        <div className="flex items-start justify-between gap-4 flex-wrap">
-          <div className="flex-1 min-w-0">
-            <h2 className="text-xl font-bold text-[#111827]">Campaign Builder</h2>
-            <p className="text-sm text-[#6B7280] mt-0.5">
-              {leads.length > 0 ? `${leads.length} lead${leads.length !== 1 ? "s" : ""} queued for nurturing` : "No leads queued — go to Deals or New Acquisition to select leads"}
-            </p>
-          </div>
-          <div className="flex items-center gap-3">
-            {runPhase === "done" && (
-              <button onClick={resetCampaign} className="flex items-center gap-1.5 text-xs font-semibold text-[#6B7280] border border-[#E2E4EA] bg-white px-4 py-2.5 rounded-xl hover:border-[#6B4EFF]/40 transition-all">
-                <RefreshCw className="w-3.5 h-3.5" /> Reset
-              </button>
-            )}
-            {runPhase === "idle" && (
-              <button
-                onClick={runCampaign}
-                disabled={leads.length === 0}
-                className="flex items-center gap-2 bg-[#6B4EFF] text-white text-sm font-bold px-5 py-2.5 rounded-xl hover:bg-[#5a3de8] transition-all shadow-md hover:shadow-[0_4px_14px_rgba(107,78,255,.4)] disabled:opacity-40 disabled:cursor-not-allowed"
-              >
-                <Zap className="w-4 h-4" /> Run Campaign Automatically
-              </button>
-            )}
-            {runPhase === "running" && (
-              <div className="flex items-center gap-2 bg-amber-50 border border-amber-200 text-amber-700 text-sm font-semibold px-5 py-2.5 rounded-xl">
-                <Loader2 className="w-4 h-4 animate-spin" /> Running… {sentCount}/{steps.length} sent
-              </div>
-            )}
-            {runPhase === "done" && (
-              <div className="flex items-center gap-2 bg-emerald-50 border border-emerald-200 text-emerald-700 text-sm font-semibold px-5 py-2.5 rounded-xl">
-                <CheckCircle2 className="w-4 h-4" /> Campaign Complete
-              </div>
-            )}
-          </div>
-        </div>
-
-        {/* ── Campaign name ── */}
-        <div className="flex items-center gap-3">
-          <Edit3 className="w-4 h-4 text-[#9CA3AF] flex-shrink-0" />
-          <input
-            value={campaignName}
-            onChange={e => setCampaignName(e.target.value)}
-            className="text-base font-bold text-[#111827] bg-transparent border-b border-dashed border-[#E2E4EA] focus:border-[#6B4EFF] focus:outline-none pb-0.5 flex-1 max-w-md"
-          />
-        </div>
-
-        {/* ── Leads strip ── */}
-        {leads.length > 0 && (
-          <div className="flex items-center gap-2 flex-wrap">
-            <span className="text-xs font-semibold text-[#9CA3AF] mr-1">
-              <Users className="w-3.5 h-3.5 inline mr-1" />Leads:
-            </span>
-            {leads.map(l => (
-              <div key={l.id} className={`flex items-center gap-1.5 text-[11px] font-semibold px-2.5 py-1 rounded-full border ${OEM_COLORS[l.oem] ?? "text-slate-600 bg-slate-50 border-slate-200"}`}>
-                {l.company}
-                <span className="opacity-60">·</span>
-                <span className="font-normal">{fmt(l.dealSize)}</span>
-              </div>
-            ))}
-          </div>
-        )}
-
-        {/* ── Channel Tabs ── */}
-        <div className="flex items-center gap-2 flex-wrap border-b border-[#E2E4EA] pb-4">
-          {CHANNELS.map(c => (
-            <button
-              key={c.id}
-              onClick={() => c.available && setChannel(c.id)}
-              className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-semibold transition-all border relative ${
-                c.available
-                  ? channel === c.id
-                    ? "bg-[#6B4EFF] text-white border-[#6B4EFF] shadow-md"
-                    : "bg-white text-[#374151] border-[#E2E4EA] hover:border-[#6B4EFF]/40"
-                  : "bg-[#F5F6FA] text-[#C4C9D4] border-[#F0F1F5] cursor-default"
-              }`}
-            >
-              <c.icon className="w-3.5 h-3.5" />
-              {c.label}
-              {!c.available && (
-                <span className="text-[9px] font-bold bg-[#E2E4EA] text-[#9CA3AF] px-1.5 py-0.5 rounded-full ml-0.5">
-                  Soon
-                </span>
-              )}
-            </button>
-          ))}
-        </div>
-
-        {channel === "email" && (
-          <>
-            {/* ── Email Flow ── */}
-            <div className="bg-white border border-[#E2E4EA] rounded-2xl p-5 shadow-sm">
-              <div className="flex items-center justify-between mb-4">
-                <div>
-                  <h3 className="text-sm font-bold text-[#111827]">Email Sequence Flow</h3>
-                  <p className="text-xs text-[#9CA3AF]">5-touch automated sequence · click any step to generate &amp; preview content</p>
-                </div>
-                {!allApproved && runPhase === "idle" && (
-                  <button
-                    onClick={() => BASE_STEPS.forEach(s => {
-                      if (steps.find(st => st.id === s.id)?.status === "draft") generateContent(s.id);
-                    })}
-                    className="flex items-center gap-1.5 text-xs font-bold text-[#6B4EFF] border border-[#6B4EFF]/30 bg-[#EEE9FF] px-3 py-1.5 rounded-xl hover:bg-[#6B4EFF] hover:text-white transition-all"
-                  >
-                    <Sparkles className="w-3.5 h-3.5" /> Generate All
-                  </button>
-                )}
-              </div>
-
-              {/* Flow steps */}
-              <div className="overflow-x-auto">
-                <div className="flex items-stretch gap-0 min-w-max">
-                  {steps.map((step, i) => {
-                    const StepIcon = STEP_ICONS[i];
-                    const meta = STATUS_META[step.status];
-                    const isActive = activeStep === step.id;
-                    return (
-                      <div key={step.id} className="flex items-center">
-                        <div
-                          onClick={() => step.status !== "sending" && setActiveStep(isActive ? null : step.id)}
-                          className={`w-44 rounded-2xl border-2 p-3.5 cursor-pointer transition-all ${
-                            isActive
-                              ? "border-[#6B4EFF] bg-[#EEE9FF] shadow-md"
-                              : step.status === "sent"
-                              ? "border-emerald-200 bg-emerald-50"
-                              : "border-[#E2E4EA] bg-white hover:border-[#6B4EFF]/40"
-                          }`}
-                        >
-                          {/* Day badge */}
-                          <div className="flex items-center justify-between mb-2">
-                            <span className="text-[10px] font-bold text-[#9CA3AF] uppercase tracking-wide">
-                              <Clock className="w-3 h-3 inline mr-0.5" />Day {step.day}
-                            </span>
-                            {step.status === "sent" && <CheckCircle2 className="w-3.5 h-3.5 text-emerald-500" />}
-                            {step.status === "sending" && <Loader2 className="w-3.5 h-3.5 text-amber-500 animate-spin" />}
-                            {step.status === "generating" && <Loader2 className="w-3.5 h-3.5 text-violet-500 animate-spin" />}
-                          </div>
-                          {/* Icon + name */}
-                          <div className={`w-8 h-8 rounded-xl flex items-center justify-center mb-2 ${isActive ? "bg-[#6B4EFF]" : step.status === "sent" ? "bg-emerald-100" : "bg-[#F5F6FA]"}`}>
-                            <StepIcon className={`w-4 h-4 ${isActive ? "text-white" : step.status === "sent" ? "text-emerald-600" : "text-[#6B4EFF]"}`} />
-                          </div>
-                          <p className="text-xs font-bold text-[#111827] mb-1 leading-tight">{step.name}</p>
-                          <p className="text-[10px] text-[#9CA3AF] mb-2.5 leading-tight line-clamp-2">{step.subject}</p>
-                          {/* Status + action */}
-                          <div className="flex flex-col gap-1.5">
-                            <span className={`self-start text-[10px] font-bold px-2 py-0.5 rounded-full border ${meta.color}`}>
-                              {meta.label}
-                            </span>
-                            {step.status === "sent" && (
-                              <div className="text-[10px] text-emerald-600 font-semibold space-y-0.5">
-                                <div>{step.openRate}% opened</div>
-                                <div>{step.clickRate}% clicked</div>
-                              </div>
-                            )}
-                            {(step.status === "draft") && runPhase === "idle" && (
-                              <button
-                                onClick={e => { e.stopPropagation(); generateContent(step.id); }}
-                                className="text-[10px] font-bold text-[#6B4EFF] bg-[#EEE9FF] px-2 py-1 rounded-lg flex items-center gap-1 hover:bg-[#6B4EFF] hover:text-white transition-all"
-                              >
-                                <Sparkles className="w-2.5 h-2.5" /> Generate
-                              </button>
-                            )}
-                            {step.status === "generated" && runPhase === "idle" && (
-                              <button
-                                onClick={e => { e.stopPropagation(); approveStep(step.id); }}
-                                className="text-[10px] font-bold text-emerald-600 bg-emerald-50 px-2 py-1 rounded-lg flex items-center gap-1 hover:bg-emerald-500 hover:text-white transition-all"
-                              >
-                                <CheckCircle2 className="w-2.5 h-2.5" /> Approve
-                              </button>
-                            )}
-                          </div>
+                    {/* Expanded per-email report */}
+                    {expandedCamp===c.id && c.emailMetrics && (
+                      <div className="border-t border-[#F0F1F5] px-5 pb-5 pt-4 bg-[#FAFAFA] space-y-3">
+                        <p className="text-xs font-bold text-[#9CA3AF] uppercase">Per-Email Performance</p>
+                        <div className="bg-white rounded-xl border border-[#E2E4EA] overflow-hidden">
+                          <table className="w-full">
+                            <thead>
+                              <tr className="bg-[#F5F6FA]">
+                                {["Email Step","Day","Status","Sent","Open Rate","Click Rate","Reply Rate"].map(h=>(
+                                  <th key={h} className="text-left px-4 py-2.5 text-[10px] font-bold text-[#9CA3AF] uppercase">{h}</th>
+                                ))}
+                              </tr>
+                            </thead>
+                            <tbody>
+                              {c.emailMetrics.map(em => (
+                                <tr key={em.id} className="border-t border-[#F5F6FA]">
+                                  <td className="px-4 py-3">
+                                    <p className="text-xs font-bold text-[#111827]">{em.name}</p>
+                                    <p className="text-[10px] text-[#9CA3AF] truncate max-w-[200px]">{em.subject}</p>
+                                  </td>
+                                  <td className="px-4 py-3 text-xs text-[#374151]">Day {em.day}</td>
+                                  <td className="px-4 py-3">
+                                    <span className={`text-[10px] font-bold px-2 py-0.5 rounded-full border ${em.status==="sent"?"text-emerald-700 bg-emerald-50 border-emerald-200":"text-slate-500 bg-slate-50 border-slate-200"}`}>
+                                      {em.status==="sent"?"Sent":"Skipped"}
+                                    </span>
+                                  </td>
+                                  <td className="px-4 py-3 text-xs font-bold text-[#6B4EFF]">{em.sent}</td>
+                                  <td className="px-4 py-3">
+                                    <div className="flex items-center gap-2">
+                                      <div className="w-16 h-1.5 bg-[#F0F1F5] rounded-full overflow-hidden">
+                                        <div className="h-full bg-sky-400 rounded-full" style={{width:`${em.openRate}%`}}/>
+                                      </div>
+                                      <span className="text-xs font-bold text-sky-600">{em.openRate}%</span>
+                                    </div>
+                                  </td>
+                                  <td className="px-4 py-3">
+                                    <div className="flex items-center gap-2">
+                                      <div className="w-16 h-1.5 bg-[#F0F1F5] rounded-full overflow-hidden">
+                                        <div className="h-full bg-violet-400 rounded-full" style={{width:`${em.clickRate}%`}}/>
+                                      </div>
+                                      <span className="text-xs font-bold text-violet-600">{em.clickRate}%</span>
+                                    </div>
+                                  </td>
+                                  <td className="px-4 py-3">
+                                    <div className="flex items-center gap-2">
+                                      <div className="w-16 h-1.5 bg-[#F0F1F5] rounded-full overflow-hidden">
+                                        <div className="h-full bg-emerald-400 rounded-full" style={{width:`${em.replyRate}%`}}/>
+                                      </div>
+                                      <span className="text-xs font-bold text-emerald-600">{em.replyRate}%</span>
+                                    </div>
+                                  </td>
+                                </tr>
+                              ))}
+                            </tbody>
+                          </table>
                         </div>
-                        {i < steps.length - 1 && (
-                          <div className="flex items-center px-1">
-                            <ArrowRight className={`w-5 h-5 ${step.status === "sent" ? "text-emerald-400" : "text-[#C4C9D4]"}`} />
+                        {/* Recipients strip */}
+                        {c.leads.length > 0 && (
+                          <div className="flex items-center gap-2 flex-wrap">
+                            <span className="text-[10px] font-bold text-[#9CA3AF] uppercase mr-1">Recipients:</span>
+                            {c.leads.slice(0,6).map((l,i)=>(
+                              <div key={i} className={`flex items-center gap-1.5 text-[10px] font-semibold px-2 py-0.5 rounded-full border ${OEM_COLORS[l.oem]??"text-slate-600 bg-slate-50 border-slate-200"}`}>
+                                <div className="w-3.5 h-3.5 bg-[#6B4EFF] rounded-full flex items-center justify-center flex-shrink-0"><span className="text-[7px] font-black text-white">{l.company[0]}</span></div>
+                                {l.company}
+                              </div>
+                            ))}
+                            {c.leads.length>6 && <span className="text-[10px] text-[#9CA3AF] font-semibold">+{c.leads.length-6} more</span>}
                           </div>
                         )}
                       </div>
-                    );
-                  })}
+                    )}
+                  </div>
+                ))}
+              </div>
+            )}
+          </div>
+        )}
+
+        {/* ══════════════════════════════════════════════════
+            CAMPAIGN BUILDER TAB
+        ══════════════════════════════════════════════════ */}
+        {view==="builder" && (
+        <>
+          {/* Source banner */}
+          {fromAcquisition && leads.length>0 && phase==="idle" && (
+            <div className="bg-[#F5F1FF] border border-[#6B4EFF]/25 rounded-2xl px-4 py-3 flex items-center gap-3">
+              <UserPlus className="w-4 h-4 text-[#6B4EFF] flex-shrink-0"/>
+              <p className="text-xs font-semibold text-[#6B4EFF]">{leads.length} prospect{leads.length>1?"s":""} from New Acquisition loaded — configure your sequence below and hit <strong>Run Campaign</strong></p>
+              <button onClick={()=>setFromAcquisition(false)} className="ml-auto"><X className="w-3.5 h-3.5 text-[#9CA3AF]"/></button>
+            </div>
+          )}
+
+          {/* Header */}
+          <div className="flex items-start justify-between gap-4 flex-wrap">
+            <div className="flex-1 min-w-0">
+              <div className="flex items-center gap-2 mb-0.5">
+                <Edit3 className="w-4 h-4 text-[#9CA3AF] flex-shrink-0"/>
+                <input value={campaignName} onChange={e=>setCampaignName(e.target.value)} disabled={phase!=="idle"}
+                  className="text-xl font-bold text-[#111827] bg-transparent border-b border-dashed border-[#E2E4EA] focus:border-[#6B4EFF] focus:outline-none pb-0.5 flex-1 max-w-lg disabled:cursor-default"/>
+              </div>
+              <p className="text-sm text-[#6B7280] ml-6">
+                {leads.length>0 ? `${leads.length} lead${leads.length!==1?"s":""} in sequence` : "No leads — go to Deals or New Acquisition to add leads"}
+              </p>
+            </div>
+            <div className="flex items-center gap-3">
+              {phase==="idle" && (
+                <>
+                  {extraEmails.length<5 && (
+                    <button onClick={()=>setShowAddEmail(true)}
+                      className="flex items-center gap-1.5 border border-[#E2E4EA] text-[#374151] text-xs font-bold px-3 py-2.5 rounded-xl hover:border-[#6B4EFF]/40 transition-colors">
+                      <Plus className="w-3.5 h-3.5"/> Add Email
+                    </button>
+                  )}
+                  <button onClick={runCampaign} disabled={leads.length===0}
+                    className="flex items-center gap-2 bg-[#6B4EFF] text-white text-sm font-bold px-5 py-2.5 rounded-xl hover:bg-[#5a3de8] shadow-md hover:shadow-[0_4px_14px_rgba(107,78,255,.4)] disabled:opacity-40 disabled:cursor-not-allowed transition-all">
+                    <Zap className="w-4 h-4"/> Run Campaign
+                  </button>
+                </>
+              )}
+              {phase==="running" && (
+                <div className="flex items-center gap-2 bg-amber-50 border border-amber-200 text-amber-700 text-sm font-semibold px-4 py-2.5 rounded-xl">
+                  <Loader2 className="w-4 h-4 animate-spin"/> Sending emails…
+                </div>
+              )}
+              {phase==="done" && (
+                <>
+                  <button onClick={resetCampaign} className="flex items-center gap-1.5 text-xs font-semibold text-[#6B7280] border border-[#E2E4EA] bg-white px-4 py-2.5 rounded-xl hover:border-[#6B4EFF]/40">
+                    <RefreshCw className="w-3.5 h-3.5"/> Reset
+                  </button>
+                  <div className="flex items-center gap-2 bg-emerald-50 border border-emerald-200 text-emerald-700 text-sm font-semibold px-4 py-2.5 rounded-xl">
+                    <CheckCircle2 className="w-4 h-4"/> Campaign Saved
+                  </div>
+                </>
+              )}
+            </div>
+          </div>
+
+          {/* Leads strip */}
+          {leads.length>0 && (
+            <div className="flex items-center gap-2 flex-wrap">
+              <span className="text-xs font-semibold text-[#9CA3AF] mr-1"><Users className="w-3.5 h-3.5 inline mr-1"/>Leads:</span>
+              {leads.map(l=>(
+                <div key={l.id} className={`flex items-center gap-1.5 text-[11px] font-semibold px-2.5 py-1 rounded-full border ${OEM_COLORS[l.oem]??"text-slate-600 bg-slate-50 border-slate-200"}`}>
+                  {l.company}<span className="opacity-60">·</span><span className="font-normal">{fmt(l.dealSize)}</span>
+                </div>
+              ))}
+            </div>
+          )}
+
+          {/* Channel tabs */}
+          <div className="flex items-center gap-2 flex-wrap border-b border-[#E2E4EA] pb-4">
+            {CHANNELS.map(c=>(
+              <button key={c.id} onClick={()=>c.available&&setChannel(c.id)}
+                className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-semibold transition-all border ${
+                  c.available ? channel===c.id ? "bg-[#6B4EFF] text-white border-[#6B4EFF] shadow-md" : "bg-white text-[#374151] border-[#E2E4EA] hover:border-[#6B4EFF]/40" : "bg-[#F5F6FA] text-[#C4C9D4] border-[#F0F1F5] cursor-default"
+                }`}>
+                <c.icon className="w-3.5 h-3.5"/>{c.label}
+                {!c.available && <span className="text-[9px] font-bold bg-[#E2E4EA] text-[#9CA3AF] px-1.5 py-0.5 rounded-full ml-0.5">Soon</span>}
+              </button>
+            ))}
+          </div>
+
+          {channel!=="email" && (
+            <div className="bg-white border border-[#E2E4EA] rounded-2xl py-16 flex flex-col items-center gap-3">
+              <AlertCircle className="w-6 h-6 text-[#C4C9D4]"/>
+              <p className="text-sm font-semibold text-[#9CA3AF]">This channel is coming soon</p>
+            </div>
+          )}
+
+          {/* ── IDLE: sequence preview ── */}
+          {channel==="email" && phase==="idle" && (
+            <div className="bg-white border border-[#E2E4EA] rounded-2xl p-5 shadow-sm">
+              <div className="flex items-center justify-between mb-5">
+                <div>
+                  <h3 className="text-sm font-bold text-[#111827]">Email Sequence</h3>
+                  <p className="text-xs text-[#9CA3AF]">{allBaseEmails.length} emails · dynamic branching enabled · click Run to begin</p>
+                </div>
+              </div>
+              <div className="overflow-x-auto">
+                <div className="flex items-stretch gap-0 min-w-max">
+                  {allBaseEmails.map((e,i)=>(
+                    <div key={e.id} className="flex items-center">
+                      <div className="w-44 rounded-2xl border-2 border-[#E2E4EA] bg-white p-3.5">
+                        <span className="text-[10px] font-bold text-[#9CA3AF] uppercase"><Clock className="w-3 h-3 inline mr-0.5"/>Day {e.day}</span>
+                        <div className="w-8 h-8 rounded-xl bg-[#F5F6FA] flex items-center justify-center my-2"><Mail className="w-4 h-4 text-[#6B4EFF]"/></div>
+                        <p className="text-xs font-bold text-[#111827] leading-tight mb-1">{e.name}</p>
+                        <p className="text-[10px] text-[#9CA3AF] leading-tight line-clamp-2">{e.subject}</p>
+                        {DEFAULT_RULES[Math.min(i,DEFAULT_RULES.length-1)].action !== "none" && i < allBaseEmails.length-1 && (
+                          <div className="mt-2 pt-2 border-t border-[#F0F1F5]">
+                            <span className={`text-[9px] font-bold px-1.5 py-0.5 rounded-full border ${ACTION_META[DEFAULT_RULES[Math.min(i,DEFAULT_RULES.length-1)].action].color} ${ACTION_META[DEFAULT_RULES[Math.min(i,DEFAULT_RULES.length-1)].action].bg} ${ACTION_META[DEFAULT_RULES[Math.min(i,DEFAULT_RULES.length-1)].action].border}`}>
+                              <GitBranch className="w-2 h-2 inline mr-0.5"/>Rule set
+                            </span>
+                          </div>
+                        )}
+                      </div>
+                      {i < allBaseEmails.length-1 && (
+                        <div className="flex items-center px-1"><ArrowRight className="w-5 h-5 text-[#C4C9D4]"/></div>
+                      )}
+                    </div>
+                  ))}
+                  {/* Add email placeholder */}
+                  <div className="flex items-center">
+                    <div className="px-1"><ArrowRight className="w-5 h-5 text-[#C4C9D4]"/></div>
+                    <button onClick={()=>setShowAddEmail(true)}
+                      className="w-44 rounded-2xl border-2 border-dashed border-[#E2E4EA] bg-[#FAFAFA] p-3.5 flex flex-col items-center justify-center gap-2 hover:border-[#6B4EFF]/40 hover:bg-[#F5F1FF] transition-all group">
+                      <Plus className="w-5 h-5 text-[#C4C9D4] group-hover:text-[#6B4EFF] transition-colors"/>
+                      <span className="text-[10px] font-bold text-[#C4C9D4] group-hover:text-[#6B4EFF] transition-colors">Add Email</span>
+                    </button>
+                  </div>
                 </div>
               </div>
             </div>
+          )}
 
-            {/* ── Content Panel ── */}
-            {activeStepData && (
-              <div className="bg-white border border-[#6B4EFF]/30 rounded-2xl shadow-lg overflow-hidden">
-                <div className="bg-[#EEE9FF] px-5 py-3 flex items-center justify-between border-b border-[#6B4EFF]/20">
-                  <div className="flex items-center gap-2">
-                    <Mail className="w-4 h-4 text-[#6B4EFF]" />
-                    <span className="text-sm font-bold text-[#6B4EFF]">
-                      {activeStepData.status === "generating" ? "AI is writing your email…" : `Email Preview — Day ${activeStepData.day}: ${activeStepData.name}`}
+          {/* ── RUNNING / DONE: vertical timeline ── */}
+          {channel==="email" && (phase==="running"||phase==="done") && (
+            <div className="space-y-0">
+              {/* Overall progress header */}
+              {phase==="running"||phase==="done" ? (
+                <div className="bg-white border border-[#E2E4EA] rounded-2xl p-4 mb-4 shadow-sm">
+                  <div className="flex items-center justify-between mb-3">
+                    <p className="text-sm font-bold text-[#111827]">Campaign Progress</p>
+                    <span className={`text-[10px] font-bold px-2.5 py-1 rounded-full border flex items-center gap-1.5 ${phase==="done"?"text-emerald-700 bg-emerald-50 border-emerald-200":"text-amber-700 bg-amber-50 border-amber-200"}`}>
+                      {phase==="done"?<><CheckCircle2 className="w-3 h-3"/>All emails processed</>:<><Loader2 className="w-3 h-3 animate-spin"/>Running — send remaining emails when ready</>}
                     </span>
                   </div>
-                  <button onClick={() => setActiveStep(null)}>
-                    <X className="w-4 h-4 text-[#9CA3AF] hover:text-[#6B4EFF]" />
-                  </button>
-                </div>
-
-                {activeStepData.status === "generating" ? (
-                  <div className="flex flex-col items-center justify-center py-16 gap-3">
-                    <Loader2 className="w-8 h-8 text-[#6B4EFF] animate-spin" />
-                    <p className="text-sm font-semibold text-[#9CA3AF]">Generating personalised email content…</p>
-                    <div className="flex gap-1">
-                      {["Analysing lead profile", "Personalising content", "Applying brand voice"].map((s, i) => (
-                        <span key={i} className="text-[10px] bg-[#EEE9FF] text-[#6B4EFF] font-semibold px-2 py-1 rounded-full">{s}</span>
-                      ))}
-                    </div>
-                  </div>
-                ) : (
-                  <div className="p-5">
-                    {/* Email headers */}
-                    <div className="border border-[#E2E4EA] rounded-xl overflow-hidden mb-4">
-                      {[
-                        { label: "From",    value: "campaigns@reddington.com.au" },
-                        { label: "To",      value: leads.length > 0 ? leads.map(l => l.contact).join(", ") : "[Selected Leads]" },
-                        { label: "Subject", value: activeStepData.subject },
-                      ].map(row => (
-                        <div key={row.label} className="flex items-start gap-3 px-4 py-2.5 border-b border-[#F5F6FA] last:border-0">
-                          <span className="text-[11px] font-bold text-[#9CA3AF] w-14 flex-shrink-0 pt-0.5">{row.label}</span>
-                          <span className="text-xs text-[#374151]">{row.value}</span>
-                        </div>
-                      ))}
-                    </div>
-                    {/* Body */}
-                    <div className="bg-[#F5F6FA] rounded-xl p-5 text-sm text-[#374151] leading-relaxed font-mono whitespace-pre-wrap max-h-72 overflow-y-auto">
-                      {activeStepData.fullContent}
-                    </div>
-                    {/* Actions */}
-                    <div className="flex items-center gap-3 mt-4">
-                      {activeStepData.status !== "approved" && activeStepData.status !== "sent" && (
-                        <button
-                          onClick={() => approveStep(activeStepData.id)}
-                          className="flex items-center gap-2 bg-[#6B4EFF] text-white text-xs font-bold px-4 py-2 rounded-xl hover:bg-[#5a3de8] transition-all"
-                        >
-                          <CheckCircle2 className="w-3.5 h-3.5" /> Approve &amp; Save
-                        </button>
-                      )}
-                      {activeStepData.status === "approved" && (
-                        <div className="flex items-center gap-2 text-emerald-600 text-xs font-bold bg-emerald-50 border border-emerald-200 px-4 py-2 rounded-xl">
-                          <CheckCircle2 className="w-3.5 h-3.5" /> Approved
-                        </div>
-                      )}
-                      <button
-                        onClick={() => generateContent(activeStepData.id)}
-                        className="flex items-center gap-2 text-[#6B4EFF] bg-[#EEE9FF] text-xs font-bold px-4 py-2 rounded-xl hover:bg-[#6B4EFF] hover:text-white transition-all"
-                      >
-                        <RefreshCw className="w-3.5 h-3.5" /> Regenerate
-                      </button>
-                      <button className="flex items-center gap-2 text-[#6B7280] border border-[#E2E4EA] bg-white text-xs font-bold px-4 py-2 rounded-xl hover:border-[#6B4EFF]/40 transition-all">
-                        <Edit3 className="w-3.5 h-3.5" /> Edit Manually
-                      </button>
-                    </div>
-                  </div>
-                )}
-              </div>
-            )}
-
-            {/* ── Results ── */}
-            {runPhase === "done" && (
-              <div className="space-y-4">
-                {/* Aggregate KPIs */}
-                <div className="bg-white border border-[#E2E4EA] rounded-2xl p-5 shadow-sm">
-                  <h3 className="text-sm font-bold text-[#111827] mb-4">Campaign Results</h3>
-                  <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
+                  <div className="grid grid-cols-4 gap-3">
                     {[
-                      { label: "Emails Sent",     value: `${leads.length * 5}`,  icon: Send,              color: "text-violet-500 bg-violet-50" },
-                      { label: "Avg Open Rate",   value: "55%",                   icon: BarChart3,          color: "text-sky-500 bg-sky-50"       },
-                      { label: "Avg Click Rate",  value: "37%",                   icon: MousePointerClick,  color: "text-emerald-500 bg-emerald-50"},
-                      { label: "Replies Received",value: `${Math.max(1, Math.round(leads.length * 1.5))}`, icon: MessageCircle, color: "text-amber-500 bg-amber-50" },
-                    ].map(k => (
-                      <div key={k.label} className="flex items-center gap-3">
-                        <div className={`w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0 ${k.color}`}>
-                          <k.icon className="w-4 h-4" />
-                        </div>
-                        <div>
-                          <p className="text-xl font-black text-[#111827]">{k.value}</p>
-                          <p className="text-[11px] text-[#9CA3AF] font-medium">{k.label}</p>
-                        </div>
+                      {label:"Emails Sent",  value:emails.filter(e=>e.status==="sent").length,                                                                                    c:"text-[#6B4EFF]"  },
+                      {label:"Avg Open",     value:`${emails.filter(e=>e.status==="sent").length ? Math.round(emails.filter(e=>e.status==="sent").reduce((s,e)=>s+e.metrics.openRate,0)/emails.filter(e=>e.status==="sent").length) : 0}%`, c:"text-sky-600"    },
+                      {label:"Avg Click",    value:`${emails.filter(e=>e.status==="sent").length ? Math.round(emails.filter(e=>e.status==="sent").reduce((s,e)=>s+e.metrics.clickRate,0)/emails.filter(e=>e.status==="sent").length) : 0}%`, c:"text-violet-600" },
+                      {label:"Replies",      value:emails.reduce((s,e)=>s+e.metrics.replied,0),                                                                                   c:"text-emerald-600"},
+                    ].map(k=>(
+                      <div key={k.label} className="text-center p-2 bg-[#F5F6FA] rounded-xl">
+                        <p className={`text-xl font-black ${k.c}`}>{k.value}</p>
+                        <p className="text-[10px] font-semibold text-[#9CA3AF]">{k.label}</p>
                       </div>
                     ))}
                   </div>
                 </div>
+              ) : null}
 
-                {/* Per-lead results */}
-                {results.leads.length > 0 && (
-                  <div className="bg-white border border-[#E2E4EA] rounded-2xl shadow-sm overflow-hidden">
-                    <div className="px-5 py-3.5 border-b border-[#E2E4EA]">
-                      <h3 className="text-sm font-bold text-[#111827]">Lead-Level Outcomes</h3>
-                    </div>
-                    <table className="w-full">
-                      <thead>
-                        <tr className="bg-[#F5F6FA]">
-                          {["Company", "Emails Received", "Opened", "Clicked", "Replied", "Recommended Action"].map(h => (
-                            <th key={h} className="text-left px-5 py-2.5 text-[11px] font-semibold text-[#9CA3AF] uppercase tracking-wide">{h}</th>
-                          ))}
-                        </tr>
-                      </thead>
-                      <tbody>
-                        {results.leads.map((l, i) => (
-                          <tr key={i} className="border-t border-[#F5F6FA] hover:bg-[#FAFBFF]">
-                            <td className="px-5 py-3 text-sm font-semibold text-[#111827]">{l.company}</td>
-                            <td className="px-5 py-3 text-sm text-[#374151]">5 / 5</td>
-                            <td className="px-5 py-3">
-                              {l.opened ? <CheckCircle2 className="w-4 h-4 text-emerald-500" /> : <X className="w-4 h-4 text-[#C4C9D4]" />}
-                            </td>
-                            <td className="px-5 py-3">
-                              {l.clicked ? <CheckCircle2 className="w-4 h-4 text-emerald-500" /> : <X className="w-4 h-4 text-[#C4C9D4]" />}
-                            </td>
-                            <td className="px-5 py-3">
-                              {l.replied ? <CheckCircle2 className="w-4 h-4 text-emerald-500" /> : <X className="w-4 h-4 text-[#C4C9D4]" />}
-                            </td>
-                            <td className="px-5 py-3">
-                              {l.replied ? (
-                                <button
-                                  onClick={() => setBookingLead({ company: l.company, contact: leads.find(ld => ld.company === l.company)?.contact ?? l.company })}
-                                  className="flex items-center gap-1.5 text-[11px] font-bold px-2.5 py-1 rounded-full border text-emerald-600 bg-emerald-50 border-emerald-200 hover:bg-emerald-500 hover:text-white transition-all"
-                                >
-                                  <Phone className="w-2.5 h-2.5" /> Book Discovery Call
-                                </button>
-                              ) : (
-                                <span className={`text-[11px] font-bold px-2.5 py-1 rounded-full border ${l.clicked ? "text-violet-600 bg-violet-50 border-violet-200" : "text-amber-600 bg-amber-50 border-amber-200"}`}>
-                                  {l.clicked ? "Send Demo Invite" : "Re-engage Next Quarter"}
-                                </span>
-                              )}
-                            </td>
-                          </tr>
-                        ))}
-                      </tbody>
-                    </table>
+              {/* Email timeline */}
+              <div className="bg-white border border-[#E2E4EA] rounded-2xl p-5 shadow-sm">
+                <div className="flex items-center justify-between mb-5">
+                  <div>
+                    <h3 className="text-sm font-bold text-[#111827]">Email Timeline</h3>
+                    <p className="text-xs text-[#9CA3AF]">Dynamic rules apply automatically · click Send Now to send any scheduled email</p>
                   </div>
-                )}
+                </div>
+                <div>
+                  {emails.map((email, i) => (
+                    <EmailTimelineCard
+                      key={email.id}
+                      email={email}
+                      isFirst={i===0}
+                      showRuleEditor={i < emails.length-1}
+                      prevMetrics={i>0 ? emails[i-1].metrics : undefined}
+                      onSendNow={()=>sendNow(i)}
+                      onRuleChange={r=>updateRule(i,r)}
+                      onBookCall={setBookingLead}
+                    />
+                  ))}
+                  {/* Last timeline dot */}
+                  <div className="flex gap-4">
+                    <div className="flex flex-col items-center flex-shrink-0">
+                      <div className={`w-3 h-3 rounded-full border-2 ${phase==="done"?"border-emerald-500 bg-emerald-500":"border-slate-200"}`}/>
+                    </div>
+                    <p className="text-xs font-semibold text-[#9CA3AF] pt-0.5 pb-2">{phase==="done" ? "✓ Campaign complete — view report in All Campaigns" : "Remaining emails will show here when sent"}</p>
+                  </div>
+                </div>
               </div>
-            )}
-          </>
-        )}
-
-        {channel !== "email" && (
-          <div className="bg-white border border-[#E2E4EA] rounded-2xl py-16 flex flex-col items-center gap-3">
-            <AlertCircle className="w-6 h-6 text-[#C4C9D4]" />
-            <p className="text-sm font-semibold text-[#9CA3AF]">This channel is coming soon</p>
-            <p className="text-xs text-[#C4C9D4]">LinkedIn, SMS, Webinar, and Content Download nurture sequences are in development.</p>
-          </div>
-        )}
+            </div>
+          )}
         </>
         )}
-
       </div>
     </DashboardLayout>
   );
