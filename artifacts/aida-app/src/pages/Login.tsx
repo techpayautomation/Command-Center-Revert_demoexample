@@ -1,5 +1,5 @@
 import { Link } from "wouter";
-import logoPath from "/aida-logo.png";
+import logoPath from "/redington-logo.webp";
 
 export default function Login() {
   return (

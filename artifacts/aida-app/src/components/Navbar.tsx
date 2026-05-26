@@ -1,5 +1,5 @@
 import { Link, useLocation } from "wouter";
-import logoPath from "/aida-logo.png";
+import logoPath from "/redington-logo.webp";
 
 export default function Navbar() {
   const [location] = useLocation();

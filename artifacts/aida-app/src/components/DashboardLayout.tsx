@@ -2,7 +2,7 @@ import { useState } from "react";
 import { Link, useLocation } from "wouter";
 import { LayoutDashboard, BarChart3, Settings, Activity, Building2, Plus, ChevronDown, ChevronRight, Clock, Briefcase, Mail, Phone, Image, CalendarDays, TrendingUp, UserPlus } from "lucide-react";
 import { useBrand } from "@/context/BrandContext";
-import logoPath from "/aida-logo.png";
+import logoPath from "/redington-logo.webp";
 import CreateBrandModal from "./CreateBrandModal";
 
 /* ─── Plan sub-menu (collapsible) ─── */
@@ -212,7 +212,7 @@ export default function DashboardLayout({ children, title }: { children: React.R
                   </span>
                 </>
               ) : (
-                <img src="/redington-logo.webp" alt="Redington" className="h-7 object-contain" />
+                <img src="/cisco-logo.png" alt="Cisco" className="h-6 object-contain" />
               )}
             </div>
           </header>
