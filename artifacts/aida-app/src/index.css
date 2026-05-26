@@ -169,6 +169,13 @@
   }
 }
 
+/* ── Marquee ── */
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+.aida-marquee { animation: marquee 18s linear infinite; }
+
 /* ── AIDA custom keyframes ── */
 @keyframes aida-float {
   0%, 100% { transform: translateY(0px); }
