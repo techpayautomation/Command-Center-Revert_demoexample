@@ -25,6 +25,7 @@ import OpportunitiesPage from "@/pages/OpportunitiesPage";
 import AcquisitionPage from "@/pages/AcquisitionPage";
 import EnterpriseAccountsPage from "@/pages/EnterpriseAccountsPage";
 import AccountIntelligencePage from "@/pages/AccountIntelligencePage";
+import ProjectsPage from "@/pages/ProjectsPage";
 import Login from "@/pages/Login";
 import Signup from "@/pages/Signup";
 
@@ -49,6 +50,7 @@ function Router() {
       <Route path="/plan/acquisition" component={AcquisitionPage} />
       <Route path="/accounts" component={EnterpriseAccountsPage} />
       <Route path="/accounts/:company" component={AccountIntelligencePage} />
+      <Route path="/projects" component={ProjectsPage} />
       <Route path="/history" component={HistoryPage} />
       <Route path="/analytics" component={AnalyticsPage} />
       <Route path="/activity" component={ActivityPage} />

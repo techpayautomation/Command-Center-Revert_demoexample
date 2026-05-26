@@ -3,7 +3,7 @@ import { Link, useLocation } from "wouter";
 import {
   LayoutDashboard, BarChart3, Settings, Activity, Building2, Plus,
   ChevronDown, ChevronRight, Clock, Briefcase, Mail, Phone, Image,
-  CalendarDays, TrendingUp, UserPlus, Hammer, LineChart,
+  CalendarDays, TrendingUp, UserPlus, Hammer, LineChart, FolderOpen,
 } from "lucide-react";
 import { useBrand } from "@/context/BrandContext";
 import logoPath from "/redington-logo.webp";
@@ -97,7 +97,7 @@ export default function DashboardLayout({ children, title }: { children: React.R
   };
 
   /* ── Section active checks ── */
-  const isPlanActive = location === "/plan" || location.startsWith("/plan/") || location === "/brands";
+  const isPlanActive = location === "/plan" || location.startsWith("/plan/") || location === "/brands" || location === "/projects";
   const isBuildActive = location === "/nurture" || location === "/assets" || location === "/calls" || location === "/accounts";
   const isMeasureActive = location === "/dashboard" || location === "/deals";
 
@@ -169,6 +169,7 @@ export default function DashboardLayout({ children, title }: { children: React.R
                 { href: "/plan",               icon: CalendarDays, label: "Calendar"            },
                 { href: "/plan/opportunities", icon: TrendingUp,   label: "Cross-sell / Up-sell" },
                 { href: "/plan/acquisition",   icon: UserPlus,     label: "New Acquisition"      },
+                { href: "/projects",           icon: FolderOpen,   label: "Projects"             },
               ]}
               extra={brandsExtra}
             />

@@ -898,6 +898,9 @@ export default function NurturePage() {
   const [showNewCampaign,setShowNewCampaign] = useState(false);
   const [customSequence,setCustomSequence] = useState<{id:number;name:string;subject:string;preview:string;day:number}[]|null>(null);
   const [campaignBrief,setCampaignBrief]   = useState("");
+  const [selectedProjectId,setSelectedProjectId] = useState<string|null>(null);
+  const [projects,setProjects]             = useState<{id:string;name:string;brand:string;linkedItems:{id:string;type:string;name:string;linkedAt:string}[]}[]>([]);
+  const [showProjectPicker,setShowProjectPicker] = useState(false);
 
   /* Idle drafts: per-email subject, body, rule, expanded state */
   const [idleDrafts,setIdleDrafts]         = useState<Record<number,IdleEmailDraft>>(() =>
@@ -925,6 +928,7 @@ export default function NurturePage() {
       const src=localStorage.getItem("aida-nurture-source");
       if(src==="acquisition"){setFromAcquisition(true);localStorage.removeItem("aida-nurture-source");}
       const hist=localStorage.getItem("aida-campaigns-history"); if(hist) setCampaigns(JSON.parse(hist));
+      const projs=localStorage.getItem("aida-projects"); if(projs) setProjects(JSON.parse(projs));
     } catch {/**/}
   },[]);
 
@@ -1004,9 +1008,10 @@ export default function NurturePage() {
     setEmails(prev=>prev.map((e,i)=>i===emailIndex?{...e,rule}:e));
 
   const saveCampaign=(name:string,currentLeads:Lead[],source:"nurture"|"acquisition",runEmails:RunningEmail[])=>{
+    const campId=`camp-${Date.now()}`;
     const sentE=runEmails.filter(e=>e.status==="sent");
     const record:CampaignRecord={
-      id:`camp-${Date.now()}`,name,createdAt:new Date().toISOString(),status:"completed",source,
+      id:campId,name,createdAt:new Date().toISOString(),status:"completed",source,
       leadsCount:currentLeads.length,
       sentEmails:sentE.reduce((s,e)=>s+e.metrics.sent,0),
       avgOpenRate:sentE.length?Math.round(sentE.reduce((s,e)=>s+e.metrics.openRate,0)/sentE.length):0,
@@ -1018,6 +1023,20 @@ export default function NurturePage() {
         openRate:e.metrics.openRate,clickRate:e.metrics.clickRate,replyRate:e.metrics.replyRate,sent:e.metrics.sent})),
     };
     setCampaigns(prev=>{const next=[record,...prev];localStorage.setItem("aida-campaigns-history",JSON.stringify(next));return next;});
+    /* ── Link to project if selected ── */
+    if(selectedProjectId){
+      try{
+        const raw=localStorage.getItem("aida-projects");
+        const projs=raw?JSON.parse(raw):[];
+        const updated=projs.map((p:{id:string;linkedItems:{id:string;type:string;name:string;linkedAt:string}[]})=>
+          p.id===selectedProjectId
+            ?{...p,linkedItems:[...p.linkedItems,{id:campId,type:"campaign",name,linkedAt:new Date().toISOString()}]}
+            :p
+        );
+        localStorage.setItem("aida-projects",JSON.stringify(updated));
+        setProjects(updated);
+      }catch{/**/}
+    }
   };
 
   const resetCampaign=()=>{runTimers.current.forEach(clearTimeout);setEmails([]);setPhase("idle");setFromAcquisition(false);};
@@ -1205,6 +1224,38 @@ export default function NurturePage() {
               <p className="text-sm text-[#6B7280] ml-6">{leads.length>0?`${leads.length} lead${leads.length!==1?"s":""} in sequence`:"No leads — go to Deals or New Acquisition to add leads"}</p>
             </div>
             <div className="flex items-center gap-2 flex-wrap">
+              {/* Project picker */}
+              {projects.length>0&&phase==="idle"&&(
+                <div className="relative">
+                  <button onClick={()=>setShowProjectPicker(v=>!v)}
+                    className={`flex items-center gap-1.5 text-xs font-bold px-3 py-2.5 rounded-xl border transition-all ${selectedProjectId?"bg-[#EEE9FF] text-[#6B4EFF] border-[#6B4EFF]/30":"bg-white text-[#6B7280] border-[#E2E4EA] hover:border-[#6B4EFF]/40"}`}>
+                    <FileText className="w-3.5 h-3.5"/>
+                    {selectedProjectId?projects.find(p=>p.id===selectedProjectId)?.name??"Project":"Link to Project"}
+                    <ChevronDown className="w-3 h-3"/>
+                  </button>
+                  {showProjectPicker&&(
+                    <div className="absolute right-0 top-full mt-1 bg-white border border-[#E2E4EA] rounded-xl shadow-lg z-30 min-w-[200px] overflow-hidden">
+                      <div className="px-3 py-2 border-b border-[#F0F1F5]">
+                        <p className="text-[10px] font-bold text-[#9CA3AF] uppercase">Link to Project</p>
+                      </div>
+                      {selectedProjectId&&(
+                        <button onClick={()=>{setSelectedProjectId(null);setShowProjectPicker(false);}}
+                          className="w-full flex items-center gap-2 px-3 py-2 text-xs text-rose-500 font-semibold hover:bg-rose-50 transition-colors border-b border-[#F0F1F5]">
+                          <X className="w-3 h-3"/>Unlink project
+                        </button>
+                      )}
+                      {projects.map(p=>(
+                        <button key={p.id} onClick={()=>{setSelectedProjectId(p.id);setShowProjectPicker(false);}}
+                          className={`w-full flex items-center gap-2 px-3 py-2.5 text-xs text-left transition-colors hover:bg-[#F5F6FA] ${selectedProjectId===p.id?"text-[#6B4EFF] font-bold":"text-[#374151] font-semibold"}`}>
+                          <span className="text-[9px] font-bold px-1.5 py-0.5 rounded-full bg-[#EEE9FF] text-[#6B4EFF] border border-[#6B4EFF]/20 flex-shrink-0">{p.brand}</span>
+                          <span className="truncate">{p.name}</span>
+                          {selectedProjectId===p.id&&<span className="w-1.5 h-1.5 rounded-full bg-[#6B4EFF] ml-auto flex-shrink-0"/>}
+                        </button>
+                      ))}
+                    </div>
+                  )}
+                </div>
+              )}
               <button onClick={()=>setShowNewCampaign(true)}
                 className="flex items-center gap-1.5 border border-[#6B4EFF]/30 text-[#6B4EFF] bg-[#EEE9FF] text-xs font-bold px-3 py-2.5 rounded-xl hover:bg-[#6B4EFF] hover:text-white transition-all">
                 <Plus className="w-3.5 h-3.5"/>New Campaign
