@@ -1,11 +1,13 @@
-import { useState, useRef } from "react";
+import { useState, useRef, useEffect } from "react";
 import {
   Image as ImageIcon, Video, FileText, Mic, Sparkles, Search,
   Download, Copy, Trash2, Eye, Plus, X, ChevronRight,
   Clock, Layers, CheckCircle2, Loader2, Play, ExternalLink,
-  Filter, Star,
+  Filter, Star, FolderOpen, Link2, ChevronDown,
 } from "lucide-react";
 import DashboardLayout from "@/components/DashboardLayout";
+
+interface ProjectStub { id: string; name: string; brand: string; linkedItems: { id: string; type: string; name: string; linkedAt: string }[] }
 
 /* ─────────────────────────────────────────────
    Types
@@ -422,12 +424,19 @@ function GenerateModal({ onClose, onGenerated }: { onClose: () => void; onGenera
 }
 
 /* ─── Asset Detail Modal ─── */
-function AssetDetail({ asset, onClose }: { asset: Asset; onClose: () => void }) {
+function AssetDetail({ asset, onClose, projects, onLinkToProject }: {
+  asset: Asset;
+  onClose: () => void;
+  projects: ProjectStub[];
+  onLinkToProject: (assetId: string, assetTitle: string, projectId: string) => void;
+}) {
   const meta = TYPE_META[asset.type];
   const Icon = meta.icon;
   const [copied, setCopied] = useState(false);
   const copyText = () => { if (asset.preview) { navigator.clipboard.writeText(asset.preview); setCopied(true); setTimeout(() => setCopied(false), 2000); } };
   const [imgErr, setImgErr] = useState(false);
+  const [showProjectPicker, setShowProjectPicker] = useState(false);
+  const linkedProjectIds = projects.filter(p => p.linkedItems.some(i => i.id === asset.id)).map(p => p.id);
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4" style={{ background:"rgba(17,24,39,0.55)", backdropFilter:"blur(6px)" }} onClick={onClose}>
@@ -483,6 +492,42 @@ function AssetDetail({ asset, onClose }: { asset: Asset; onClose: () => void }) 
           )}
         </div>
 
+        {/* Link to Project */}
+        {projects.length > 0 && (
+          <div className="px-5 pb-4 relative">
+            <button
+              onClick={() => setShowProjectPicker(v => !v)}
+              className={`w-full flex items-center gap-2 px-3 py-2.5 rounded-xl border text-xs font-bold transition-all ${linkedProjectIds.length > 0 ? "bg-[#EEE9FF] border-[#6B4EFF]/30 text-[#6B4EFF]" : "bg-[#F5F6FA] border-[#E2E4EA] text-[#6B7280] hover:border-[#6B4EFF]/40 hover:text-[#6B4EFF]"}`}>
+              <FolderOpen className="w-3.5 h-3.5 flex-shrink-0" />
+              <span className="flex-1 text-left">
+                {linkedProjectIds.length > 0
+                  ? `Linked to ${linkedProjectIds.length} project${linkedProjectIds.length > 1 ? "s" : ""}`
+                  : "Link to Project"}
+              </span>
+              <ChevronDown className="w-3 h-3" />
+            </button>
+            {showProjectPicker && (
+              <div className="absolute left-5 right-5 bottom-full mb-1 bg-white border border-[#E2E4EA] rounded-xl shadow-lg z-20 overflow-hidden">
+                <div className="px-3 py-2 border-b border-[#F0F1F5]">
+                  <p className="text-[10px] font-bold text-[#9CA3AF] uppercase">Select a project</p>
+                </div>
+                {projects.map(p => {
+                  const isLinked = linkedProjectIds.includes(p.id);
+                  return (
+                    <button key={p.id}
+                      onClick={() => { onLinkToProject(asset.id, asset.title, p.id); setShowProjectPicker(false); }}
+                      className={`w-full flex items-center gap-2 px-3 py-2.5 text-xs text-left transition-colors hover:bg-[#F5F6FA] ${isLinked ? "text-[#6B4EFF] font-bold" : "text-[#374151] font-semibold"}`}>
+                      <span className="text-[9px] font-bold px-1.5 py-0.5 rounded-full bg-[#EEE9FF] text-[#6B4EFF] border border-[#6B4EFF]/20 flex-shrink-0">{p.brand}</span>
+                      <span className="truncate flex-1">{p.name}</span>
+                      {isLinked && <span className="text-[9px] text-emerald-600 font-bold flex items-center gap-0.5"><CheckCircle2 className="w-3 h-3" />Linked</span>}
+                    </button>
+                  );
+                })}
+              </div>
+            )}
+          </div>
+        )}
+
         <div className="flex gap-2 px-5 py-4 border-t border-[#E2E4EA] flex-shrink-0">
           <button
             onClick={() => console.log("Reopen Workspace")}
@@ -516,7 +561,12 @@ function AssetDetail({ asset, onClose }: { asset: Asset; onClose: () => void }) 
 }
 
 /* ─── Asset Card ─── */
-function AssetCard({ asset, onClick }: { asset: Asset; onClick: () => void }) {
+function AssetCard({ asset, onClick, isLinked, onQuickLink }: {
+  asset: Asset;
+  onClick: () => void;
+  isLinked?: boolean;
+  onQuickLink?: (e: React.MouseEvent) => void;
+}) {
   const meta = TYPE_META[asset.type];
   return (
     <div onClick={onClick} className="bg-white border-2 border-[#E2E4EA] rounded-2xl overflow-hidden cursor-pointer hover:border-[#6B4EFF]/50 hover:shadow-md transition-all group">
@@ -525,6 +575,14 @@ function AssetCard({ asset, onClick }: { asset: Asset; onClick: () => void }) {
         <div className="absolute top-2 left-2">
           <span className={`text-[9px] font-bold px-1.5 py-0.5 rounded border ${meta.bg} ${meta.color}`}>{meta.label}</span>
         </div>
+        {onQuickLink && (
+          <button
+            onClick={onQuickLink}
+            title="Link to project"
+            className={`absolute top-2 right-2 w-6 h-6 rounded-lg flex items-center justify-center transition-all opacity-0 group-hover:opacity-100 shadow-sm ${isLinked ? "bg-[#6B4EFF] text-white" : "bg-white/90 text-[#6B4EFF] hover:bg-[#6B4EFF] hover:text-white"}`}>
+            <FolderOpen className="w-3 h-3" />
+          </button>
+        )}
       </div>
       <div className="p-3">
         <p className="text-xs font-bold text-[#111827] line-clamp-1">{asset.title}</p>
@@ -534,7 +592,10 @@ function AssetCard({ asset, onClick }: { asset: Asset; onClick: () => void }) {
           ) : (
             <span className="text-[9px] font-semibold text-[#9CA3AF] truncate max-w-[120px]">{asset.campaign}</span>
           )}
-          <span className="text-[9px] text-[#C4C9D4] flex-shrink-0"><Clock className="w-2.5 h-2.5 inline mr-0.5" />{asset.createdAt}</span>
+          <div className="flex items-center gap-1">
+            {isLinked && <Link2 className="w-3 h-3 text-[#6B4EFF] flex-shrink-0" />}
+            <span className="text-[9px] text-[#C4C9D4] flex-shrink-0"><Clock className="w-2.5 h-2.5 inline mr-0.5" />{asset.createdAt}</span>
+          </div>
         </div>
       </div>
     </div>
@@ -560,6 +621,32 @@ export default function AssetsPage() {
   const [search,       setSearch]       = useState("");
   const [showGenerate, setShowGenerate] = useState(false);
   const [detailAsset,  setDetailAsset]  = useState<Asset | null>(null);
+  const [projects,     setProjects]     = useState<ProjectStub[]>([]);
+  const [quickLinkAsset, setQuickLinkAsset] = useState<Asset | null>(null);
+
+  useEffect(() => {
+    try {
+      const raw = localStorage.getItem("aida-projects");
+      if (raw) setProjects(JSON.parse(raw));
+    } catch {/**/}
+  }, []);
+
+  const handleLinkToProject = (assetId: string, assetTitle: string, projectId: string) => {
+    try {
+      const raw = localStorage.getItem("aida-projects");
+      const projs: ProjectStub[] = raw ? JSON.parse(raw) : [];
+      const updated = projs.map(p => {
+        if (p.id !== projectId) return p;
+        const already = p.linkedItems.some(i => i.id === assetId);
+        if (already) return p;
+        return { ...p, linkedItems: [...p.linkedItems, { id: assetId, type: "asset", name: assetTitle, linkedAt: new Date().toISOString() }] };
+      });
+      localStorage.setItem("aida-projects", JSON.stringify(updated));
+      setProjects(updated);
+    } catch {/**/}
+  };
+
+  const linkedAssetIds = new Set(projects.flatMap(p => p.linkedItems.filter(i => i.type === "asset").map(i => i.id)));
 
   const filtered = assets.filter(a => {
     if (typeFilter  !== "all"        && a.type     !== typeFilter)  return false;
@@ -590,7 +677,35 @@ export default function AssetsPage() {
   return (
     <DashboardLayout title="Assets">
       {showGenerate && <GenerateModal onClose={() => setShowGenerate(false)} onGenerated={handleGenerated} />}
-      {detailAsset  && <AssetDetail asset={detailAsset} onClose={() => setDetailAsset(null)} />}
+      {detailAsset  && <AssetDetail asset={detailAsset} onClose={() => setDetailAsset(null)} projects={projects} onLinkToProject={handleLinkToProject} />}
+
+      {/* Quick-link project picker (from hover button on card) */}
+      {quickLinkAsset && projects.length > 0 && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4" style={{ background:"rgba(17,24,39,0.4)", backdropFilter:"blur(4px)" }} onClick={() => setQuickLinkAsset(null)}>
+          <div className="bg-white rounded-2xl shadow-2xl w-full max-w-xs overflow-hidden" onClick={e => e.stopPropagation()}>
+            <div className="px-4 py-3 border-b border-[#E2E4EA] flex items-center gap-2">
+              <FolderOpen className="w-4 h-4 text-[#6B4EFF]" />
+              <p className="text-sm font-bold text-[#111827] flex-1 truncate">Link to Project</p>
+              <button onClick={() => setQuickLinkAsset(null)}><X className="w-4 h-4 text-[#9CA3AF]" /></button>
+            </div>
+            <p className="px-4 pt-3 text-[10px] font-semibold text-[#9CA3AF] truncate">{quickLinkAsset.title}</p>
+            <div className="p-2 space-y-0.5">
+              {projects.map(p => {
+                const isLinked = p.linkedItems.some(i => i.id === quickLinkAsset.id);
+                return (
+                  <button key={p.id}
+                    onClick={() => { handleLinkToProject(quickLinkAsset.id, quickLinkAsset.title, p.id); setQuickLinkAsset(null); }}
+                    className={`w-full flex items-center gap-2 px-3 py-2.5 rounded-xl text-xs text-left transition-colors hover:bg-[#F5F6FA] ${isLinked ? "text-[#6B4EFF] font-bold bg-[#EEE9FF]" : "text-[#374151] font-semibold"}`}>
+                    <span className="text-[9px] font-bold px-1.5 py-0.5 rounded-full bg-[#EEE9FF] text-[#6B4EFF] border border-[#6B4EFF]/20 flex-shrink-0">{p.brand}</span>
+                    <span className="truncate flex-1">{p.name}</span>
+                    {isLinked && <CheckCircle2 className="w-3.5 h-3.5 text-emerald-500 flex-shrink-0" />}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+        </div>
+      )}
 
       <div className="px-6 lg:px-8 py-6 space-y-5 overflow-auto">
         {/* Header */}
@@ -709,7 +824,9 @@ export default function AssetsPage() {
               <p className="text-[10px] text-[#9CA3AF]">Mavic AI</p>
             </div>
             {filtered.map(a => (
-              <AssetCard key={a.id} asset={a} onClick={() => setDetailAsset(a)} />
+              <AssetCard key={a.id} asset={a} onClick={() => setDetailAsset(a)}
+                isLinked={linkedAssetIds.has(a.id)}
+                onQuickLink={projects.length > 0 ? (e) => { e.stopPropagation(); setQuickLinkAsset(a); } : undefined} />
             ))}
           </div>
         )}
