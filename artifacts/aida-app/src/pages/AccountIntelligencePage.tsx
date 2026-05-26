@@ -1,16 +1,17 @@
-import { useState, useRef } from "react";
+import { useState, useRef, useEffect } from "react";
 import { useLocation } from "wouter";
 import DashboardLayout from "@/components/DashboardLayout";
 import { findAccount } from "@/data/accountIntelligence";
-import type { AccountIntelligence, BuyingSignal, PainPoint, Whitespace, Competitor } from "@/data/accountIntelligence";
+import type { AccountIntelligence, BuyingSignal, Whitespace } from "@/data/accountIntelligence";
 import {
   ArrowLeft, CheckCircle2, Building2, MapPin, Users, DollarSign,
   Globe, BarChart3, Zap, Target, TrendingUp, AlertTriangle,
-  Calendar, Share2, Download, ChevronRight, ChevronLeft,
+  Share2, Download, ChevronRight, ChevronLeft,
   Linkedin, Mail, Star, Clock, Flame, ShieldAlert,
   Activity, Layers, Filter, SortAsc, ThumbsUp, ThumbsDown,
   Search, Plus, MoreHorizontal, Edit2, Trash2, Check,
-  Briefcase, Network, Users2, BarChart2, Trophy,
+  Briefcase, Network, Users2, BarChart2, Trophy, X, Package,
+  BookOpen, CalendarDays,
 } from "lucide-react";
 
 /* ─── Helpers ─── */
@@ -80,13 +81,345 @@ function ScoreGauge({ score }: { score: number }) {
   );
 }
 
+/* ─── Whitespace detail data derivation ─── */
+function deriveWsSignals(ws: Whitespace, account: AccountIntelligence): BuyingSignal[] {
+  const matched = account.buyingSignals.filter(s =>
+    ws.tags.some(t =>
+      s.tags.some(st => st.toLowerCase().includes(t.toLowerCase())) ||
+      s.title.toLowerCase().includes(t.toLowerCase())
+    )
+  );
+  const synthetic: BuyingSignal[] = [
+    {
+      id: ws.id + "_s1",
+      title: `${ws.tags[0] ?? "Infrastructure"} Gap Confirmed — Priority Whitespace`,
+      body: `Internal account analysis confirms ${ws.title.split(" — ")[0]} as a high-priority whitespace. ${ws.activeSignals} corroborating market signals identified across 15+ intelligence sources.`,
+      timeAgo: "2 days ago",
+      tags: ws.tags.slice(0, 2),
+      opportunityIncrease: `+${15 + ws.activeSignals * 8}% opportunity`,
+      category: "investment",
+    },
+    {
+      id: ws.id + "_s2",
+      title: `${ws.tags[1] ?? ws.tags[0] ?? "Solution"} Evaluation Scheduled`,
+      body: `${account.company} procurement team has initiated a vendor evaluation process aligned with this whitespace. Decision expected within ${account.decisionTimelineMax} days.`,
+      timeAgo: "1 week ago",
+      tags: [ws.tags[0] ?? "Evaluation", "Procurement"],
+      opportunityIncrease: `+${10 + ws.committeeMembers * 5}% opportunity`,
+      category: "contract",
+    },
+  ];
+  return [...matched, ...synthetic].slice(0, ws.activeSignals);
+}
+
+function deriveWsMembers(ws: Whitespace, account: AccountIntelligence) {
+  const base = account.contacts.map((c, i) => ({
+    name: c.name, title: c.title, email: c.email, linkedin: c.linkedin,
+    dm: c.decisionMaker,
+    role: i === 0 ? "Committee Chair" : c.decisionMaker ? "Executive Sponsor" : "Steering Member",
+    dept: i === 0 ? "Executive" : "IT & Technology",
+  }));
+
+  const EXTRA_FS = [
+    { name:"Head of Information Security", title:"CISO", role:"Technical Lead",     dept:"Security"  },
+    { name:"VP Infrastructure & Cloud",    title:"VP Infrastructure", role:"Technical Approver", dept:"IT"       },
+    { name:"Head of Procurement",          title:"Head of Procurement", role:"Commercial Lead",  dept:"Finance"  },
+    { name:"Enterprise Architect",         title:"EA Lead",  role:"Architecture Review", dept:"IT"       },
+    { name:"Finance Director — Technology",title:"CFO Office", role:"Budget Approver",   dept:"Finance"  },
+  ];
+  const EXTRA_TC = [
+    { name:"VP Network Engineering",       title:"VP Network Eng", role:"Technical Lead",     dept:"Engineering"},
+    { name:"Head of Cloud Infrastructure", title:"Cloud Director", role:"Technical Approver", dept:"Cloud"     },
+    { name:"Head of IT Procurement",       title:"Procurement Dir", role:"Commercial Lead",   dept:"Finance"   },
+    { name:"Senior Solutions Architect",   title:"SA Lead",        role:"Architecture Review",dept:"Engineering"},
+    { name:"Finance Business Partner — IT",title:"Finance BP",     role:"Budget Approver",   dept:"Finance"   },
+  ];
+  const pool = account.industry === "Telecommunications" ? EXTRA_TC : EXTRA_FS;
+  const extras = pool.slice(0, Math.max(0, ws.committeeMembers - base.length)).map(e => ({ ...e, dm:false, email:"", linkedin:false }));
+  return [...base, ...extras].slice(0, ws.committeeMembers);
+}
+
+function deriveWsInitiatives(ws: Whitespace) {
+  const combined = ws.title + " " + ws.summary + " " + ws.tags.join(" ");
+  const PATTERNS = [
+    { rx:/SD-WAN|WAN|MPLS|Branch/i,         title:"Branch Network Modernisation Programme",    status:"Active",   quarter:"Q3 2026" },
+    { rx:/SASE|Umbrella|DNS/i,               title:"Cloud Security (SASE) Deployment",          status:"Active",   quarter:"Q3 2026" },
+    { rx:/XDR|Firewall|Security|Compliance/i,title:"Cybersecurity Uplift Initiative",           status:"Active",   quarter:"Q3 2026" },
+    { rx:/Zero.Trust|MFA|Duo|Identity|ISE/i, title:"Zero-Trust Identity Programme",            status:"Planning", quarter:"Q4 2026" },
+    { rx:/HyperFlex|HCI|Compute|Data Centre/i,title:"Data Centre Capacity Expansion Project",  status:"Active",   quarter:"Q3 2026" },
+    { rx:/AppDynamics|APM|Observability/i,   title:"Application Observability Programme",      status:"Planning", quarter:"Q4 2026" },
+    { rx:/ThousandEyes|Cloud Path/i,         title:"Network Intelligence & Visibility Initiative",status:"Planning",quarter:"Q4 2026" },
+    { rx:/5G|Private 5G|Edge/i,              title:"5G Infrastructure Buildout",               status:"Active",   quarter:"Q3 2026" },
+    { rx:/Migration|Cloud Migration/i,       title:"Application Cloud Migration Factory",       status:"Active",   quarter:"Q3 2026" },
+    { rx:/Webex|UCaaS|Collaboration/i,       title:"Enterprise Communications Modernisation",  status:"Review",   quarter:"Q4 2026" },
+    { rx:/OT|Industrial|CyberVision|IE Serie/i,title:"OT/IT Convergence Programme",            status:"Active",   quarter:"Q4 2026" },
+    { rx:/Meraki|Branch/i,                   title:"Zero-Touch Branch Provisioning Initiative",status:"Active",   quarter:"Q3 2026" },
+    { rx:/NSO|Orchestrat|Automation/i,       title:"Network Automation & Orchestration Programme",status:"Planning",quarter:"Q4 2026" },
+  ];
+  const matched = PATTERNS.filter(p => p.rx.test(combined)).map(p => ({ title:p.title, status:p.status, quarter:p.quarter }));
+  const fallback = [{ title:"Technology Infrastructure Refresh", status:"Active", quarter:"Q3 2026" }];
+  return [...matched, ...fallback].slice(0, ws.initiatives);
+}
+
+function deriveWsProducts(ws: Whitespace) {
+  const prefix = ws.title.split(" — ")[0];
+  const parts = prefix.split(/\s*\+\s*/);
+  const PRODUCT_META: Record<string, { sku: string; description: string; value: string }> = {
+    "SD-WAN":       { sku:"C-SDWAN-EDG",  description:"Cloud-managed WAN with application-aware routing and zero-trust security", value:"Primary" },
+    "Umbrella SASE":{ sku:"CIS-UMB-ENT",  description:"Cloud-delivered DNS security and SASE gateway. No on-prem hardware required", value:"Add-on" },
+    "Umbrella":     { sku:"CIS-UMB-ENT",  description:"Cloud-delivered DNS security and zero-trust SASE for all locations", value:"Primary" },
+    "XDR":          { sku:"C-XDR-ADV",    description:"Unified extended detection and response across endpoint, network, cloud, and email", value:"Primary" },
+    "Secure Firewall":{ sku:"FPR-4125",   description:"Next-generation firewall with deep packet inspection and IPS integration", value:"Primary" },
+    "HyperFlex HCI":{ sku:"HX-240C-M6L", description:"Hyper-converged infrastructure with Intersight cloud management", value:"Primary" },
+    "HyperFlex":    { sku:"HX-240C-M6L", description:"Hyper-converged infrastructure with Intersight cloud management", value:"Primary" },
+    "AppDynamics":  { sku:"APPDYN-FSO",   description:"Full Stack Observability correlating business impact to infrastructure performance", value:"Primary" },
+    "ThousandEyes": { sku:"C-TE-ENT",     description:"Internet and cloud network intelligence with end-to-end path visibility", value:"Primary" },
+    "Duo MFA":      { sku:"DUO-ADV",      description:"Zero-trust multi-factor authentication with adaptive policy engine", value:"Primary" },
+    "Duo":          { sku:"DUO-ADV",      description:"Zero-trust multi-factor authentication with adaptive policy engine", value:"Primary" },
+    "ISE":          { sku:"ISE-PLS-K9",   description:"Identity Services Engine for dynamic network access control and segmentation", value:"Add-on" },
+    "Private 5G":   { sku:"C-5G-CORE",    description:"Cloud-native 5G packet core with integrated edge compute orchestration", value:"Primary" },
+    "Webex":        { sku:"WBX-ENT-PL",   description:"Enterprise UCaaS with calling, meetings, messaging, and contact centre", value:"Primary" },
+    "Meraki MDM":   { sku:"MRK-MDM-LIC",  description:"Cloud-managed device management for mobile and desktop fleets", value:"Add-on" },
+    "Meraki SD-WAN":{ sku:"MX-450-HW",    description:"Cloud-managed SD-WAN with zero-touch branch provisioning", value:"Primary" },
+    "Meraki":       { sku:"MX-450-HW",    description:"Cloud-managed SD-WAN and switching with zero-touch provisioning", value:"Primary" },
+    "NSO":          { sku:"C-NSO-ENT",    description:"Network Services Orchestrator for multi-vendor network automation", value:"Primary" },
+    "Catalyst":     { sku:"C9300-48P",    description:"Catalyst 9000 enterprise switching with full stack observability integration", value:"Primary" },
+    "FSO":          { sku:"C-FSO-ENT",    description:"Full Stack Observability platform correlating app, network, and business metrics", value:"Primary" },
+    "IE Series":    { sku:"IE-3400H-24FT",description:"Industrial Ethernet switches with ATEX/IP67 rating for harsh environments", value:"Primary" },
+    "CyberVision":  { sku:"C-CV-NM",      description:"Passive OT network monitoring for industrial cyber visibility without disruption", value:"Add-on" },
+    "UCS X-Series": { sku:"UCSX-210C-M7", description:"Modular compute platform with unified Intersight cloud management", value:"Primary" },
+  };
+  return parts.map(raw => {
+    const name = raw.replace(/^Cisco\s+/, "").trim();
+    const meta = PRODUCT_META[name] ?? { sku: name.toUpperCase().slice(0,10).replace(/\s/g,"-"), description: `Cisco ${name} enterprise deployment`, value:"Primary" };
+    return { name: `Cisco ${name}`, sku: meta.sku, description: meta.description, value: meta.value };
+  }).slice(0, ws.products);
+}
+
+/* ─── Whitespace Detail Panel (slide-in drawer) ─── */
+function WhitespaceDetailPanel({
+  ws, account, onClose,
+}: { ws: Whitespace; account: AccountIntelligence; onClose: () => void }) {
+  const sm = STATUS_META[ws.status];
+  const signals  = deriveWsSignals(ws, account);
+  const members  = deriveWsMembers(ws, account);
+  const initiatives = deriveWsInitiatives(ws);
+  const products = deriveWsProducts(ws);
+
+  const SIGNAL_META = {
+    expansion:  { icon:TrendingUp,  color:"text-emerald-600", bg:"bg-emerald-50" },
+    investment: { icon:DollarSign,  color:"text-violet-600",  bg:"bg-violet-50"  },
+    compliance: { icon:ShieldAlert, color:"text-rose-600",    bg:"bg-rose-50"    },
+    leadership: { icon:Users,       color:"text-sky-600",     bg:"bg-sky-50"     },
+    contract:   { icon:Layers,      color:"text-amber-600",   bg:"bg-amber-50"   },
+  };
+  const INIT_STATUS = {
+    Active:   { color:"text-emerald-700", bg:"bg-emerald-50", border:"border-emerald-200" },
+    Planning: { color:"text-amber-700",   bg:"bg-amber-50",   border:"border-amber-200"   },
+    Review:   { color:"text-sky-700",     bg:"bg-sky-50",     border:"border-sky-200"     },
+  };
+  const AVATAR_COLORS = ["bg-violet-100 text-violet-700","bg-sky-100 text-sky-700","bg-emerald-100 text-emerald-700","bg-rose-100 text-rose-700","bg-amber-100 text-amber-700"];
+
+  useEffect(() => {
+    const handler = (e: KeyboardEvent) => { if (e.key === "Escape") onClose(); };
+    document.addEventListener("keydown", handler);
+    return () => document.removeEventListener("keydown", handler);
+  }, [onClose]);
+
+  return (
+    <>
+      {/* Backdrop */}
+      <div className="fixed inset-0 bg-black/20 z-40 backdrop-blur-[2px]" onClick={onClose}/>
+
+      {/* Drawer */}
+      <div className="fixed top-0 right-0 h-full w-[480px] bg-white border-l border-[#E2E4EA] shadow-2xl z-50 flex flex-col"
+        style={{ animation:"slideInRight 0.22s ease-out" }}>
+
+        {/* Header */}
+        <div className="flex-shrink-0 p-5 border-b border-[#E2E4EA]">
+          <div className="flex items-start justify-between gap-3 mb-3">
+            <div className="flex-1 min-w-0">
+              <div className="flex items-center gap-2 mb-1.5 flex-wrap">
+                <span className="text-[9px] font-bold px-2 py-0.5 rounded border text-emerald-700 bg-emerald-50 border-emerald-200">Whitespace</span>
+                <span className={`text-[9px] font-bold px-2 py-0.5 rounded ${sm.bg} ${sm.text}`}>{ws.status}</span>
+              </div>
+              <h2 className="text-sm font-black text-[#111827] leading-snug">{ws.title}</h2>
+            </div>
+            <button onClick={onClose} className="w-8 h-8 flex items-center justify-center rounded-xl border border-[#E2E4EA] text-[#9CA3AF] hover:border-[#6B4EFF]/40 hover:text-[#6B4EFF] transition-all flex-shrink-0">
+              <X className="w-4 h-4"/>
+            </button>
+          </div>
+          <p className="text-[11px] text-[#6B7280] leading-relaxed">{ws.summary}</p>
+          <div className="flex flex-wrap gap-1.5 mt-2.5">
+            {ws.tags.map(t => (
+              <span key={t} className="text-[9px] font-semibold text-[#6B7280] bg-[#F5F6FA] border border-[#E2E4EA] px-2 py-0.5 rounded-full">{t}</span>
+            ))}
+          </div>
+        </div>
+
+        {/* Scrollable body */}
+        <div className="flex-1 overflow-y-auto p-5 space-y-5">
+
+          {/* ── Active Signals ── */}
+          <section>
+            <div className="flex items-center gap-2 mb-3">
+              <div className="w-6 h-6 bg-[#EEE9FF] rounded-lg flex items-center justify-center">
+                <Zap className="w-3.5 h-3.5 text-[#6B4EFF]"/>
+              </div>
+              <h3 className="text-xs font-black text-[#111827]">Active Signals</h3>
+              <span className="text-[9px] font-bold text-[#6B4EFF] bg-[#EEE9FF] px-1.5 py-0.5 rounded-full ml-auto">{ws.activeSignals}</span>
+            </div>
+            <div className="space-y-2.5">
+              {signals.map((s, i) => {
+                const meta = SIGNAL_META[s.category];
+                const Icon = meta.icon;
+                return (
+                  <div key={s.id ?? i} className="bg-[#F5F6FA] border border-[#E2E4EA] rounded-xl p-3 space-y-1.5">
+                    <div className="flex items-start gap-2.5">
+                      <div className={`w-6 h-6 ${meta.bg} rounded-lg flex items-center justify-center flex-shrink-0`}>
+                        <Icon className={`w-3 h-3 ${meta.color}`}/>
+                      </div>
+                      <div className="flex-1 min-w-0">
+                        <div className="flex items-start justify-between gap-2">
+                          <p className="text-[11px] font-bold text-[#111827] leading-snug">{s.title}</p>
+                          <span className="text-[9px] text-[#9CA3AF] flex-shrink-0">{s.timeAgo}</span>
+                        </div>
+                        <p className="text-[10px] text-[#6B7280] mt-0.5 leading-relaxed">{s.body}</p>
+                      </div>
+                    </div>
+                    <div className="flex items-center gap-1.5 flex-wrap pl-8">
+                      {s.tags.slice(0, 2).map(t => (
+                        <span key={t} className="text-[8px] font-semibold text-[#9CA3AF] bg-white border border-[#E2E4EA] px-1.5 py-0.5 rounded-full">{t}</span>
+                      ))}
+                      <span className="ml-auto text-[9px] font-black text-emerald-600">{s.opportunityIncrease}</span>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          </section>
+
+          {/* ── Committee Members ── */}
+          <section>
+            <div className="flex items-center gap-2 mb-3">
+              <div className="w-6 h-6 bg-sky-50 rounded-lg flex items-center justify-center">
+                <Users2 className="w-3.5 h-3.5 text-sky-600"/>
+              </div>
+              <h3 className="text-xs font-black text-[#111827]">Committee Members</h3>
+              <span className="text-[9px] font-bold text-sky-600 bg-sky-50 border border-sky-200 px-1.5 py-0.5 rounded-full ml-auto">{ws.committeeMembers} members</span>
+            </div>
+            <div className="space-y-2">
+              {members.map((m, i) => (
+                <div key={i} className="flex items-center gap-3 bg-[#F5F6FA] border border-[#E2E4EA] rounded-xl p-3">
+                  <div className={`w-8 h-8 rounded-xl flex items-center justify-center flex-shrink-0 text-xs font-black ${AVATAR_COLORS[i % AVATAR_COLORS.length]}`}>
+                    {m.name.split(" ").map((n: string) => n[0]).join("").slice(0,2)}
+                  </div>
+                  <div className="flex-1 min-w-0">
+                    <div className="flex items-center gap-1.5">
+                      <p className="text-[11px] font-bold text-[#111827] truncate">{m.name}</p>
+                      {m.dm && <span className="text-[8px] font-black text-[#6B4EFF] bg-[#EEE9FF] px-1 py-0.5 rounded flex-shrink-0">DM</span>}
+                    </div>
+                    <p className="text-[9px] text-[#9CA3AF] truncate">{m.title}</p>
+                  </div>
+                  <div className="flex-shrink-0 text-right">
+                    <span className="text-[9px] font-bold text-[#6B7280] bg-white border border-[#E2E4EA] px-1.5 py-0.5 rounded-full">{m.role}</span>
+                    {m.dept && <p className="text-[9px] text-[#C4C9D4] mt-0.5">{m.dept}</p>}
+                  </div>
+                  {(m.email || m.linkedin) && (
+                    <div className="flex items-center gap-1 flex-shrink-0">
+                      {m.email && <button className="w-5 h-5 flex items-center justify-center text-[#C4C9D4] hover:text-[#6B4EFF]"><Mail className="w-3 h-3"/></button>}
+                      {m.linkedin && <button className="w-5 h-5 flex items-center justify-center text-[#C4C9D4] hover:text-sky-500"><Linkedin className="w-3 h-3"/></button>}
+                    </div>
+                  )}
+                </div>
+              ))}
+            </div>
+          </section>
+
+          {/* ── Initiatives ── */}
+          <section>
+            <div className="flex items-center gap-2 mb-3">
+              <div className="w-6 h-6 bg-amber-50 rounded-lg flex items-center justify-center">
+                <BookOpen className="w-3.5 h-3.5 text-amber-600"/>
+              </div>
+              <h3 className="text-xs font-black text-[#111827]">Related Initiatives</h3>
+              <span className="text-[9px] font-bold text-amber-600 bg-amber-50 border border-amber-200 px-1.5 py-0.5 rounded-full ml-auto">{ws.initiatives} active</span>
+            </div>
+            <div className="space-y-2.5">
+              {initiatives.map((init, i) => {
+                const im = INIT_STATUS[init.status as keyof typeof INIT_STATUS] ?? INIT_STATUS.Active;
+                return (
+                  <div key={i} className={`rounded-xl border p-3.5 ${im.bg} ${im.border}`}>
+                    <div className="flex items-start justify-between gap-2">
+                      <p className="text-[11px] font-bold text-[#111827] leading-snug">{init.title}</p>
+                      <div className="flex flex-col items-end gap-1 flex-shrink-0">
+                        <span className={`text-[8px] font-black px-1.5 py-0.5 rounded-full ${im.color} bg-white border ${im.border}`}>{init.status.toUpperCase()}</span>
+                        <span className="flex items-center gap-1 text-[9px] text-[#9CA3AF]">
+                          <CalendarDays className="w-2.5 h-2.5"/>{init.quarter}
+                        </span>
+                      </div>
+                    </div>
+                    <p className={`text-[10px] ${im.color} mt-1.5 leading-relaxed opacity-80`}>
+                      Aligned to {ws.tags[0] ?? "this"} whitespace — {ws.committeeMembers} stakeholders involved in governance.
+                    </p>
+                  </div>
+                );
+              })}
+            </div>
+          </section>
+
+          {/* ── Products ── */}
+          <section>
+            <div className="flex items-center gap-2 mb-3">
+              <div className="w-6 h-6 bg-emerald-50 rounded-lg flex items-center justify-center">
+                <Package className="w-3.5 h-3.5 text-emerald-600"/>
+              </div>
+              <h3 className="text-xs font-black text-[#111827]">Cisco Products</h3>
+              <span className="text-[9px] font-bold text-emerald-600 bg-emerald-50 border border-emerald-200 px-1.5 py-0.5 rounded-full ml-auto">{ws.products} SKU{ws.products !== 1 ? "s" : ""}</span>
+            </div>
+            <div className="space-y-2.5">
+              {products.map((p, i) => (
+                <div key={i} className="bg-[#F5F6FA] border border-[#E2E4EA] rounded-xl p-3.5">
+                  <div className="flex items-start justify-between gap-2 mb-1.5">
+                    <div className="flex items-center gap-2">
+                      <span className="text-[9px] font-bold text-sky-700 bg-sky-50 border border-sky-200 px-1.5 py-0.5 rounded">Cisco</span>
+                      <p className="text-[11px] font-black text-[#111827]">{p.name}</p>
+                    </div>
+                    <span className="text-[9px] font-bold text-[#9CA3AF] bg-white border border-[#E2E4EA] px-1.5 py-0.5 rounded flex-shrink-0">{p.value}</span>
+                  </div>
+                  <p className="text-[9px] text-[#9CA3AF] font-mono mb-1.5">SKU: {p.sku}</p>
+                  <p className="text-[10px] text-[#6B7280] leading-relaxed">{p.description}</p>
+                  <button className="mt-2.5 w-full text-[10px] font-bold text-[#6B4EFF] bg-[#EEE9FF] hover:bg-[#6B4EFF] hover:text-white py-1.5 rounded-lg transition-all">
+                    Add to Proposal
+                  </button>
+                </div>
+              ))}
+            </div>
+          </section>
+
+        </div>
+
+        {/* Footer actions */}
+        <div className="flex-shrink-0 p-4 border-t border-[#E2E4EA] flex gap-2.5">
+          <button className="flex-1 flex items-center justify-center gap-1.5 bg-[#6B4EFF] text-white text-xs font-bold py-2.5 rounded-xl hover:bg-[#5a3de8] shadow-md hover:shadow-[0_4px_14px_rgba(107,78,255,.4)] transition-all">
+            <Target className="w-3.5 h-3.5"/> Build Campaign
+          </button>
+          <button className="flex-1 flex items-center justify-center gap-1.5 border border-[#E2E4EA] text-[#374151] text-xs font-bold py-2.5 rounded-xl hover:border-[#6B4EFF]/40 transition-colors">
+            <TrendingUp className="w-3.5 h-3.5"/> Add to Deal Reg
+          </button>
+        </div>
+      </div>
+    </>
+  );
+}
+
 /* ─── Whitespace carousel card ─── */
-function WhitespaceCard({ ws }: { ws: Whitespace }) {
+function WhitespaceCard({ ws, onSelect }: { ws: Whitespace; onSelect: () => void }) {
   const sm = STATUS_META[ws.status];
   return (
-    <div className="flex-shrink-0 w-72 bg-white border border-[#E2E4EA] rounded-2xl p-4 hover:border-[#6B4EFF]/30 hover:shadow-md transition-all cursor-pointer">
+    <div onClick={onSelect} className="flex-shrink-0 w-72 bg-white border border-[#E2E4EA] rounded-2xl p-4 hover:border-[#6B4EFF]/40 hover:shadow-md transition-all cursor-pointer group">
       <div className="flex items-start justify-between gap-2 mb-2">
-        <p className="text-xs font-bold text-[#111827] leading-snug line-clamp-2">{ws.title}</p>
+        <p className="text-xs font-bold text-[#111827] leading-snug line-clamp-2 group-hover:text-[#6B4EFF] transition-colors">{ws.title}</p>
         <div className="flex gap-1 flex-shrink-0">
           <span className="text-[9px] font-bold px-1.5 py-0.5 rounded border text-emerald-700 bg-emerald-50 border-emerald-200">Whitespace</span>
           <span className={`text-[9px] font-bold px-1.5 py-0.5 rounded ${sm.bg} ${sm.text}`}>{ws.status}</span>
@@ -321,7 +654,7 @@ function OverviewTab({ account }: { account: AccountIntelligence }) {
 }
 
 /* ── Whitespaces ── */
-function WhitespacesTab({ account }: { account: AccountIntelligence }) {
+function WhitespacesTab({ account, onSelectWhitespace }: { account: AccountIntelligence; onSelectWhitespace: (ws: Whitespace) => void }) {
   const [filter, setFilter] = useState<"All" | "Act Now" | "Nurture" | "Monitor">("All");
   const filtered = filter === "All" ? account.whitespaces : account.whitespaces.filter(w => w.status === filter);
   return (
@@ -342,16 +675,17 @@ function WhitespacesTab({ account }: { account: AccountIntelligence }) {
         {filtered.map(ws => {
           const sm = STATUS_META[ws.status];
           return (
-            <div key={ws.id} className="bg-white border border-[#E2E4EA] rounded-2xl p-5 shadow-sm hover:border-[#6B4EFF]/30 hover:shadow-md transition-all">
+            <div key={ws.id} onClick={() => onSelectWhitespace(ws)}
+              className="bg-white border border-[#E2E4EA] rounded-2xl p-5 shadow-sm hover:border-[#6B4EFF]/40 hover:shadow-md transition-all cursor-pointer group">
               <div className="flex items-start gap-4">
-                <div className="w-10 h-10 bg-[#EEE9FF] rounded-xl flex items-center justify-center flex-shrink-0 mt-0.5">
-                  <Layers className="w-5 h-5 text-[#6B4EFF]"/>
+                <div className="w-10 h-10 bg-[#EEE9FF] rounded-xl flex items-center justify-center flex-shrink-0 mt-0.5 group-hover:bg-[#6B4EFF] transition-colors">
+                  <Layers className="w-5 h-5 text-[#6B4EFF] group-hover:text-white transition-colors"/>
                 </div>
                 <div className="flex-1 min-w-0">
                   <div className="flex items-start justify-between gap-3">
                     <div className="flex-1">
                       <div className="flex items-center gap-2 flex-wrap mb-1">
-                        <h3 className="text-sm font-bold text-[#111827]">{ws.title}</h3>
+                        <h3 className="text-sm font-bold text-[#111827] group-hover:text-[#6B4EFF] transition-colors">{ws.title}</h3>
                         <span className="text-[9px] font-bold px-2 py-0.5 rounded border text-emerald-700 bg-emerald-50 border-emerald-200">Whitespace</span>
                         <span className={`text-[9px] font-bold px-2 py-0.5 rounded ${sm.bg} ${sm.text}`}>{ws.status}</span>
                       </div>
@@ -362,9 +696,12 @@ function WhitespacesTab({ account }: { account: AccountIntelligence }) {
                         ))}
                       </div>
                     </div>
-                    <button className="flex items-center gap-1.5 bg-[#6B4EFF] text-white text-[11px] font-bold px-3 py-1.5 rounded-xl hover:bg-[#5a3de8] transition-all whitespace-nowrap flex-shrink-0">
-                      <Target className="w-3 h-3"/> Build Campaign
-                    </button>
+                    <div className="flex items-center gap-2 flex-shrink-0">
+                      <span className="text-[10px] text-[#9CA3AF] group-hover:text-[#6B4EFF] transition-colors font-semibold">View details →</span>
+                      <button onClick={e => { e.stopPropagation(); }} className="flex items-center gap-1.5 bg-[#6B4EFF] text-white text-[11px] font-bold px-3 py-1.5 rounded-xl hover:bg-[#5a3de8] transition-all whitespace-nowrap">
+                        <Target className="w-3 h-3"/> Build Campaign
+                      </button>
+                    </div>
                   </div>
                   <div className="flex items-center gap-5 mt-4 pt-3 border-t border-[#F5F6FA] text-[10px] text-[#9CA3AF] font-semibold">
                     <span className="flex items-center gap-1.5"><Zap className="w-3 h-3 text-[#6B4EFF]"/><strong className="text-[#374151]">{ws.activeSignals}</strong> Active Signals</span>
@@ -951,6 +1288,7 @@ export default function AccountIntelligencePage({ params }: { params?: { company
   const [activeTab, setActiveTab] = useState<Tab>("overview");
   const carouselRef = useRef<HTMLDivElement>(null);
   const [thumbs, setThumbs] = useState<"up" | "down" | null>(null);
+  const [selectedWhitespace, setSelectedWhitespace] = useState<Whitespace | null>(null);
 
   if (!account) return <NotFound name={companyName} onBack={() => navigate("/accounts")}/>;
 
@@ -1061,7 +1399,7 @@ export default function AccountIntelligencePage({ params }: { params?: { company
             </div>
           </div>
           <div ref={carouselRef} className="flex gap-3 overflow-x-auto pb-2" style={{ scrollbarWidth:"none", msOverflowStyle:"none" }}>
-            {account.whitespaces.map(ws => <WhitespaceCard key={ws.id} ws={ws}/>)}
+            {account.whitespaces.map(ws => <WhitespaceCard key={ws.id} ws={ws} onSelect={() => setSelectedWhitespace(ws)}/>)}
           </div>
         </div>
 
@@ -1087,7 +1425,7 @@ export default function AccountIntelligencePage({ params }: { params?: { company
           {/* Tab content */}
           <div className="p-5">
             {activeTab === "overview"    && <OverviewTab    account={account}/>}
-            {activeTab === "whitespaces" && <WhitespacesTab account={account}/>}
+            {activeTab === "whitespaces" && <WhitespacesTab account={account} onSelectWhitespace={setSelectedWhitespace}/>}
             {activeTab === "signals"     && <SignalsTab     account={account}/>}
             {activeTab === "orgchart"    && <OrgChartTab    account={account}/>}
             {activeTab === "network"     && <RelationshipNetworkTab account={account}/>}
@@ -1097,6 +1435,15 @@ export default function AccountIntelligencePage({ params }: { params?: { company
         </div>
 
       </div>
+
+      {/* ── Whitespace detail drawer ── */}
+      {selectedWhitespace && (
+        <WhitespaceDetailPanel
+          ws={selectedWhitespace}
+          account={account}
+          onClose={() => setSelectedWhitespace(null)}
+        />
+      )}
     </DashboardLayout>
   );
 }

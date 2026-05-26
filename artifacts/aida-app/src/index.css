@@ -207,6 +207,10 @@
   0%, 100% { box-shadow: 0 0 0 0 rgba(107,78,255,0); }
   50%       { box-shadow: 0 0 16px 4px rgba(107,78,255,0.18); }
 }
+@keyframes slideInRight {
+  from { transform: translateX(100%); opacity: 0; }
+  to   { transform: translateX(0);    opacity: 1; }
+}
 
 .aida-float       { animation: aida-float 5s ease-in-out infinite; }
 .aida-float-slow  { animation: aida-float-slow 8s ease-in-out infinite; }
