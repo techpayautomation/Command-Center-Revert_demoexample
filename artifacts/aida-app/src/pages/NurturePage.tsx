@@ -161,6 +161,208 @@ const EMAIL_TEMPLATES = [
   { name:"Last Chance",                subject:"One last thought on [Company]'s infrastructure costs"       },
 ];
 
+/* ─────────────── Brief-driven generation helpers ──────────────── */
+function parseBriefContext(brief: string, campaignName: string) {
+  const text = brief + " " + campaignName;
+  const isSDWAN    = /sd-wan|wan|mpls|branch network/i.test(text);
+  const isSecurity = /security|xdr|firewall|sase|zero.trust|threat|compliance/i.test(text);
+  const isCloud    = /cloud|migration|saas|azure|aws/i.test(text);
+  const isCollab   = /webex|collaboration|uc\b|ucaas|meeting/i.test(text);
+  const isObs      = /appdynamics|observability|monitoring|apm/i.test(text);
+  const is5G       = /5g|private 5g|edge compute/i.test(text);
+  const isHCI      = /hyperflex|hci|data centre|datacenter/i.test(text);
+
+  const product = isSDWAN ? "Cisco SD-WAN" : isSecurity ? "Cisco XDR & Secure Firewall" : isCloud ? "Cisco Cloud Networking" : isCollab ? "Cisco Webex" : isObs ? "Cisco AppDynamics" : is5G ? "Cisco Private 5G" : isHCI ? "Cisco HyperFlex HCI" : "Cisco";
+  const productShort = isSDWAN ? "SD-WAN" : isSecurity ? "XDR" : isCloud ? "Cloud" : isCollab ? "Webex" : isObs ? "AppDynamics" : is5G ? "Private 5G" : isHCI ? "HyperFlex" : "Cisco";
+  const pain = isSDWAN ? "rising MPLS costs and WAN complexity" : isSecurity ? "fragmented security tools and compliance gaps" : isCloud ? "cloud migration complexity and shadow IT" : isCollab ? "communication silos and collaboration costs" : isObs ? "application performance blind spots" : is5G ? "connectivity gaps across distributed sites" : isHCI ? "data centre capacity constraints" : "network and infrastructure complexity";
+  const benefit = isSDWAN ? "reduce WAN costs by 35–45%" : isSecurity ? "unify threat detection and response across the estate" : isCloud ? "accelerate cloud adoption at scale" : isCollab ? "consolidate communications enterprise-wide" : isObs ? "gain full-stack application visibility" : is5G ? "enable private 5G across all sites" : isHCI ? "expand data centre capacity without capex spikes" : "modernise your infrastructure";
+  const audience = /ciso|security director/i.test(text) ? "CISO" : /cio\b/i.test(text) ? "CIO" : /cto\b/i.test(text) ? "CTO" : /procurement/i.test(text) ? "Procurement Lead" : "IT leadership";
+  const peer = /bank|financial|nedbank|absa|standard/i.test(text) ? "a leading African bank" : /telco|telec|mtn|vodacom|safar/i.test(text) ? "a top African telco" : /mining|energy|bhp/i.test(text) ? "a major mining enterprise" : /health/i.test(text) ? "a leading healthcare group" : "a Fortune 500 peer";
+  const briefSnippet = brief.slice(0, 120).replace(/\n/g, " ").trim();
+  return { product, productShort, pain, benefit, audience, peer, briefSnippet };
+}
+
+function buildSequenceFromBrief(cfg: { name: string; numEmails: number; freqDays: number; brief: string }) {
+  const ctx = parseBriefContext(cfg.brief, cfg.name);
+  const ALL_STEPS = [
+    { name:"Introduction & Value Prop",  subject:`${ctx.productShort} for [Company] — a personal note from Reddington` },
+    { name:"Customer Success Story",     subject:`How ${ctx.peer} ${ctx.benefit} — the Reddington playbook` },
+    { name:"Personalised ROI Estimate",  subject:`Your custom ROI model: [Company] + ${ctx.product}` },
+    { name:"Live Demo Invitation",       subject:`Reserve your spot: ${ctx.product} live demo (30 min, no slides)` },
+    { name:"Executive Escalation",       subject:`A personal note from our CEO — for [Company]'s ${ctx.audience}` },
+    { name:"Follow-up & Resources",      subject:`Resources tailored for [Company]'s ${ctx.productShort} journey` },
+    { name:"Re-engagement Nudge",        subject:`Still thinking about [Company]'s ${ctx.productShort} opportunity?` },
+    { name:"Case Study Deep Dive",       subject:`Full study: how we solved ${ctx.pain} for ${ctx.peer}` },
+    { name:"Decision Support",           subject:`Making the business case for ${ctx.product} at [Company]` },
+    { name:"Last Chance",                subject:`One final thought on [Company]'s ${ctx.productShort} roadmap` },
+  ];
+  return Array.from({ length: cfg.numEmails }, (_, i) => {
+    const step = ALL_STEPS[i] ?? { name:`Follow-up ${i + 1}`, subject:`Checking in — ${ctx.product} for [Company]` };
+    return { id: i + 1, name: step.name, subject: step.subject, preview: step.subject, day: 1 + i * cfg.freqDays };
+  });
+}
+
+function buildBodyFromBrief(emailName: string, emailIndex: number, brief: string, campaignName: string): string {
+  const ctx = parseBriefContext(brief, campaignName);
+  const BODIES: Record<string, string> = {
+    "Introduction & Value Prop":
+`Hi [First Name],
+
+As [Company]'s ${ctx.audience}, you're likely dealing with ${ctx.pain}.
+
+Reddington has partnered with Cisco to help enterprise organisations ${ctx.benefit} — at scale, with dedicated local support across Africa and APAC.
+
+I'd love to show you what we've delivered for similar organisations in your sector. Would 15 minutes this week work?
+
+Best regards,
+Michael Chen
+Enterprise Solutions, Reddington`,
+
+    "Customer Success Story":
+`Hi [First Name],
+
+I wanted to share a case study that might resonate with [Company].
+
+${ctx.peer} faced the same challenge — ${ctx.pain}. Working with Reddington + ${ctx.product}, they:
+
+• Achieved ${ctx.benefit} within 12 months
+• Reduced operational overhead by 30%
+• Improved uptime to 99.97%
+
+I've prepared a similar analysis for [Company]. Shall I send it through?
+
+Best,
+Michael Chen`,
+
+    "Personalised ROI Estimate":
+`Hi [First Name],
+
+Based on publicly available data about [Company], our solutions team has built a preliminary ROI model for a ${ctx.product} deployment.
+
+Projected outcomes for [Company]:
+• ${ctx.benefit.charAt(0).toUpperCase() + ctx.benefit.slice(1)}
+• Deployment timeline: 90–120 days
+• Break-even: Month 12–16
+
+I'd love to walk you through the assumptions. Are you free for a 20-minute call this week?
+
+Best,
+Michael Chen`,
+
+    "Live Demo Invitation":
+`Hi [First Name],
+
+I'd like to personally invite you to an exclusive ${ctx.product} demonstration — tailored for enterprise environments like [Company]'s.
+
+What you'll see:
+• Live environment — no slides, no demos-ware
+• ${ctx.productShort} in action across a production-like network
+• Q&A with our certified ${ctx.productShort} architects
+
+30 minutes. Your team only.
+
+Reserve your spot: [BOOKING LINK]
+
+Best,
+Michael Chen`,
+
+    "Executive Escalation":
+`Hi [First Name],
+
+I asked our CEO, Sarah Reddington, to reach out directly — because [Company] matters to us.
+
+We've built a dedicated ${ctx.productShort} practice for organisations dealing with ${ctx.pain}. The outcomes our clients are achieving — ${ctx.benefit}, faster deployment — are genuinely transformational.
+
+Sarah would love to connect, even briefly. Would a 15-minute call with her team make sense?
+
+Warm regards,
+Michael Chen
+On behalf of Sarah Reddington, CEO`,
+
+    "Follow-up & Resources":
+`Hi [First Name],
+
+I wanted to follow up and share a few resources curated for [Company]'s situation:
+
+• ${ctx.product} Buyer's Guide (2026 edition)
+• ${ctx.peer} Case Study — full PDF
+• ROI Calculator — pre-loaded with [Company]'s profile
+
+Happy to walk you through any of them on a quick call.
+
+Best,
+Michael Chen`,
+
+    "Re-engagement Nudge":
+`Hi [First Name],
+
+I know how busy things get. I just wanted to check in — has [Company]'s ${ctx.pain} situation moved up the priority list this quarter?
+
+We've had a few new wins in your sector recently. Happy to share if the timing is better now.
+
+No pressure — just want to make sure you have what you need.
+
+Best,
+Michael Chen`,
+
+    "Case Study Deep Dive":
+`Hi [First Name],
+
+Here's the full case study I mentioned — how ${ctx.peer} used ${ctx.product} to address ${ctx.pain}.
+
+Key takeaways:
+• The business case they made to their board
+• The phased deployment approach Reddington ran
+• Measurable outcomes at 6, 12, and 18 months
+
+Reply and I'll send it through directly.
+
+Best,
+Michael Chen`,
+
+    "Decision Support":
+`Hi [First Name],
+
+If ${ctx.product} is on [Company]'s roadmap, I'd love to help you build the internal business case.
+
+I can provide:
+• A vendor comparison one-pager
+• A board-ready ROI summary
+• Reference contacts at similar organisations who've done this already
+
+All ready to go — would any of these be useful?
+
+Best,
+Michael Chen`,
+
+    "Last Chance":
+`Hi [First Name],
+
+I'll keep this brief — I don't want to keep cluttering your inbox.
+
+If the timing for ${ctx.product} at [Company] isn't right today, I completely understand. I'll step back.
+
+But if ${ctx.pain} is still on your radar, I'd love one final conversation before I close out this outreach.
+
+Either way — thank you for your time.
+
+Michael Chen
+Reddington`,
+  };
+
+  const body = BODIES[emailName];
+  if (body) return body;
+  // Fallback for extra/custom email steps
+  return `Hi [First Name],
+
+Following up on our ${ctx.product} conversation for [Company].
+
+${ctx.briefSnippet ? `Re: ${campaignName} — ${ctx.briefSnippet}...\n\n` : ""}I believe we can help [Company] ${ctx.benefit}. Would love to find 15 minutes.
+
+Best,
+Michael Chen`;
+}
+
 const FREQ_OPTIONS = [
   { value:1,  label:"Daily"        },
   { value:3,  label:"Every 3 days" },
@@ -739,7 +941,9 @@ export default function NurturePage() {
   const generateBody = (emailId:number) => {
     patchDraft(emailId,{generating:true,generated:false,expanded:true});
     setTimeout(()=>{
-      const body = GENERATED_BODIES[emailId] ?? `Hi [First Name],\n\nI wanted to follow up regarding [Company]'s infrastructure needs.\n\nWould love to connect.\n\nBest,\nMichael Chen`;
+      const email = allBaseEmails.find(e => e.id === emailId);
+      const emailIndex = allBaseEmails.findIndex(e => e.id === emailId);
+      const body = buildBodyFromBrief(email?.name ?? "", emailIndex, campaignBrief, campaignName);
       patchDraft(emailId,{generating:false,generated:true,body});
     }, 1800);
   };
@@ -827,10 +1031,7 @@ export default function NurturePage() {
   };
 
   const createNewCampaign=(cfg:{name:string;numEmails:number;startDate:string;freqDays:number;brief:string})=>{
-    const seq = Array.from({length:cfg.numEmails},(_,i)=>{
-      const tpl = EMAIL_TEMPLATES[i] ?? EMAIL_TEMPLATES[EMAIL_TEMPLATES.length-1];
-      return { id:i+1, name:tpl.name, subject:tpl.subject, preview:tpl.subject, day:1+i*cfg.freqDays };
-    });
+    const seq = buildSequenceFromBrief(cfg);
     setCustomSequence(seq);
     setCampaignName(cfg.name);
     setCampaignBrief(cfg.brief);
