@@ -98,7 +98,7 @@ export default function DashboardLayout({ children, title }: { children: React.R
 
   /* ── Section active checks ── */
   const isPlanActive = location === "/plan" || location.startsWith("/plan/") || location === "/brands";
-  const isBuildActive = location === "/nurture" || location === "/assets";
+  const isBuildActive = location === "/nurture" || location === "/assets" || location === "/calls" || location === "/accounts";
   const isMeasureActive = location === "/dashboard" || location === "/deals";
 
   /* ── Plan → Brands extra slot ── */
@@ -180,8 +180,10 @@ export default function DashboardLayout({ children, title }: { children: React.R
               isActive={isBuildActive}
               location={location}
               subItems={[
-                { href: "/nurture", icon: Mail,  label: "Nurture" },
-                { href: "/assets",  icon: Image, label: "Assets"  },
+                { href: "/nurture",   icon: Mail,     label: "Nurture"               },
+                { href: "/assets",    icon: Image,    label: "Assets"                },
+                { href: "/calls",     icon: Phone,    label: "AI Calls"              },
+                { href: "/accounts",  icon: Building2, label: "Enterprise Accounts"  },
               ]}
             />
 
@@ -199,8 +201,6 @@ export default function DashboardLayout({ children, title }: { children: React.R
 
             <div className="my-2 border-t border-[#F0F1F5]" />
 
-            <div className="relative">{navItem("/calls",    Phone,    "AI Calls")}</div>
-            <div className="relative">{navItem("/accounts", Building2,"Enterprise Accounts")}</div>
             <div className="relative">{navItem("/history",  Clock,    "History")}</div>
             <div className="relative">{navItem("/analytics",BarChart3,"Analytics")}</div>
             <div className="relative">{navItem("/activity", Activity, "Activity")}</div>
