@@ -55,12 +55,12 @@ const OEM_COLORS: Record<string, string> = {
   Cisco: "text-sky-600 bg-sky-50 border-sky-200",
   AWS:   "text-amber-600 bg-amber-50 border-amber-200",
   HPE:   "text-emerald-600 bg-emerald-50 border-emerald-200",
-  Direct:"text-violet-600 bg-violet-50 border-violet-200",
+  Direct:"text-emerald-700 bg-emerald-50 border-emerald-200",
 };
 const STATUS_COLORS: Record<string, string> = {
   New:       "text-slate-600 bg-slate-50 border-slate-200",
   Contacted: "text-blue-600 bg-blue-50 border-blue-200",
-  Qualified: "text-violet-600 bg-violet-50 border-violet-200",
+  Qualified: "text-emerald-700 bg-emerald-50 border-emerald-200",
   Proposal:  "text-emerald-600 bg-emerald-50 border-emerald-200",
 };
 
@@ -79,7 +79,7 @@ function Waveform({ progress, playing }: { progress: number; playing: boolean })
         return (
           <div
             key={i}
-            className={`rounded-full transition-all duration-75 ${filled ? "bg-[#6B4EFF]" : "bg-[#E2E4EA]"} ${playing && filled ? "animate-pulse" : ""}`}
+            className={`rounded-full transition-all duration-75 ${filled ? "bg-[#1A7340]" : "bg-[#E2E4EA]"} ${playing && filled ? "animate-pulse" : ""}`}
             style={{ width: 2, height: `${h * 1.5}px` }}
           />
         );
@@ -122,7 +122,7 @@ function AudioPlayer({ deal }: { deal: Deal }) {
     <div className="mt-2.5">
       <button
         onClick={() => setExpanded(v => !v)}
-        className="flex items-center gap-2 text-[11px] font-semibold text-[#6B4EFF] hover:underline"
+        className="flex items-center gap-2 text-[11px] font-semibold text-[#1A7340] hover:underline"
       >
         <Mic className="w-3.5 h-3.5" />
         AI Sales Call Recording — {deal.duration}
@@ -130,12 +130,12 @@ function AudioPlayer({ deal }: { deal: Deal }) {
       </button>
 
       {expanded && (
-        <div className="mt-2 bg-[#F8F7FF] border border-[#6B4EFF]/20 rounded-xl p-3 space-y-2">
+        <div className="mt-2 bg-[#F8F7FF] border border-[#1A7340]/20 rounded-xl p-3 space-y-2">
           {/* Player */}
           <div className="flex items-center gap-3">
             <button
               onClick={() => setPlaying(v => !v)}
-              className="w-8 h-8 rounded-full bg-[#6B4EFF] flex items-center justify-center flex-shrink-0 hover:bg-[#5a3de8] transition-colors"
+              className="w-8 h-8 rounded-full bg-[#1A7340] flex items-center justify-center flex-shrink-0 hover:bg-[#155E35] transition-colors"
             >
               {playing
                 ? <Pause className="w-3.5 h-3.5 text-white" />
@@ -151,7 +151,7 @@ function AudioPlayer({ deal }: { deal: Deal }) {
           </div>
           {/* AI Summary */}
           <div className="text-[11px] text-[#374151] leading-relaxed bg-white rounded-lg px-3 py-2 border border-[#E2E4EA]">
-            <span className="font-bold text-[#6B4EFF]">AI Summary: </span>{deal.aiSummary}
+            <span className="font-bold text-[#1A7340]">AI Summary: </span>{deal.aiSummary}
           </div>
         </div>
       )}
@@ -245,15 +245,15 @@ export default function DealsPage() {
   const SelectBox = ({ id }: { id: string }) => (
     <button onClick={(e) => { e.stopPropagation(); toggleSelect(id); }} className="flex-shrink-0">
       {selected.has(id)
-        ? <CheckSquare className="w-4 h-4 text-[#6B4EFF]" />
-        : <Square className="w-4 h-4 text-[#C4C9D4] hover:text-[#6B4EFF]" />}
+        ? <CheckSquare className="w-4 h-4 text-[#1A7340]" />
+        : <Square className="w-4 h-4 text-[#C4C9D4] hover:text-[#1A7340]" />}
     </button>
   );
 
   const DealCard = ({ deal }: { deal: Deal }) => {
     const OEMIcon = OEM_ICONS[deal.oem];
     return (
-      <div className={`bg-white border rounded-2xl p-4 transition-all ${selected.has(deal.id) ? "border-[#6B4EFF] shadow-md" : "border-[#E2E4EA] hover:border-[#6B4EFF]/40"}`}>
+      <div className={`bg-white border rounded-2xl p-4 transition-all ${selected.has(deal.id) ? "border-[#1A7340] shadow-md" : "border-[#E2E4EA] hover:border-[#1A7340]/40"}`}>
         <div className="flex items-start gap-3">
           <SelectBox id={deal.id} />
           <div className="flex-1 min-w-0">
@@ -302,7 +302,7 @@ export default function DealsPage() {
           {deals.length > 0 && (
             <button
               onClick={() => toggleAll(ids)}
-              className="text-[11px] font-semibold text-[#6B4EFF] hover:underline"
+              className="text-[11px] font-semibold text-[#1A7340] hover:underline"
             >
               {ids.every(id => selected.has(id)) ? "Deselect all" : "Select all"}
             </button>
@@ -327,7 +327,7 @@ export default function DealsPage() {
       <select
         value={value}
         onChange={e => onChange(e.target.value)}
-        className="appearance-none bg-white border border-[#E2E4EA] text-xs font-semibold text-[#374151] px-3 py-2 pr-7 rounded-xl hover:border-[#6B4EFF]/40 focus:outline-none focus:border-[#6B4EFF]/60 transition-all cursor-pointer"
+        className="appearance-none bg-white border border-[#E2E4EA] text-xs font-semibold text-[#374151] px-3 py-2 pr-7 rounded-xl hover:border-[#1A7340]/40 focus:outline-none focus:border-[#1A7340]/60 transition-all cursor-pointer"
       >
         {options.map(o => <option key={o}>{o === "All" ? `${label}: All` : o}</option>)}
       </select>
@@ -348,7 +348,7 @@ export default function DealsPage() {
           {/* KPI strip */}
           <div className="flex items-center gap-4">
             {[
-              { label: "Total Pipeline",  value: fmt(totalPipeline), color: "text-[#6B4EFF]" },
+              { label: "Total Pipeline",  value: fmt(totalPipeline), color: "text-[#1A7340]" },
               { label: "Registered",      value: fmt(regPipeline),   color: "text-emerald-600" },
               { label: "Registered Deals",value: String(DEALS.filter(isRegistered).length), color: "text-emerald-600" },
               { label: "Prospects",       value: String(DEALS.filter(d=>!isRegistered(d)).length), color: "text-amber-600" },
@@ -369,7 +369,7 @@ export default function DealsPage() {
               value={search}
               onChange={e => setSearch(e.target.value)}
               placeholder="Search company or contact..."
-              className="w-full pl-8 pr-3 py-2 bg-white border border-[#E2E4EA] rounded-xl text-xs text-[#374151] focus:outline-none focus:border-[#6B4EFF]/60 placeholder-[#C4C9D4]"
+              className="w-full pl-8 pr-3 py-2 bg-white border border-[#E2E4EA] rounded-xl text-xs text-[#374151] focus:outline-none focus:border-[#1A7340]/60 placeholder-[#C4C9D4]"
             />
           </div>
           <div className="flex items-center gap-2 flex-wrap">
@@ -383,7 +383,7 @@ export default function DealsPage() {
           {selected.size > 0 && (
             <button
               onClick={sendForNurturing}
-              className="flex items-center gap-2 bg-[#6B4EFF] text-white text-xs font-bold px-4 py-2 rounded-xl hover:bg-[#5a3de8] transition-all shadow-md hover:shadow-[0_4px_14px_rgba(107,78,255,.4)] ml-auto"
+              className="flex items-center gap-2 bg-[#1A7340] text-white text-xs font-bold px-4 py-2 rounded-xl hover:bg-[#155E35] transition-all shadow-md hover:shadow-[0_4px_14px_rgba(26,115,64,.4)] ml-auto"
             >
               <Send className="w-3.5 h-3.5" />
               Send {selected.size} for Nurturing

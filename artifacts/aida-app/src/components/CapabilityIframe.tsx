@@ -94,7 +94,7 @@ export default function CapabilityIframe({
         <div className="flex items-center gap-3 min-w-0">
           <button
             onClick={onBack}
-            className="flex items-center gap-1.5 text-xs font-semibold text-[#6B7280] hover:text-[#6B4EFF] bg-[#F5F6FA] hover:bg-[#EEE9FF] px-3 py-1.5 rounded-lg transition-all flex-shrink-0"
+            className="flex items-center gap-1.5 text-xs font-semibold text-[#6B7280] hover:text-[#1A7340] bg-[#F5F6FA] hover:bg-[#E8F5EE] px-3 py-1.5 rounded-lg transition-all flex-shrink-0"
           >
             <ArrowLeft className="w-3.5 h-3.5" />
             Back
@@ -114,7 +114,7 @@ export default function CapabilityIframe({
             <span className="text-[#E2E4EA] text-xs hidden sm:block">/</span>
             <span className="text-xs font-semibold text-[#374151] truncate">{projectName}</span>
             <span className="text-[#E2E4EA] text-xs">/</span>
-            <span className="text-xs font-bold text-[#6B4EFF] flex items-center gap-1 flex-shrink-0">
+            <span className="text-xs font-bold text-[#1A7340] flex items-center gap-1 flex-shrink-0">
               {capability.emoji && <span>{capability.emoji}</span>}
               <span className="truncate">{capability.title} Workspace</span>
             </span>
@@ -133,7 +133,7 @@ export default function CapabilityIframe({
               href={url}
               target="_blank"
               rel="noreferrer"
-              className="flex items-center gap-1 text-xs text-[#9CA3AF] hover:text-[#6B4EFF] transition-colors"
+              className="flex items-center gap-1 text-xs text-[#9CA3AF] hover:text-[#1A7340] transition-colors"
               title="Open in new tab"
             >
               <ExternalLink className="w-3.5 h-3.5" />
@@ -178,7 +178,7 @@ export default function CapabilityIframe({
             target="_blank"
             rel="noreferrer"
             onClick={() => mergeAndSave(projectId, { iframeURL: url })}
-            className="inline-flex items-center gap-2.5 bg-[#6B4EFF] text-white text-sm font-bold px-8 py-3.5 rounded-2xl shadow-lg hover:bg-[#5a3de8] hover:shadow-[0_8px_24px_rgba(107,78,255,.4)] transition-all active:scale-[.98]"
+            className="inline-flex items-center gap-2.5 bg-[#1A7340] text-white text-sm font-bold px-8 py-3.5 rounded-2xl shadow-lg hover:bg-[#155E35] hover:shadow-[0_8px_24px_rgba(26,115,64,.4)] transition-all active:scale-[.98]"
           >
             Launch {capability.title} Workspace
             <ArrowUpRight className="w-4 h-4" />
@@ -194,7 +194,7 @@ export default function CapabilityIframe({
           {!loaded && (
             <div className="flex-shrink-0 h-0.5 bg-[#F5F6FA] overflow-hidden">
               <div
-                className="h-full bg-[#6B4EFF] rounded-full"
+                className="h-full bg-[#1A7340] rounded-full"
                 style={{ width: "40%", animation: "aida-progress 1.4s ease-in-out infinite" }}
               />
             </div>
@@ -203,7 +203,7 @@ export default function CapabilityIframe({
           {/* Loading overlay */}
           {!loaded && (
             <div className="absolute inset-0 top-[53px] flex flex-col items-center justify-center gap-4 bg-white z-10 pointer-events-none">
-              <div className="w-10 h-10 rounded-full border-[3px] border-[#EEE9FF] border-t-[#6B4EFF] animate-spin" />
+              <div className="w-10 h-10 rounded-full border-[3px] border-[#E8F5EE] border-t-[#1A7340] animate-spin" />
               <p className="text-sm font-medium text-[#6B7280]">Opening Campaign Workspace...</p>
             </div>
           )}

@@ -118,8 +118,8 @@ export default function CampaignBuilder({ projectId }: Props) {
       <div className="flex-1 overflow-y-auto px-4 py-4 space-y-4">
         {displayedMsgs.length === 0 && !generating && (
           <div className="flex flex-col items-center justify-center h-full py-16 text-center">
-            <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-[#EEE9FF] to-[#F5F6FA] flex items-center justify-center mb-4">
-              <Sparkles className="w-7 h-7 text-[#6B4EFF]" />
+            <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-[#E8F5EE] to-[#F5F6FA] flex items-center justify-center mb-4">
+              <Sparkles className="w-7 h-7 text-[#1A7340]" />
             </div>
             <h3 className="text-sm font-bold text-[#111827] mb-1">Campaign Builder</h3>
             <p className="text-xs text-[#6B7280] max-w-xs leading-relaxed">
@@ -130,7 +130,7 @@ export default function CampaignBuilder({ projectId }: Props) {
                 <button
                   key={s}
                   onClick={() => { setInput(s); }}
-                  className="text-xs font-medium text-[#6B4EFF] border border-[#6B4EFF]/20 bg-[#EEE9FF]/60 px-3 py-1.5 rounded-full hover:bg-[#EEE9FF] transition-colors"
+                  className="text-xs font-medium text-[#1A7340] border border-[#1A7340]/20 bg-[#E8F5EE]/60 px-3 py-1.5 rounded-full hover:bg-[#E8F5EE] transition-colors"
                 >
                   {s}
                 </button>
@@ -145,14 +145,14 @@ export default function CampaignBuilder({ projectId }: Props) {
 
         {generating && (
           <div className="flex items-start gap-3">
-            <div className="w-8 h-8 rounded-xl bg-gradient-to-br from-[#6B4EFF] to-[#9B7DFF] flex items-center justify-center flex-shrink-0">
+            <div className="w-8 h-8 rounded-xl bg-gradient-to-br from-[#1A7340] to-[#9B7DFF] flex items-center justify-center flex-shrink-0">
               <Bot className="w-4 h-4 text-white" />
             </div>
             <div className="bg-white border border-[#E2E4EA] rounded-2xl rounded-tl-sm px-4 py-3 shadow-sm">
               <div className="flex items-center gap-2 text-xs text-[#6B7280]">
-                <span className="w-1.5 h-1.5 bg-[#6B4EFF] rounded-full animate-bounce" style={{ animationDelay: "0ms" }} />
-                <span className="w-1.5 h-1.5 bg-[#6B4EFF] rounded-full animate-bounce" style={{ animationDelay: "150ms" }} />
-                <span className="w-1.5 h-1.5 bg-[#6B4EFF] rounded-full animate-bounce" style={{ animationDelay: "300ms" }} />
+                <span className="w-1.5 h-1.5 bg-[#1A7340] rounded-full animate-bounce" style={{ animationDelay: "0ms" }} />
+                <span className="w-1.5 h-1.5 bg-[#1A7340] rounded-full animate-bounce" style={{ animationDelay: "150ms" }} />
+                <span className="w-1.5 h-1.5 bg-[#1A7340] rounded-full animate-bounce" style={{ animationDelay: "300ms" }} />
                 <span className="ml-1">AI is generating...</span>
               </div>
             </div>
@@ -165,7 +165,7 @@ export default function CampaignBuilder({ projectId }: Props) {
       {/* Input bar */}
       <div className="flex-shrink-0 border-t border-[#F5F6FA] px-4 py-3 bg-white">
         <div className="flex items-end gap-3">
-          <div className="flex-1 border border-[#E2E4EA] rounded-2xl px-4 py-3 focus-within:border-[#6B4EFF] focus-within:ring-1 focus-within:ring-[#6B4EFF]/20 transition-all bg-[#FAFAFA]">
+          <div className="flex-1 border border-[#E2E4EA] rounded-2xl px-4 py-3 focus-within:border-[#1A7340] focus-within:ring-1 focus-within:ring-[#1A7340]/20 transition-all bg-[#FAFAFA]">
             <textarea
               value={input}
               onChange={(e) => setInput(e.target.value)}
@@ -178,7 +178,7 @@ export default function CampaignBuilder({ projectId }: Props) {
           <button
             onClick={submit}
             disabled={!input.trim() || generating}
-            className="w-10 h-10 flex items-center justify-center bg-[#6B4EFF] text-white rounded-xl hover:bg-[#5a3de8] transition-all disabled:opacity-40 hover:shadow-[0_4px_14px_rgba(107,78,255,.4)] flex-shrink-0"
+            className="w-10 h-10 flex items-center justify-center bg-[#1A7340] text-white rounded-xl hover:bg-[#155E35] transition-all disabled:opacity-40 hover:shadow-[0_4px_14px_rgba(26,115,64,.4)] flex-shrink-0"
           >
             <Send className="w-4 h-4" />
           </button>
@@ -199,7 +199,7 @@ function MessageBubble({ msg }: { msg: ChatMessage }) {
       <div className="flex justify-end">
         <div
           className="max-w-[75%] px-4 py-3 rounded-2xl rounded-tr-sm text-sm text-white"
-          style={{ background: "linear-gradient(135deg,#6B4EFF,#9B7DFF)" }}
+          style={{ background: "linear-gradient(135deg,#1A7340,#9B7DFF)" }}
         >
           {msg.content}
           <div className="text-[10px] text-white/60 mt-1 text-right">{msg.timestamp}</div>
@@ -210,7 +210,7 @@ function MessageBubble({ msg }: { msg: ChatMessage }) {
 
   return (
     <div className="flex items-start gap-3">
-      <div className="w-8 h-8 rounded-xl bg-gradient-to-br from-[#6B4EFF] to-[#9B7DFF] flex items-center justify-center flex-shrink-0 mt-0.5">
+      <div className="w-8 h-8 rounded-xl bg-gradient-to-br from-[#1A7340] to-[#9B7DFF] flex items-center justify-center flex-shrink-0 mt-0.5">
         <Bot className="w-4 h-4 text-white" />
       </div>
       <div className="max-w-[80%] space-y-2">
@@ -229,7 +229,7 @@ function MessageBubble({ msg }: { msg: ChatMessage }) {
             />
             <div className="px-4 py-2.5 flex items-center justify-between">
               <div className="flex items-center gap-2">
-                <ImageIcon className="w-3.5 h-3.5 text-[#6B4EFF]" />
+                <ImageIcon className="w-3.5 h-3.5 text-[#1A7340]" />
                 <span className="text-xs font-semibold text-[#374151] truncate max-w-[200px]">{msg.assetName}</span>
               </div>
               <a
@@ -237,7 +237,7 @@ function MessageBubble({ msg }: { msg: ChatMessage }) {
                 download
                 target="_blank"
                 rel="noreferrer"
-                className="flex items-center gap-1 text-xs font-semibold text-[#6B4EFF] hover:underline"
+                className="flex items-center gap-1 text-xs font-semibold text-[#1A7340] hover:underline"
               >
                 <Download className="w-3 h-3" />
                 Download

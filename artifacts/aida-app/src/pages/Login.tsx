@@ -16,7 +16,7 @@ export default function Login() {
             <input
               type="email"
               placeholder="you@company.com"
-              className="w-full border border-[#E2E4EA] rounded-lg px-3 py-2.5 text-sm text-[#111827] placeholder:text-[#9CA3AF] outline-none focus:border-[#6B4EFF] focus:ring-1 focus:ring-[#6B4EFF] transition-colors"
+              className="w-full border border-[#E2E4EA] rounded-lg px-3 py-2.5 text-sm text-[#111827] placeholder:text-[#9CA3AF] outline-none focus:border-[#1A7340] focus:ring-1 focus:ring-[#1A7340] transition-colors"
               data-testid="input-email"
             />
           </div>
@@ -25,13 +25,13 @@ export default function Login() {
             <input
               type="password"
               placeholder="••••••••"
-              className="w-full border border-[#E2E4EA] rounded-lg px-3 py-2.5 text-sm text-[#111827] placeholder:text-[#9CA3AF] outline-none focus:border-[#6B4EFF] focus:ring-1 focus:ring-[#6B4EFF] transition-colors"
+              className="w-full border border-[#E2E4EA] rounded-lg px-3 py-2.5 text-sm text-[#111827] placeholder:text-[#9CA3AF] outline-none focus:border-[#1A7340] focus:ring-1 focus:ring-[#1A7340] transition-colors"
               data-testid="input-password"
             />
           </div>
           <Link
             href="/dashboard"
-            className="block w-full bg-[#6B4EFF] text-white text-sm font-semibold py-2.5 rounded-lg text-center hover:bg-[#5a3de8] transition-colors mt-2"
+            className="block w-full bg-[#1A7340] text-white text-sm font-semibold py-2.5 rounded-lg text-center hover:bg-[#155E35] transition-colors mt-2"
             data-testid="button-login"
           >
             Log In
@@ -39,7 +39,7 @@ export default function Login() {
         </form>
         <p className="text-center text-sm text-[#6B7280] mt-6">
           Don't have an account?{" "}
-          <Link href="/signup" className="text-[#6B4EFF] font-semibold hover:underline">
+          <Link href="/signup" className="text-[#1A7340] font-semibold hover:underline">
             Get started free
           </Link>
         </p>

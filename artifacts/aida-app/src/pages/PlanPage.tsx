@@ -23,7 +23,7 @@ interface CalEvent {
 const TYPE_CONFIG: Record<EventType, { label: string; color: string; bg: string; border: string; icon: React.FC<{ className?: string }> }> = {
   festival:    { label: "Festival",    color: "text-amber-700",   bg: "bg-amber-50",   border: "border-amber-200",  icon: Globe     },
   email:       { label: "Email",       color: "text-sky-700",     bg: "bg-sky-50",     border: "border-sky-200",    icon: Mail      },
-  campaign:    { label: "Campaign",    color: "text-violet-700",  bg: "bg-violet-50",  border: "border-violet-200", icon: Megaphone },
+  campaign:    { label: "Campaign",    color: "text-emerald-700",  bg: "bg-emerald-50",  border: "border-violet-200", icon: Megaphone },
   birthday:    { label: "Birthday",    color: "text-rose-700",    bg: "bg-rose-50",    border: "border-rose-200",   icon: Cake      },
   anniversary: { label: "Anniversary", color: "text-emerald-700", bg: "bg-emerald-50", border: "border-emerald-200", icon: Heart    },
 };
@@ -31,7 +31,7 @@ const TYPE_CONFIG: Record<EventType, { label: string; color: string; bg: string;
 const DOT_COLOR: Record<EventType, string> = {
   festival:    "bg-amber-400",
   email:       "bg-sky-400",
-  campaign:    "bg-violet-500",
+  campaign:    "bg-emerald-600",
   birthday:    "bg-rose-400",
   anniversary: "bg-emerald-400",
 };
@@ -154,7 +154,7 @@ function DayPanel({ date, events, onClose, onAdd }: { date: string; events: CalE
           <p className="text-xs font-bold text-[#111827]">
             {DAYS[d.getDay()]}, {MONTHS[d.getMonth()]} {d.getDate()}
           </p>
-          {date === today && <span className="text-[10px] font-bold text-[#6B4EFF]">Today</span>}
+          {date === today && <span className="text-[10px] font-bold text-[#1A7340]">Today</span>}
         </div>
         <button onClick={onClose}><X className="w-4 h-4 text-[#9CA3AF] hover:text-[#374151]" /></button>
       </div>
@@ -192,7 +192,7 @@ function DayPanel({ date, events, onClose, onAdd }: { date: string; events: CalE
       </div>
       <div className="px-3 py-3 border-t border-[#E2E4EA]">
         <button onClick={onAdd}
-          className="w-full flex items-center justify-center gap-1.5 text-xs font-bold py-2.5 bg-[#6B4EFF] text-white rounded-xl hover:bg-[#5a3de8] transition-colors">
+          className="w-full flex items-center justify-center gap-1.5 text-xs font-bold py-2.5 bg-[#1A7340] text-white rounded-xl hover:bg-[#155E35] transition-colors">
           <Plus className="w-3.5 h-3.5" /> Add Event
         </button>
       </div>
@@ -250,7 +250,7 @@ function MonthView({ year, month, events, selectedDate, onSelectDate }: {
             >
               <div className="flex items-center justify-between mb-0.5">
                 <span className={`text-[11px] font-bold w-6 h-6 flex items-center justify-center rounded-full flex-shrink-0
-                  ${isToday ? "bg-[#6B4EFF] text-white" : isSel ? "text-[#6B4EFF]" : isWeekend ? "text-[#C4C9D4]" : "text-[#374151]"}`}>
+                  ${isToday ? "bg-[#1A7340] text-white" : isSel ? "text-[#1A7340]" : isWeekend ? "text-[#C4C9D4]" : "text-[#374151]"}`}>
                   {date.getDate()}
                 </span>
                 {dayEvents.length > 0 && (
@@ -305,7 +305,7 @@ function WeekView({ weekStart, events, selectedDate, onSelectDate }: {
               className={`py-3 text-center cursor-pointer transition-colors hover:bg-[#F9F8FF] ${isSel ? "bg-[#F5F1FF]" : ""}`}>
               <p className="text-[10px] font-bold text-[#9CA3AF] uppercase">{DAYS[d.getDay()]}</p>
               <p className={`text-lg font-black mt-0.5 w-9 h-9 mx-auto flex items-center justify-center rounded-full
-                ${isToday ? "bg-[#6B4EFF] text-white" : isSel ? "text-[#6B4EFF]" : "text-[#111827]"}`}>
+                ${isToday ? "bg-[#1A7340] text-white" : isSel ? "text-[#1A7340]" : "text-[#111827]"}`}>
                 {d.getDate()}
               </p>
             </div>
@@ -373,13 +373,13 @@ function UpcomingList({ events }: { events: CalEvent[] }) {
           <div key={date}>
             <div className="flex items-center gap-2 mb-2">
               <div className={`text-center flex-shrink-0 w-10 h-10 rounded-xl flex flex-col items-center justify-center
-                ${isToday ? "bg-[#6B4EFF] text-white" : "bg-white border border-[#E2E4EA] text-[#374151]"}`}>
+                ${isToday ? "bg-[#1A7340] text-white" : "bg-white border border-[#E2E4EA] text-[#374151]"}`}>
                 <p className="text-[9px] font-bold uppercase leading-none">{MONTHS[d.getMonth()].slice(0,3)}</p>
                 <p className="text-sm font-black leading-none">{d.getDate()}</p>
               </div>
               <div>
                 <p className="text-xs font-bold text-[#111827]">{DAYS[d.getDay()]}, {MONTHS[d.getMonth()]} {d.getDate()}</p>
-                {isToday && <p className="text-[10px] font-bold text-[#6B4EFF]">Today</p>}
+                {isToday && <p className="text-[10px] font-bold text-[#1A7340]">Today</p>}
               </div>
             </div>
             <div className="ml-12 space-y-2">
@@ -475,7 +475,7 @@ export default function PlanPage() {
 
             {viewMode !== "list" && (
               <button onClick={viewMode === "week" ? goTodayWeek : goTodayMonth}
-                className="text-xs font-bold px-3 py-1.5 border border-[#E2E4EA] rounded-lg hover:border-[#6B4EFF]/40 text-[#374151] transition-colors">
+                className="text-xs font-bold px-3 py-1.5 border border-[#E2E4EA] rounded-lg hover:border-[#1A7340]/40 text-[#374151] transition-colors">
                 Today
               </button>
             )}
@@ -492,21 +492,21 @@ export default function PlanPage() {
               ] as const).map(([mode, label, Icon]) => (
                 <button key={mode} onClick={() => setViewMode(mode)}
                   className={`flex items-center gap-1.5 text-[11px] font-bold px-3 py-1.5 rounded-lg transition-all
-                    ${viewMode === mode ? "bg-white text-[#6B4EFF] shadow-sm" : "text-[#9CA3AF] hover:text-[#374151]"}`}>
+                    ${viewMode === mode ? "bg-white text-[#1A7340] shadow-sm" : "text-[#9CA3AF] hover:text-[#374151]"}`}>
                   <Icon className="w-3 h-3" /> {label}
                 </button>
               ))}
             </div>
 
             <select value={filterType} onChange={e => setFilterType(e.target.value as EventType | "all")}
-              className="text-[11px] font-bold border border-[#E2E4EA] rounded-xl px-2.5 py-1.5 bg-white text-[#374151] focus:outline-none focus:border-[#6B4EFF]/50 cursor-pointer appearance-none pr-6">
+              className="text-[11px] font-bold border border-[#E2E4EA] rounded-xl px-2.5 py-1.5 bg-white text-[#374151] focus:outline-none focus:border-[#1A7340]/50 cursor-pointer appearance-none pr-6">
               <option value="all">All Types</option>
               {(Object.entries(TYPE_CONFIG) as [EventType, typeof TYPE_CONFIG[EventType]][]).map(([t, c]) => (
                 <option key={t} value={t}>{c.label}</option>
               ))}
             </select>
 
-            <button className="flex items-center gap-1.5 bg-[#6B4EFF] text-white text-xs font-bold px-3 py-2 rounded-xl hover:bg-[#5a3de8] transition-colors">
+            <button className="flex items-center gap-1.5 bg-[#1A7340] text-white text-xs font-bold px-3 py-2 rounded-xl hover:bg-[#155E35] transition-colors">
               <Plus className="w-3.5 h-3.5" /> Add Event
             </button>
           </div>

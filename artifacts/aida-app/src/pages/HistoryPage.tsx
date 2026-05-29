@@ -92,8 +92,8 @@ export default function HistoryPage() {
 
         {historyItems.length === 0 ? (
           <div className="flex flex-col items-center justify-center py-20 text-center">
-            <div className="w-14 h-14 rounded-2xl bg-[#EEE9FF] flex items-center justify-center mb-4">
-              <Clock className="w-6 h-6 text-[#6B4EFF]" />
+            <div className="w-14 h-14 rounded-2xl bg-[#E8F5EE] flex items-center justify-center mb-4">
+              <Clock className="w-6 h-6 text-[#1A7340]" />
             </div>
             <p className="text-sm font-bold text-[#111827] mb-1">No history yet</p>
             <p className="text-xs text-[#9CA3AF] max-w-xs">
@@ -125,7 +125,7 @@ export default function HistoryPage() {
                 <div className="flex-1 min-w-0">
                   <div className="flex items-center gap-2 mb-0.5">
                     <span className="text-sm font-bold text-[#111827] truncate">{item.projectName}</span>
-                    <span className="text-xs font-bold text-[#6B4EFF] bg-[#EEE9FF] px-2 py-0.5 rounded flex-shrink-0">
+                    <span className="text-xs font-bold text-[#1A7340] bg-[#E8F5EE] px-2 py-0.5 rounded flex-shrink-0">
                       {capTypeLabel(item.capabilityTitle)}
                     </span>
                   </div>
@@ -142,7 +142,7 @@ export default function HistoryPage() {
                 </div>
 
                 {/* Arrow */}
-                <ArrowRight className="w-4 h-4 text-[#C4C9D4] group-hover:text-[#6B4EFF] transition-colors flex-shrink-0" />
+                <ArrowRight className="w-4 h-4 text-[#C4C9D4] group-hover:text-[#1A7340] transition-colors flex-shrink-0" />
               </button>
             ))}
           </div>

@@ -208,16 +208,16 @@ const OEM_COLORS: Record<string, string> = {
   Cisco: "text-sky-600 bg-sky-50 border-sky-200",
   AWS:   "text-amber-600 bg-amber-50 border-amber-200",
   HPE:   "text-emerald-600 bg-emerald-50 border-emerald-200",
-  Direct:"text-violet-600 bg-violet-50 border-violet-200",
+  Direct:"text-emerald-700 bg-emerald-50 border-emerald-200",
 };
 const OUTCOME_META: Record<string, { label: string; color: string; icon: React.FC<{className?:string}> }> = {
   positive:  { label:"Positive",   color:"text-emerald-600 bg-emerald-50 border-emerald-200", icon: TrendingUp    },
   neutral:   { label:"Neutral",    color:"text-amber-600 bg-amber-50 border-amber-200",       icon: TrendingDown  },
   negative:  { label:"Needs Work", color:"text-rose-600 bg-rose-50 border-rose-200",          icon: AlertTriangle },
-  scheduled: { label:"Scheduled",  color:"text-violet-600 bg-violet-50 border-violet-200",    icon: Calendar      },
+  scheduled: { label:"Scheduled",  color:"text-emerald-700 bg-emerald-50 border-emerald-200",    icon: Calendar      },
 };
 const TYPE_COLORS: Record<string, string> = {
-  deal:       "text-violet-600 bg-violet-50",
+  deal:       "text-emerald-700 bg-emerald-50",
   discovery:  "text-sky-600 bg-sky-50",
   demo:       "text-emerald-600 bg-emerald-50",
   "follow-up":"text-amber-600 bg-amber-50",
@@ -231,7 +231,7 @@ function Waveform({ progress, playing }: { progress: number; playing: boolean })
     <div className="flex items-center gap-[2px] h-7">
       {WAVE.map((h, i) => {
         const filled = i / WAVE.length <= progress;
-        return <div key={i} className={`rounded-full transition-all duration-75 ${filled ? "bg-[#6B4EFF]" : "bg-[#E2E4EA]"} ${playing && filled ? "animate-pulse" : ""}`} style={{ width:2, height:`${h*1.3}px` }} />;
+        return <div key={i} className={`rounded-full transition-all duration-75 ${filled ? "bg-[#1A7340]" : "bg-[#E2E4EA]"} ${playing && filled ? "animate-pulse" : ""}`} style={{ width:2, height:`${h*1.3}px` }} />;
       })}
     </div>
   );
@@ -253,8 +253,8 @@ function AudioPlayer({ duration }: { duration: string }) {
   const cur = Math.floor(total * progress);
   const elapsed = `${Math.floor(cur/60)}:${String(cur%60).padStart(2,"0")}`;
   return (
-    <div className="flex items-center gap-3 bg-[#F8F7FF] border border-[#6B4EFF]/20 rounded-xl px-3 py-2.5">
-      <button onClick={() => setPlaying(v => !v)} className="w-8 h-8 rounded-full bg-[#6B4EFF] flex items-center justify-center flex-shrink-0 hover:bg-[#5a3de8] transition-colors">
+    <div className="flex items-center gap-3 bg-[#F8F7FF] border border-[#1A7340]/20 rounded-xl px-3 py-2.5">
+      <button onClick={() => setPlaying(v => !v)} className="w-8 h-8 rounded-full bg-[#1A7340] flex items-center justify-center flex-shrink-0 hover:bg-[#155E35] transition-colors">
         {playing ? <Pause className="w-3.5 h-3.5 text-white" /> : <Play className="w-3.5 h-3.5 text-white ml-0.5" />}
       </button>
       <div className="flex-1 cursor-pointer" onClick={() => setPlaying(v => !v)}><Waveform progress={progress} playing={playing} /></div>
@@ -265,7 +265,7 @@ function AudioPlayer({ duration }: { duration: string }) {
 
 /* ─── Sentiment Gauge ─── */
 function SentimentGauge({ score }: { score: number }) {
-  const color = score >= 80 ? "#10B981" : score >= 60 ? "#6B4EFF" : "#F59E0B";
+  const color = score >= 80 ? "#10B981" : score >= 60 ? "#1A7340" : "#F59E0B";
   const label = score >= 80 ? "Very Positive" : score >= 60 ? "Positive" : "Neutral";
   const r = 36; const circ = 2 * Math.PI * r; const arc = circ * 0.75; const fill = arc * (score / 100);
   return (
@@ -291,15 +291,15 @@ function CallDetail({ call, onClose }: { call: SalesCall; onClose: () => void })
       <div className="px-5 py-4 border-b border-[#E2E4EA] flex-shrink-0">
         <div className="flex items-start justify-between gap-3">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-[#EEE9FF] flex items-center justify-center flex-shrink-0">
-              <PhoneCall className="w-5 h-5 text-[#6B4EFF]" />
+            <div className="w-10 h-10 rounded-xl bg-[#E8F5EE] flex items-center justify-center flex-shrink-0">
+              <PhoneCall className="w-5 h-5 text-[#1A7340]" />
             </div>
             <div>
               <h3 className="text-sm font-bold text-[#111827]">{call.company}</h3>
               <p className="text-xs text-[#6B7280]">{call.contact} · {call.title}</p>
             </div>
           </div>
-          <button onClick={onClose}><X className="w-4 h-4 text-[#9CA3AF] hover:text-[#6B4EFF]" /></button>
+          <button onClick={onClose}><X className="w-4 h-4 text-[#9CA3AF] hover:text-[#1A7340]" /></button>
         </div>
         <div className="flex items-center gap-2 mt-3 flex-wrap">
           <span className={`text-[10px] font-bold px-2 py-0.5 rounded-full border ${OEM_COLORS[call.oem]} flex items-center gap-1`}>
@@ -319,7 +319,7 @@ function CallDetail({ call, onClose }: { call: SalesCall; onClose: () => void })
         <div className="flex gap-1 mt-4">
           {(["overview","transcript","insights"] as const).map(t => (
             <button key={t} onClick={() => setTab(t)}
-              className={`text-xs font-semibold px-3 py-1.5 rounded-lg capitalize transition-all ${tab === t ? "bg-[#6B4EFF] text-white" : "text-[#6B7280] hover:bg-[#F5F6FA]"}`}>
+              className={`text-xs font-semibold px-3 py-1.5 rounded-lg capitalize transition-all ${tab === t ? "bg-[#1A7340] text-white" : "text-[#6B7280] hover:bg-[#F5F6FA]"}`}>
               {t}
             </button>
           ))}
@@ -337,7 +337,7 @@ function CallDetail({ call, onClose }: { call: SalesCall; onClose: () => void })
             <div className="grid grid-cols-2 gap-3">
               <div className="bg-[#F5F6FA] rounded-xl p-3">
                 <p className="text-[10px] font-bold text-[#9CA3AF] uppercase mb-1">Deal Value</p>
-                <p className="text-lg font-black text-[#6B4EFF]">{fmt(call.dealSize)}</p>
+                <p className="text-lg font-black text-[#1A7340]">{fmt(call.dealSize)}</p>
               </div>
               <div className="bg-[#F5F6FA] rounded-xl p-3">
                 <p className="text-[10px] font-bold text-[#9CA3AF] uppercase mb-1">BANT Score</p>
@@ -349,7 +349,7 @@ function CallDetail({ call, onClose }: { call: SalesCall; onClose: () => void })
               <div className="space-y-1.5">
                 {call.nextSteps.map((s, i) => (
                   <div key={i} className="flex items-start gap-2 text-xs text-[#374151]">
-                    <CheckCircle2 className="w-3.5 h-3.5 text-[#6B4EFF] mt-0.5 flex-shrink-0" />{s}
+                    <CheckCircle2 className="w-3.5 h-3.5 text-[#1A7340] mt-0.5 flex-shrink-0" />{s}
                   </div>
                 ))}
               </div>
@@ -361,7 +361,7 @@ function CallDetail({ call, onClose }: { call: SalesCall; onClose: () => void })
           <div className="space-y-3">
             {call.transcript.map((line, i) => (
               <div key={i} className={`flex gap-3 ${line.speaker === "AI" ? "" : "flex-row-reverse"}`}>
-                <div className={`w-7 h-7 rounded-full flex items-center justify-center flex-shrink-0 text-[10px] font-black ${line.speaker === "AI" ? "bg-[#6B4EFF] text-white" : "bg-[#E2E4EA] text-[#374151]"}`}>
+                <div className={`w-7 h-7 rounded-full flex items-center justify-center flex-shrink-0 text-[10px] font-black ${line.speaker === "AI" ? "bg-[#1A7340] text-white" : "bg-[#E2E4EA] text-[#374151]"}`}>
                   {line.speaker === "AI" ? "AI" : line.name.split(" ").map(w => w[0]).join("").slice(0,2)}
                 </div>
                 <div className={`flex-1 max-w-[85%] ${line.speaker !== "AI" ? "items-end flex flex-col" : ""}`}>
@@ -369,7 +369,7 @@ function CallDetail({ call, onClose }: { call: SalesCall; onClose: () => void })
                     <span className="text-[10px] font-bold text-[#374151]">{line.name}</span>
                     <span className="text-[10px] text-[#C4C9D4]">{line.time}</span>
                   </div>
-                  <div className={`text-xs text-[#374151] leading-relaxed px-3 py-2 rounded-xl ${line.speaker === "AI" ? "bg-[#EEE9FF] text-[#374151]" : "bg-[#F5F6FA]"}`}>
+                  <div className={`text-xs text-[#374151] leading-relaxed px-3 py-2 rounded-xl ${line.speaker === "AI" ? "bg-[#E8F5EE] text-[#374151]" : "bg-[#F5F6FA]"}`}>
                     {line.text}
                   </div>
                 </div>
@@ -390,7 +390,7 @@ function CallDetail({ call, onClose }: { call: SalesCall; onClose: () => void })
             <div>
               <p className="text-[11px] font-bold text-[#9CA3AF] uppercase tracking-wide mb-2"><Lightbulb className="w-3 h-3 inline mr-1" />Key Topics</p>
               <div className="flex flex-wrap gap-1.5">
-                {call.keyTopics.map(t => <span key={t} className="text-[11px] font-semibold text-[#6B4EFF] bg-[#EEE9FF] px-2.5 py-1 rounded-full">{t}</span>)}
+                {call.keyTopics.map(t => <span key={t} className="text-[11px] font-semibold text-[#1A7340] bg-[#E8F5EE] px-2.5 py-1 rounded-full">{t}</span>)}
               </div>
             </div>
             <div>
@@ -469,7 +469,7 @@ export default function CallsPage() {
             {/* KPI strip */}
             <div className="grid grid-cols-4 gap-2">
               {[
-                { label:"Total Calls",  value:String(totalCalls),   color:"text-[#6B4EFF]" },
+                { label:"Total Calls",  value:String(totalCalls),   color:"text-[#1A7340]" },
                 { label:"Positive",     value:String(positiveCalls),color:"text-emerald-600"},
                 { label:"Avg Sentiment",value:`${avgSentiment}%`,   color:"text-sky-600"   },
                 { label:"Pipeline",     value:fmt(totalPipeline),   color:"text-amber-600" },
@@ -484,13 +484,13 @@ export default function CallsPage() {
             <div className="relative">
               <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-[#9CA3AF]" />
               <input value={search} onChange={e => setSearch(e.target.value)} placeholder="Search company or contact…"
-                className="w-full pl-8 pr-3 py-2 bg-[#F5F6FA] border border-[#E2E4EA] rounded-xl text-xs text-[#374151] focus:outline-none focus:border-[#6B4EFF]/60 placeholder-[#C4C9D4]" />
+                className="w-full pl-8 pr-3 py-2 bg-[#F5F6FA] border border-[#E2E4EA] rounded-xl text-xs text-[#374151] focus:outline-none focus:border-[#1A7340]/60 placeholder-[#C4C9D4]" />
             </div>
             {/* Filter row */}
             <div className="flex gap-1.5 flex-wrap">
               {TYPE_FILTERS.map(f => (
                 <button key={f} onClick={() => setTypeFilter(f)}
-                  className={`text-[10px] font-bold px-2.5 py-1 rounded-full transition-all ${typeFilter === f ? "bg-[#6B4EFF] text-white" : "bg-[#F5F6FA] text-[#6B7280] border border-[#E2E4EA] hover:border-[#6B4EFF]/40"}`}>
+                  className={`text-[10px] font-bold px-2.5 py-1 rounded-full transition-all ${typeFilter === f ? "bg-[#1A7340] text-white" : "bg-[#F5F6FA] text-[#6B7280] border border-[#E2E4EA] hover:border-[#1A7340]/40"}`}>
                   {f}
                 </button>
               ))}
@@ -498,14 +498,14 @@ export default function CallsPage() {
             <div className="flex gap-1.5">
               {OEM_FILTERS.map(f => (
                 <button key={f} onClick={() => setOemFilter(f)}
-                  className={`text-[10px] font-bold px-2.5 py-1 rounded-full transition-all ${oemFilter === f ? "bg-[#6B4EFF] text-white" : "bg-[#F5F6FA] text-[#6B7280] border border-[#E2E4EA] hover:border-[#6B4EFF]/40"}`}>
+                  className={`text-[10px] font-bold px-2.5 py-1 rounded-full transition-all ${oemFilter === f ? "bg-[#1A7340] text-white" : "bg-[#F5F6FA] text-[#6B7280] border border-[#E2E4EA] hover:border-[#1A7340]/40"}`}>
                   {f}
                 </button>
               ))}
               <div className="w-px bg-[#E2E4EA]" />
               {OUTCOME_FILTERS.map(f => (
                 <button key={f} onClick={() => setOutcomeFilter(f)}
-                  className={`text-[10px] font-bold px-2.5 py-1 rounded-full transition-all ${outcomeFilter === f ? "bg-[#6B4EFF] text-white" : "bg-[#F5F6FA] text-[#6B7280] border border-[#E2E4EA] hover:border-[#6B4EFF]/40"}`}>
+                  className={`text-[10px] font-bold px-2.5 py-1 rounded-full transition-all ${outcomeFilter === f ? "bg-[#1A7340] text-white" : "bg-[#F5F6FA] text-[#6B7280] border border-[#E2E4EA] hover:border-[#1A7340]/40"}`}>
                   {f}
                 </button>
               ))}
@@ -520,7 +520,7 @@ export default function CallsPage() {
               const isActive = selected?.id === call.id;
               return (
                 <div key={call.id} onClick={() => setSelected(isActive ? null : call)}
-                  className={`bg-white border-2 rounded-2xl p-3.5 cursor-pointer transition-all ${isActive ? "border-[#6B4EFF] shadow-md" : "border-[#E2E4EA] hover:border-[#6B4EFF]/40"}`}>
+                  className={`bg-white border-2 rounded-2xl p-3.5 cursor-pointer transition-all ${isActive ? "border-[#1A7340] shadow-md" : "border-[#E2E4EA] hover:border-[#1A7340]/40"}`}>
                   <div className="flex items-start justify-between gap-2">
                     <div className="min-w-0">
                       <p className="text-xs font-bold text-[#111827] truncate">{call.company}</p>
@@ -528,7 +528,7 @@ export default function CallsPage() {
                     </div>
                     <div className="flex flex-col items-end gap-1 flex-shrink-0">
                       <span className={`text-[9px] font-bold px-1.5 py-0.5 rounded-full border ${outcome.color}`}>{outcome.label}</span>
-                      <span className="text-[10px] font-black text-[#6B4EFF]">{call.bantPct}%</span>
+                      <span className="text-[10px] font-black text-[#1A7340]">{call.bantPct}%</span>
                     </div>
                   </div>
                   <div className="flex items-center gap-2 mt-2 flex-wrap">
@@ -543,12 +543,12 @@ export default function CallsPage() {
                   </p>
                   <div className="mt-2 flex items-center gap-1.5">
                     <div className="flex-1 h-1 bg-[#F5F6FA] rounded-full">
-                      <div className={`h-1 rounded-full ${call.sentiment >= 80 ? "bg-emerald-400" : call.sentiment >= 60 ? "bg-[#6B4EFF]" : "bg-amber-400"}`}
+                      <div className={`h-1 rounded-full ${call.sentiment >= 80 ? "bg-emerald-400" : call.sentiment >= 60 ? "bg-[#1A7340]" : "bg-amber-400"}`}
                         style={{ width:`${call.sentiment}%` }} />
                     </div>
                     <span className="text-[9px] font-bold text-[#9CA3AF]">{call.sentiment}% sentiment</span>
                   </div>
-                  <div className="flex items-center gap-1 mt-1.5 text-[#6B4EFF]">
+                  <div className="flex items-center gap-1 mt-1.5 text-[#1A7340]">
                     <Mic className="w-2.5 h-2.5" />
                     <span className="text-[9px] font-semibold">Recording available · {call.duration}</span>
                   </div>
@@ -572,8 +572,8 @@ export default function CallsPage() {
         ) : (
           <div className="flex-1 hidden lg:flex items-center justify-center bg-white">
             <div className="text-center">
-              <div className="w-16 h-16 bg-[#EEE9FF] rounded-2xl flex items-center justify-center mx-auto mb-3">
-                <PhoneCall className="w-8 h-8 text-[#6B4EFF]" />
+              <div className="w-16 h-16 bg-[#E8F5EE] rounded-2xl flex items-center justify-center mx-auto mb-3">
+                <PhoneCall className="w-8 h-8 text-[#1A7340]" />
               </div>
               <p className="text-sm font-semibold text-[#374151]">Select a call to view details</p>
               <p className="text-xs text-[#9CA3AF] mt-1">Transcript, AI insights, and recording</p>

@@ -23,7 +23,7 @@ const ENGAGEMENT_META = {
 };
 const SIGNAL_CATEGORY_META = {
   expansion:  { icon:TrendingUp,  color:"text-emerald-600", bg:"bg-emerald-50" },
-  investment: { icon:DollarSign,  color:"text-violet-600",  bg:"bg-violet-50"  },
+  investment: { icon:DollarSign,  color:"text-emerald-700",  bg:"bg-emerald-50"  },
   compliance: { icon:ShieldAlert, color:"text-rose-600",    bg:"bg-rose-50"    },
   leadership: { icon:Users,       color:"text-sky-600",     bg:"bg-sky-50"     },
   contract:   { icon:Layers,      color:"text-amber-600",   bg:"bg-amber-50"   },
@@ -39,7 +39,7 @@ const OEM_COLOR: Record<string, string> = {
   HPE:   "text-emerald-700 bg-emerald-50 border-emerald-200",
 };
 const STATUS_META = {
-  "Act Now": { bg:"bg-[#6B4EFF]",  text:"text-white", border:"border-[#6B4EFF]"  },
+  "Act Now": { bg:"bg-[#1A7340]",  text:"text-white", border:"border-[#1A7340]"  },
   "Nurture": { bg:"bg-emerald-500", text:"text-white", border:"border-emerald-500" },
   "Monitor": { bg:"bg-slate-200",   text:"text-slate-700", border:"border-slate-200" },
 };
@@ -62,7 +62,7 @@ const TABS: { id: Tab; label: string; icon: React.FC<{ className?: string }> }[]
 
 /* ─── Score gauge ─── */
 function ScoreGauge({ score }: { score: number }) {
-  const colour = score >= 90 ? "#10B981" : score >= 75 ? "#6B4EFF" : score >= 60 ? "#F59E0B" : "#EF4444";
+  const colour = score >= 90 ? "#10B981" : score >= 75 ? "#1A7340" : score >= 60 ? "#F59E0B" : "#EF4444";
   return (
     <div className="flex flex-col items-center">
       <div className="relative w-20 h-20">
@@ -208,7 +208,7 @@ function WhitespaceDetailPanel({
 
   const SIGNAL_META = {
     expansion:  { icon:TrendingUp,  color:"text-emerald-600", bg:"bg-emerald-50" },
-    investment: { icon:DollarSign,  color:"text-violet-600",  bg:"bg-violet-50"  },
+    investment: { icon:DollarSign,  color:"text-emerald-700",  bg:"bg-emerald-50"  },
     compliance: { icon:ShieldAlert, color:"text-rose-600",    bg:"bg-rose-50"    },
     leadership: { icon:Users,       color:"text-sky-600",     bg:"bg-sky-50"     },
     contract:   { icon:Layers,      color:"text-amber-600",   bg:"bg-amber-50"   },
@@ -218,7 +218,7 @@ function WhitespaceDetailPanel({
     Planning: { color:"text-amber-700",   bg:"bg-amber-50",   border:"border-amber-200"   },
     Review:   { color:"text-sky-700",     bg:"bg-sky-50",     border:"border-sky-200"     },
   };
-  const AVATAR_COLORS = ["bg-violet-100 text-violet-700","bg-sky-100 text-sky-700","bg-emerald-100 text-emerald-700","bg-rose-100 text-rose-700","bg-amber-100 text-amber-700"];
+  const AVATAR_COLORS = ["bg-violet-100 text-emerald-700","bg-sky-100 text-sky-700","bg-emerald-100 text-emerald-700","bg-rose-100 text-rose-700","bg-amber-100 text-amber-700"];
 
   useEffect(() => {
     const handler = (e: KeyboardEvent) => { if (e.key === "Escape") onClose(); };
@@ -245,7 +245,7 @@ function WhitespaceDetailPanel({
               </div>
               <h2 className="text-sm font-black text-[#111827] leading-snug">{ws.title}</h2>
             </div>
-            <button onClick={onClose} className="w-8 h-8 flex items-center justify-center rounded-xl border border-[#E2E4EA] text-[#9CA3AF] hover:border-[#6B4EFF]/40 hover:text-[#6B4EFF] transition-all flex-shrink-0">
+            <button onClick={onClose} className="w-8 h-8 flex items-center justify-center rounded-xl border border-[#E2E4EA] text-[#9CA3AF] hover:border-[#1A7340]/40 hover:text-[#1A7340] transition-all flex-shrink-0">
               <X className="w-4 h-4"/>
             </button>
           </div>
@@ -263,11 +263,11 @@ function WhitespaceDetailPanel({
           {/* ── Active Signals ── */}
           <section>
             <div className="flex items-center gap-2 mb-3">
-              <div className="w-6 h-6 bg-[#EEE9FF] rounded-lg flex items-center justify-center">
-                <Zap className="w-3.5 h-3.5 text-[#6B4EFF]"/>
+              <div className="w-6 h-6 bg-[#E8F5EE] rounded-lg flex items-center justify-center">
+                <Zap className="w-3.5 h-3.5 text-[#1A7340]"/>
               </div>
               <h3 className="text-xs font-black text-[#111827]">Active Signals</h3>
-              <span className="text-[9px] font-bold text-[#6B4EFF] bg-[#EEE9FF] px-1.5 py-0.5 rounded-full ml-auto">{ws.activeSignals}</span>
+              <span className="text-[9px] font-bold text-[#1A7340] bg-[#E8F5EE] px-1.5 py-0.5 rounded-full ml-auto">{ws.activeSignals}</span>
             </div>
             <div className="space-y-2.5">
               {signals.map((s, i) => {
@@ -317,7 +317,7 @@ function WhitespaceDetailPanel({
                   <div className="flex-1 min-w-0">
                     <div className="flex items-center gap-1.5">
                       <p className="text-[11px] font-bold text-[#111827] truncate">{m.name}</p>
-                      {m.dm && <span className="text-[8px] font-black text-[#6B4EFF] bg-[#EEE9FF] px-1 py-0.5 rounded flex-shrink-0">DM</span>}
+                      {m.dm && <span className="text-[8px] font-black text-[#1A7340] bg-[#E8F5EE] px-1 py-0.5 rounded flex-shrink-0">DM</span>}
                     </div>
                     <p className="text-[9px] text-[#9CA3AF] truncate">{m.title}</p>
                   </div>
@@ -327,7 +327,7 @@ function WhitespaceDetailPanel({
                   </div>
                   {(m.email || m.linkedin) && (
                     <div className="flex items-center gap-1 flex-shrink-0">
-                      {m.email && <button className="w-5 h-5 flex items-center justify-center text-[#C4C9D4] hover:text-[#6B4EFF]"><Mail className="w-3 h-3"/></button>}
+                      {m.email && <button className="w-5 h-5 flex items-center justify-center text-[#C4C9D4] hover:text-[#1A7340]"><Mail className="w-3 h-3"/></button>}
                       {m.linkedin && <button className="w-5 h-5 flex items-center justify-center text-[#C4C9D4] hover:text-sky-500"><Linkedin className="w-3 h-3"/></button>}
                     </div>
                   )}
@@ -389,7 +389,7 @@ function WhitespaceDetailPanel({
                   </div>
                   <p className="text-[9px] text-[#9CA3AF] font-mono mb-1.5">SKU: {p.sku}</p>
                   <p className="text-[10px] text-[#6B7280] leading-relaxed">{p.description}</p>
-                  <button className="mt-2.5 w-full text-[10px] font-bold text-[#6B4EFF] bg-[#EEE9FF] hover:bg-[#6B4EFF] hover:text-white py-1.5 rounded-lg transition-all">
+                  <button className="mt-2.5 w-full text-[10px] font-bold text-[#1A7340] bg-[#E8F5EE] hover:bg-[#1A7340] hover:text-white py-1.5 rounded-lg transition-all">
                     Add to Proposal
                   </button>
                 </div>
@@ -401,10 +401,10 @@ function WhitespaceDetailPanel({
 
         {/* Footer actions */}
         <div className="flex-shrink-0 p-4 border-t border-[#E2E4EA] flex gap-2.5">
-          <button className="flex-1 flex items-center justify-center gap-1.5 bg-[#6B4EFF] text-white text-xs font-bold py-2.5 rounded-xl hover:bg-[#5a3de8] shadow-md hover:shadow-[0_4px_14px_rgba(107,78,255,.4)] transition-all">
+          <button className="flex-1 flex items-center justify-center gap-1.5 bg-[#1A7340] text-white text-xs font-bold py-2.5 rounded-xl hover:bg-[#155E35] shadow-md hover:shadow-[0_4px_14px_rgba(26,115,64,.4)] transition-all">
             <Target className="w-3.5 h-3.5"/> Build Campaign
           </button>
-          <button className="flex-1 flex items-center justify-center gap-1.5 border border-[#E2E4EA] text-[#374151] text-xs font-bold py-2.5 rounded-xl hover:border-[#6B4EFF]/40 transition-colors">
+          <button className="flex-1 flex items-center justify-center gap-1.5 border border-[#E2E4EA] text-[#374151] text-xs font-bold py-2.5 rounded-xl hover:border-[#1A7340]/40 transition-colors">
             <TrendingUp className="w-3.5 h-3.5"/> Add to Deal Reg
           </button>
         </div>
@@ -417,9 +417,9 @@ function WhitespaceDetailPanel({
 function WhitespaceCard({ ws, onSelect }: { ws: Whitespace; onSelect: () => void }) {
   const sm = STATUS_META[ws.status];
   return (
-    <div onClick={onSelect} className="flex-shrink-0 w-72 bg-white border border-[#E2E4EA] rounded-2xl p-4 hover:border-[#6B4EFF]/40 hover:shadow-md transition-all cursor-pointer group">
+    <div onClick={onSelect} className="flex-shrink-0 w-72 bg-white border border-[#E2E4EA] rounded-2xl p-4 hover:border-[#1A7340]/40 hover:shadow-md transition-all cursor-pointer group">
       <div className="flex items-start justify-between gap-2 mb-2">
-        <p className="text-xs font-bold text-[#111827] leading-snug line-clamp-2 group-hover:text-[#6B4EFF] transition-colors">{ws.title}</p>
+        <p className="text-xs font-bold text-[#111827] leading-snug line-clamp-2 group-hover:text-[#1A7340] transition-colors">{ws.title}</p>
         <div className="flex gap-1 flex-shrink-0">
           <span className="text-[9px] font-bold px-1.5 py-0.5 rounded border text-emerald-700 bg-emerald-50 border-emerald-200">Whitespace</span>
           <span className={`text-[9px] font-bold px-1.5 py-0.5 rounded ${sm.bg} ${sm.text}`}>{ws.status}</span>
@@ -432,7 +432,7 @@ function WhitespaceCard({ ws, onSelect }: { ws: Whitespace; onSelect: () => void
         ))}
       </div>
       <div className="flex items-center gap-3 pt-2.5 border-t border-[#F5F6FA] text-[9px] text-[#9CA3AF] font-semibold">
-        <span className="flex items-center gap-1"><Zap className="w-2.5 h-2.5 text-[#6B4EFF]"/>{ws.activeSignals} Signals</span>
+        <span className="flex items-center gap-1"><Zap className="w-2.5 h-2.5 text-[#1A7340]"/>{ws.activeSignals} Signals</span>
         <span className="flex items-center gap-1"><Users className="w-2.5 h-2.5"/>{ws.committeeMembers} Members</span>
         <span className="flex items-center gap-1"><Target className="w-2.5 h-2.5"/>{ws.initiatives} Initiatives</span>
       </div>
@@ -449,7 +449,7 @@ function NotFound({ name, onBack }: { name: string; onBack: () => void }) {
           <Building2 className="w-8 h-8 text-[#C4C9D4]"/>
         </div>
         <p className="text-sm font-semibold text-[#9CA3AF]">No intelligence data for "{name}"</p>
-        <button onClick={onBack} className="flex items-center gap-1.5 text-xs font-bold text-[#6B4EFF] bg-[#EEE9FF] px-4 py-2 rounded-xl hover:bg-[#6B4EFF] hover:text-white transition-all">
+        <button onClick={onBack} className="flex items-center gap-1.5 text-xs font-bold text-[#1A7340] bg-[#E8F5EE] px-4 py-2 rounded-xl hover:bg-[#1A7340] hover:text-white transition-all">
           <ArrowLeft className="w-3.5 h-3.5"/> Back to Enterprise Accounts
         </button>
       </div>
@@ -503,7 +503,7 @@ function OverviewTab({ account }: { account: AccountIntelligence }) {
           </div>
           <p className="text-3xl font-black text-[#111827] mb-2">{probBar}%</p>
           <div className="h-2 bg-[#F0F1F5] rounded-full overflow-hidden">
-            <div className="h-full rounded-full bg-gradient-to-r from-[#6B4EFF] to-emerald-500" style={{width:`${probBar}%`}}/>
+            <div className="h-full rounded-full bg-gradient-to-r from-[#1A7340] to-emerald-500" style={{width:`${probBar}%`}}/>
           </div>
           <p className="text-[10px] text-[#9CA3AF] mt-1">High conversion likelihood</p>
         </div>
@@ -524,7 +524,7 @@ function OverviewTab({ account }: { account: AccountIntelligence }) {
           <div className="flex items-center justify-between mb-4">
             <div>
               <div className="flex items-center gap-2">
-                <Zap className="w-4 h-4 text-[#6B4EFF]"/>
+                <Zap className="w-4 h-4 text-[#1A7340]"/>
                 <h2 className="text-sm font-black text-[#111827]">Active Buying Signals</h2>
               </div>
               <p className="text-[11px] text-[#9CA3AF] mt-0.5 ml-6">Real-time intelligence from 15+ verified sources</p>
@@ -594,24 +594,24 @@ function OverviewTab({ account }: { account: AccountIntelligence }) {
           {/* Key Contacts */}
           <div className="bg-white border border-[#E2E4EA] rounded-2xl p-5 shadow-sm">
             <div className="flex items-center gap-2 mb-4">
-              <Users className="w-4 h-4 text-[#6B4EFF]"/>
+              <Users className="w-4 h-4 text-[#1A7340]"/>
               <h2 className="text-sm font-black text-[#111827]">Key Contacts</h2>
             </div>
             <div className="space-y-3">
               {account.contacts.map((c, i) => (
                 <div key={i} className="flex items-center gap-3">
-                  <div className="w-8 h-8 bg-[#EEE9FF] rounded-xl flex items-center justify-center flex-shrink-0">
-                    <span className="text-xs font-black text-[#6B4EFF]">{c.name.split(" ").map(n=>n[0]).join("").slice(0,2)}</span>
+                  <div className="w-8 h-8 bg-[#E8F5EE] rounded-xl flex items-center justify-center flex-shrink-0">
+                    <span className="text-xs font-black text-[#1A7340]">{c.name.split(" ").map(n=>n[0]).join("").slice(0,2)}</span>
                   </div>
                   <div className="flex-1 min-w-0">
                     <div className="flex items-center gap-1.5">
                       <p className="text-xs font-bold text-[#111827] truncate">{c.name}</p>
-                      {c.decisionMaker && <span className="text-[9px] font-bold text-violet-600 bg-violet-50 border border-violet-200 px-1.5 py-0.5 rounded-full whitespace-nowrap">Decision Maker</span>}
+                      {c.decisionMaker && <span className="text-[9px] font-bold text-emerald-700 bg-emerald-50 border border-violet-200 px-1.5 py-0.5 rounded-full whitespace-nowrap">Decision Maker</span>}
                     </div>
                     <p className="text-[10px] text-[#9CA3AF]">{c.title}</p>
                   </div>
                   <div className="flex items-center gap-1.5">
-                    <button className="w-6 h-6 bg-[#F5F6FA] rounded-lg flex items-center justify-center hover:bg-[#EEE9FF] transition-colors">
+                    <button className="w-6 h-6 bg-[#F5F6FA] rounded-lg flex items-center justify-center hover:bg-[#E8F5EE] transition-colors">
                       <Mail className="w-3 h-3 text-[#9CA3AF]"/>
                     </button>
                     {c.linkedin && (
@@ -635,14 +635,14 @@ function OverviewTab({ account }: { account: AccountIntelligence }) {
         </div>
         <div className="grid grid-cols-3 gap-3">
           {account.recommendations.map((r, i) => (
-            <div key={i} className="border border-[#E2E4EA] rounded-2xl p-4 hover:border-[#6B4EFF]/40 transition-colors">
+            <div key={i} className="border border-[#E2E4EA] rounded-2xl p-4 hover:border-[#1A7340]/40 transition-colors">
               <div className="flex items-center justify-between mb-2">
                 <span className={`text-[10px] font-bold px-2 py-0.5 rounded-full border ${OEM_COLOR[r.oem] ?? "text-slate-600 bg-slate-50 border-slate-200"}`}>{r.oem}</span>
-                <span className="text-sm font-black text-[#6B4EFF]">{r.value}</span>
+                <span className="text-sm font-black text-[#1A7340]">{r.value}</span>
               </div>
               <p className="text-xs font-bold text-[#111827] mb-1 leading-tight">{r.product}</p>
               <p className="text-[11px] text-[#9CA3AF] leading-relaxed">{r.rationale}</p>
-              <button className="mt-3 w-full flex items-center justify-center gap-1.5 bg-[#EEE9FF] text-[#6B4EFF] text-[11px] font-bold px-3 py-2 rounded-xl hover:bg-[#6B4EFF] hover:text-white transition-all">
+              <button className="mt-3 w-full flex items-center justify-center gap-1.5 bg-[#E8F5EE] text-[#1A7340] text-[11px] font-bold px-3 py-2 rounded-xl hover:bg-[#1A7340] hover:text-white transition-all">
                 <TrendingUp className="w-3 h-3"/> Add to Deal Reg
               </button>
             </div>
@@ -663,7 +663,7 @@ function WhitespacesTab({ account, onSelectWhitespace }: { account: AccountIntel
       <div className="flex items-center gap-3 mb-5">
         {(["All","Act Now","Nurture","Monitor"] as const).map(f => (
           <button key={f} onClick={() => setFilter(f)}
-            className={`text-xs font-bold px-3.5 py-1.5 rounded-xl transition-all ${filter === f ? "bg-[#6B4EFF] text-white shadow-md" : "bg-white border border-[#E2E4EA] text-[#6B7280] hover:border-[#6B4EFF]/40"}`}>
+            className={`text-xs font-bold px-3.5 py-1.5 rounded-xl transition-all ${filter === f ? "bg-[#1A7340] text-white shadow-md" : "bg-white border border-[#E2E4EA] text-[#6B7280] hover:border-[#1A7340]/40"}`}>
             {f}
           </button>
         ))}
@@ -676,16 +676,16 @@ function WhitespacesTab({ account, onSelectWhitespace }: { account: AccountIntel
           const sm = STATUS_META[ws.status];
           return (
             <div key={ws.id} onClick={() => onSelectWhitespace(ws)}
-              className="bg-white border border-[#E2E4EA] rounded-2xl p-5 shadow-sm hover:border-[#6B4EFF]/40 hover:shadow-md transition-all cursor-pointer group">
+              className="bg-white border border-[#E2E4EA] rounded-2xl p-5 shadow-sm hover:border-[#1A7340]/40 hover:shadow-md transition-all cursor-pointer group">
               <div className="flex items-start gap-4">
-                <div className="w-10 h-10 bg-[#EEE9FF] rounded-xl flex items-center justify-center flex-shrink-0 mt-0.5 group-hover:bg-[#6B4EFF] transition-colors">
-                  <Layers className="w-5 h-5 text-[#6B4EFF] group-hover:text-white transition-colors"/>
+                <div className="w-10 h-10 bg-[#E8F5EE] rounded-xl flex items-center justify-center flex-shrink-0 mt-0.5 group-hover:bg-[#1A7340] transition-colors">
+                  <Layers className="w-5 h-5 text-[#1A7340] group-hover:text-white transition-colors"/>
                 </div>
                 <div className="flex-1 min-w-0">
                   <div className="flex items-start justify-between gap-3">
                     <div className="flex-1">
                       <div className="flex items-center gap-2 flex-wrap mb-1">
-                        <h3 className="text-sm font-bold text-[#111827] group-hover:text-[#6B4EFF] transition-colors">{ws.title}</h3>
+                        <h3 className="text-sm font-bold text-[#111827] group-hover:text-[#1A7340] transition-colors">{ws.title}</h3>
                         <span className="text-[9px] font-bold px-2 py-0.5 rounded border text-emerald-700 bg-emerald-50 border-emerald-200">Whitespace</span>
                         <span className={`text-[9px] font-bold px-2 py-0.5 rounded ${sm.bg} ${sm.text}`}>{ws.status}</span>
                       </div>
@@ -697,14 +697,14 @@ function WhitespacesTab({ account, onSelectWhitespace }: { account: AccountIntel
                       </div>
                     </div>
                     <div className="flex items-center gap-2 flex-shrink-0">
-                      <span className="text-[10px] text-[#9CA3AF] group-hover:text-[#6B4EFF] transition-colors font-semibold">View details →</span>
-                      <button onClick={e => { e.stopPropagation(); }} className="flex items-center gap-1.5 bg-[#6B4EFF] text-white text-[11px] font-bold px-3 py-1.5 rounded-xl hover:bg-[#5a3de8] transition-all whitespace-nowrap">
+                      <span className="text-[10px] text-[#9CA3AF] group-hover:text-[#1A7340] transition-colors font-semibold">View details →</span>
+                      <button onClick={e => { e.stopPropagation(); }} className="flex items-center gap-1.5 bg-[#1A7340] text-white text-[11px] font-bold px-3 py-1.5 rounded-xl hover:bg-[#155E35] transition-all whitespace-nowrap">
                         <Target className="w-3 h-3"/> Build Campaign
                       </button>
                     </div>
                   </div>
                   <div className="flex items-center gap-5 mt-4 pt-3 border-t border-[#F5F6FA] text-[10px] text-[#9CA3AF] font-semibold">
-                    <span className="flex items-center gap-1.5"><Zap className="w-3 h-3 text-[#6B4EFF]"/><strong className="text-[#374151]">{ws.activeSignals}</strong> Active Signals</span>
+                    <span className="flex items-center gap-1.5"><Zap className="w-3 h-3 text-[#1A7340]"/><strong className="text-[#374151]">{ws.activeSignals}</strong> Active Signals</span>
                     <span className="flex items-center gap-1.5"><Users className="w-3 h-3"/><strong className="text-[#374151]">{ws.committeeMembers}</strong> Committee Members</span>
                     <span className="flex items-center gap-1.5"><Target className="w-3 h-3"/><strong className="text-[#374151]">{ws.initiatives}</strong> Initiatives</span>
                     <span className="flex items-center gap-1.5"><Briefcase className="w-3 h-3"/><strong className="text-[#374151]">{ws.products}</strong> Products</span>
@@ -745,7 +745,7 @@ function SignalsTab({ account }: { account: AccountIntelligence }) {
           <Filter className="w-3.5 h-3.5 text-[#9CA3AF]"/>
           <span className="text-xs text-[#9CA3AF] font-semibold">Type</span>
           <select value={typeFilter} onChange={e => setTypeFilter(e.target.value)}
-            className="text-xs border border-[#E2E4EA] rounded-lg px-2 py-1.5 text-[#374151] bg-white focus:outline-none focus:border-[#6B4EFF] transition-all">
+            className="text-xs border border-[#E2E4EA] rounded-lg px-2 py-1.5 text-[#374151] bg-white focus:outline-none focus:border-[#1A7340] transition-all">
             {["All","Expansion","Investment","Compliance","Leadership","Contract"].map(v => <option key={v} value={v}>{v}</option>)}
           </select>
         </div>
@@ -753,7 +753,7 @@ function SignalsTab({ account }: { account: AccountIntelligence }) {
           <SortAsc className="w-3.5 h-3.5 text-[#9CA3AF]"/>
           <span className="text-xs text-[#9CA3AF] font-semibold">Sort By</span>
           <select value={sortBy} onChange={e => setSortBy(e.target.value)}
-            className="text-xs border border-[#E2E4EA] rounded-lg px-2 py-1.5 text-[#374151] bg-white focus:outline-none focus:border-[#6B4EFF] transition-all">
+            className="text-xs border border-[#E2E4EA] rounded-lg px-2 py-1.5 text-[#374151] bg-white focus:outline-none focus:border-[#1A7340] transition-all">
             {["Most Recent","Highest Impact","Category"].map(v => <option key={v} value={v}>{v}</option>)}
           </select>
         </div>
@@ -761,12 +761,12 @@ function SignalsTab({ account }: { account: AccountIntelligence }) {
           <ThumbsUp className="w-3.5 h-3.5 text-[#9CA3AF]"/>
           <span className="text-xs text-[#9CA3AF] font-semibold">Sentiment</span>
           <select value={sentiment} onChange={e => setSentiment(e.target.value)}
-            className="text-xs border border-[#E2E4EA] rounded-lg px-2 py-1.5 text-[#374151] bg-white focus:outline-none focus:border-[#6B4EFF] transition-all">
+            className="text-xs border border-[#E2E4EA] rounded-lg px-2 py-1.5 text-[#374151] bg-white focus:outline-none focus:border-[#1A7340] transition-all">
             {["All","Positive","Neutral","Negative"].map(v => <option key={v} value={v}>{v}</option>)}
           </select>
         </div>
         <div className="flex-1"/>
-        <button className="flex items-center gap-1.5 bg-[#6B4EFF] text-white text-xs font-bold px-3.5 py-1.5 rounded-xl hover:bg-[#5a3de8] transition-all">
+        <button className="flex items-center gap-1.5 bg-[#1A7340] text-white text-xs font-bold px-3.5 py-1.5 rounded-xl hover:bg-[#155E35] transition-all">
           <Plus className="w-3 h-3"/> Create Signal
         </button>
       </div>
@@ -778,7 +778,7 @@ function SignalsTab({ account }: { account: AccountIntelligence }) {
           const Icon = meta.icon;
           const sent = SENTIMENTS[s.category];
           return (
-            <div key={s.id} className="bg-white border border-[#E2E4EA] rounded-2xl p-4 shadow-sm space-y-3 hover:border-[#6B4EFF]/20 transition-all">
+            <div key={s.id} className="bg-white border border-[#E2E4EA] rounded-2xl p-4 shadow-sm space-y-3 hover:border-[#1A7340]/20 transition-all">
               {/* Title row */}
               <div className="flex items-start justify-between gap-2">
                 <div className="flex items-start gap-2.5 flex-1 min-w-0">
@@ -786,7 +786,7 @@ function SignalsTab({ account }: { account: AccountIntelligence }) {
                     <Icon className={`w-3.5 h-3.5 ${meta.color}`}/>
                   </div>
                   <div className="flex-1 min-w-0">
-                    <p className="text-xs font-bold text-[#6B4EFF] leading-snug hover:underline cursor-pointer">{s.title}</p>
+                    <p className="text-xs font-bold text-[#1A7340] leading-snug hover:underline cursor-pointer">{s.title}</p>
                   </div>
                 </div>
                 <span className="text-[9px] font-bold text-emerald-600 bg-emerald-50 border border-emerald-200 px-1.5 py-0.5 rounded-full flex-shrink-0 whitespace-nowrap">↑ Tracking</span>
@@ -800,7 +800,7 @@ function SignalsTab({ account }: { account: AccountIntelligence }) {
 
               {/* Badges row */}
               <div className="flex items-center gap-2 flex-wrap">
-                <span className="text-[9px] font-bold text-[#6B4EFF] bg-[#EEE9FF] border border-[#6B4EFF]/20 px-2 py-0.5 rounded-full uppercase tracking-wide">AI Generated</span>
+                <span className="text-[9px] font-bold text-[#1A7340] bg-[#E8F5EE] border border-[#1A7340]/20 px-2 py-0.5 rounded-full uppercase tracking-wide">AI Generated</span>
                 {s.tags.slice(0, 2).map(t => (
                   <span key={t} className="text-[9px] font-semibold text-[#6B7280] bg-[#F5F6FA] border border-[#E2E4EA] px-1.5 py-0.5 rounded-full">{t}</span>
                 ))}
@@ -820,7 +820,7 @@ function SignalsTab({ account }: { account: AccountIntelligence }) {
                   <Clock className="w-2.5 h-2.5"/> Updated {s.timeAgo}
                 </span>
                 <div className="flex items-center gap-1.5">
-                  <button className="w-5 h-5 flex items-center justify-center text-[#C4C9D4] hover:text-[#6B4EFF] transition-colors"><Edit2 className="w-3 h-3"/></button>
+                  <button className="w-5 h-5 flex items-center justify-center text-[#C4C9D4] hover:text-[#1A7340] transition-colors"><Edit2 className="w-3 h-3"/></button>
                   <button className="w-5 h-5 flex items-center justify-center text-[#C4C9D4] hover:text-rose-500 transition-colors"><Trash2 className="w-3 h-3"/></button>
                   <button className="w-5 h-5 flex items-center justify-center text-[#C4C9D4] hover:text-[#374151] transition-colors"><MoreHorizontal className="w-3 h-3"/></button>
                 </div>
@@ -831,19 +831,19 @@ function SignalsTab({ account }: { account: AccountIntelligence }) {
 
         {/* Always show whitespace-derived signals as extra cards */}
         {account.whitespaces.slice(0, Math.max(0, 4 - filtered.length)).map(ws => (
-          <div key={ws.id} className="bg-white border border-[#E2E4EA] rounded-2xl p-4 shadow-sm space-y-3 hover:border-[#6B4EFF]/20 transition-all">
+          <div key={ws.id} className="bg-white border border-[#E2E4EA] rounded-2xl p-4 shadow-sm space-y-3 hover:border-[#1A7340]/20 transition-all">
             <div className="flex items-start justify-between gap-2">
               <div className="flex items-start gap-2.5 flex-1 min-w-0">
-                <div className="w-7 h-7 bg-violet-50 rounded-lg flex items-center justify-center flex-shrink-0 mt-0.5">
-                  <Layers className="w-3.5 h-3.5 text-violet-600"/>
+                <div className="w-7 h-7 bg-emerald-50 rounded-lg flex items-center justify-center flex-shrink-0 mt-0.5">
+                  <Layers className="w-3.5 h-3.5 text-emerald-700"/>
                 </div>
-                <p className="text-xs font-bold text-[#6B4EFF] leading-snug hover:underline cursor-pointer flex-1 min-w-0">{ws.title}</p>
+                <p className="text-xs font-bold text-[#1A7340] leading-snug hover:underline cursor-pointer flex-1 min-w-0">{ws.title}</p>
               </div>
-              <span className={`text-[9px] font-bold px-1.5 py-0.5 rounded-full flex-shrink-0 ${ws.status === "Act Now" ? "text-[#6B4EFF] bg-[#EEE9FF] border border-[#6B4EFF]/20" : "text-slate-600 bg-slate-50 border border-slate-200"}`}>{ws.status}</span>
+              <span className={`text-[9px] font-bold px-1.5 py-0.5 rounded-full flex-shrink-0 ${ws.status === "Act Now" ? "text-[#1A7340] bg-[#E8F5EE] border border-[#1A7340]/20" : "text-slate-600 bg-slate-50 border border-slate-200"}`}>{ws.status}</span>
             </div>
             <p className="text-[10px] text-[#6B7280] leading-relaxed">{ws.summary}</p>
             <div className="flex items-center gap-2">
-              <span className="text-[9px] font-bold text-[#6B4EFF] bg-[#EEE9FF] border border-[#6B4EFF]/20 px-2 py-0.5 rounded-full uppercase tracking-wide">AI Generated</span>
+              <span className="text-[9px] font-bold text-[#1A7340] bg-[#E8F5EE] border border-[#1A7340]/20 px-2 py-0.5 rounded-full uppercase tracking-wide">AI Generated</span>
             </div>
             <div className="flex items-center gap-2">
               <span className="text-[9px] font-bold text-emerald-600">↑ POSITIVE {ws.activeSignals * 6}</span>
@@ -853,7 +853,7 @@ function SignalsTab({ account }: { account: AccountIntelligence }) {
             <div className="flex items-center justify-between pt-2 border-t border-[#F5F6FA]">
               <span className="flex items-center gap-1 text-[9px] text-[#9CA3AF]"><Clock className="w-2.5 h-2.5"/> Updated 3 days ago</span>
               <div className="flex items-center gap-1.5">
-                <button className="w-5 h-5 flex items-center justify-center text-[#C4C9D4] hover:text-[#6B4EFF]"><Edit2 className="w-3 h-3"/></button>
+                <button className="w-5 h-5 flex items-center justify-center text-[#C4C9D4] hover:text-[#1A7340]"><Edit2 className="w-3 h-3"/></button>
                 <button className="w-5 h-5 flex items-center justify-center text-[#C4C9D4] hover:text-rose-500"><Trash2 className="w-3 h-3"/></button>
               </div>
             </div>
@@ -883,12 +883,12 @@ function OrgChartTab({ account }: { account: AccountIntelligence }) {
 
   const byLevel = [0,1,2,3].map(l => generated.filter(n => n.level === l));
 
-  const levelColors = ["bg-[#6B4EFF] text-white","bg-[#EEE9FF] text-[#6B4EFF]","bg-[#F5F6FA] text-[#374151]","bg-white text-[#6B7280] border border-[#E2E4EA]"];
+  const levelColors = ["bg-[#1A7340] text-white","bg-[#E8F5EE] text-[#1A7340]","bg-[#F5F6FA] text-[#374151]","bg-white text-[#6B7280] border border-[#E2E4EA]"];
 
   return (
     <div className="bg-white border border-[#E2E4EA] rounded-2xl p-6 shadow-sm">
       <div className="flex items-center gap-2 mb-6">
-        <Network className="w-4 h-4 text-[#6B4EFF]"/>
+        <Network className="w-4 h-4 text-[#1A7340]"/>
         <h3 className="text-sm font-black text-[#111827]">Organisational Hierarchy</h3>
         <span className="text-[10px] text-[#9CA3AF] ml-2">{account.employees} employees · {account.operatesIn}</span>
       </div>
@@ -899,7 +899,7 @@ function OrgChartTab({ account }: { account: AccountIntelligence }) {
             <div className="flex flex-wrap gap-3">
               {nodes.map((node, i) => (
                 <div key={i} className={`rounded-xl px-4 py-3 flex items-center gap-2.5 ${levelColors[level]} shadow-sm hover:shadow-md transition-all cursor-pointer`}>
-                  <div className={`w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0 text-xs font-black ${level === 0 ? "bg-white/20 text-white" : "bg-white text-[#6B4EFF]"}`}>
+                  <div className={`w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0 text-xs font-black ${level === 0 ? "bg-white/20 text-white" : "bg-white text-[#1A7340]"}`}>
                     {node.name.split(" ").map((n: string)=>n[0]).join("").slice(0,2)}
                   </div>
                   <div>
@@ -907,7 +907,7 @@ function OrgChartTab({ account }: { account: AccountIntelligence }) {
                     <p className={`text-[9px] leading-tight ${level === 0 ? "text-white/70" : "text-[#9CA3AF]"}`}>{node.title.length > 28 ? node.title.slice(0,28)+"..." : node.title}</p>
                   </div>
                   {node.dm && (
-                    <span className={`text-[8px] font-black px-1.5 py-0.5 rounded-full flex-shrink-0 ${level === 0 ? "bg-white/20 text-white" : "text-[#6B4EFF] bg-[#EEE9FF]"}`}>DM</span>
+                    <span className={`text-[8px] font-black px-1.5 py-0.5 rounded-full flex-shrink-0 ${level === 0 ? "bg-white/20 text-white" : "text-[#1A7340] bg-[#E8F5EE]"}`}>DM</span>
                   )}
                 </div>
               ))}
@@ -916,10 +916,10 @@ function OrgChartTab({ account }: { account: AccountIntelligence }) {
         ))}
       </div>
       <div className="mt-6 pt-4 border-t border-[#F5F6FA] flex items-center gap-6 text-[10px] text-[#9CA3AF]">
-        <span className="flex items-center gap-1.5"><span className="w-3 h-3 rounded bg-[#6B4EFF]"/> Executive Leadership</span>
-        <span className="flex items-center gap-1.5"><span className="w-3 h-3 rounded bg-[#EEE9FF]"/> Senior Leadership</span>
+        <span className="flex items-center gap-1.5"><span className="w-3 h-3 rounded bg-[#1A7340]"/> Executive Leadership</span>
+        <span className="flex items-center gap-1.5"><span className="w-3 h-3 rounded bg-[#E8F5EE]"/> Senior Leadership</span>
         <span className="flex items-center gap-1.5"><span className="w-3 h-3 rounded bg-[#F5F6FA]"/> Department Heads</span>
-        <span className="flex items-center gap-1.5"><span className="text-[8px] font-black text-[#6B4EFF] bg-[#EEE9FF] px-1 py-0.5 rounded">DM</span> Decision Maker</span>
+        <span className="flex items-center gap-1.5"><span className="text-[8px] font-black text-[#1A7340] bg-[#E8F5EE] px-1 py-0.5 rounded">DM</span> Decision Maker</span>
       </div>
     </div>
   );
@@ -962,7 +962,7 @@ function RelationshipNetworkTab({ account }: { account: AccountIntelligence }) {
   ];
 
   const displayed = tab === "champion" ? allContacts.filter(c => c.isChampion) : allContacts.filter(c => !c.isChampion);
-  const colors = ["bg-rose-100 text-rose-700","bg-sky-100 text-sky-700","bg-violet-100 text-violet-700","bg-emerald-100 text-emerald-700","bg-amber-100 text-amber-700","bg-pink-100 text-pink-700","bg-indigo-100 text-indigo-700","bg-teal-100 text-teal-700"];
+  const colors = ["bg-rose-100 text-rose-700","bg-sky-100 text-sky-700","bg-violet-100 text-emerald-700","bg-emerald-100 text-emerald-700","bg-amber-100 text-amber-700","bg-pink-100 text-pink-700","bg-indigo-100 text-indigo-700","bg-teal-100 text-teal-700"];
 
   return (
     <div>
@@ -972,7 +972,7 @@ function RelationshipNetworkTab({ account }: { account: AccountIntelligence }) {
         <div className="flex items-center gap-2">
           {(["champion","advisor"] as const).map(t => (
             <button key={t} onClick={() => setTab(t)}
-              className={`text-xs font-bold px-3 py-1.5 rounded-lg transition-all ${tab === t ? "bg-[#6B4EFF] text-white" : "bg-white border border-[#E2E4EA] text-[#6B7280] hover:border-[#6B4EFF]/40"}`}>
+              className={`text-xs font-bold px-3 py-1.5 rounded-lg transition-all ${tab === t ? "bg-[#1A7340] text-white" : "bg-white border border-[#E2E4EA] text-[#6B7280] hover:border-[#1A7340]/40"}`}>
               {t === "champion" ? "Champion Contacts" : "Internal Advisors"}
             </button>
           ))}
@@ -982,18 +982,18 @@ function RelationshipNetworkTab({ account }: { account: AccountIntelligence }) {
       {/* Filters */}
       <div className="flex items-center gap-3 mb-5 flex-wrap">
         <select value={dept} onChange={e => setDept(e.target.value)}
-          className="text-xs border border-[#E2E4EA] rounded-lg px-3 py-1.5 text-[#374151] bg-white focus:outline-none focus:border-[#6B4EFF]">
+          className="text-xs border border-[#E2E4EA] rounded-lg px-3 py-1.5 text-[#374151] bg-white focus:outline-none focus:border-[#1A7340]">
           <option>All Departments</option>
           {["IT & Technology","Security","Digital","Finance","Engineering","Cloud","Product","Sales"].map(d => <option key={d}>{d}</option>)}
         </select>
         <select value={seniority} onChange={e => setSeniority(e.target.value)}
-          className="text-xs border border-[#E2E4EA] rounded-lg px-3 py-1.5 text-[#374151] bg-white focus:outline-none focus:border-[#6B4EFF]">
+          className="text-xs border border-[#E2E4EA] rounded-lg px-3 py-1.5 text-[#374151] bg-white focus:outline-none focus:border-[#1A7340]">
           <option>All Seniorities</option>
           {["C-Suite","VP","Director","Manager","Individual Contributor"].map(s => <option key={s}>{s}</option>)}
         </select>
         <div className="relative">
           <Search className="absolute left-2.5 top-1/2 -translate-y-1/2 w-3 h-3 text-[#C4C9D4]"/>
-          <input placeholder="Search contacts..." className="text-xs border border-[#E2E4EA] rounded-lg pl-7 pr-3 py-1.5 text-[#374151] bg-white focus:outline-none focus:border-[#6B4EFF] w-48"/>
+          <input placeholder="Search contacts..." className="text-xs border border-[#E2E4EA] rounded-lg pl-7 pr-3 py-1.5 text-[#374151] bg-white focus:outline-none focus:border-[#1A7340] w-48"/>
         </div>
         <div className="flex-1"/>
         <span className="text-xs text-[#9CA3AF]">{displayed.length} contact{displayed.length !== 1 ? "s" : ""}</span>
@@ -1002,7 +1002,7 @@ function RelationshipNetworkTab({ account }: { account: AccountIntelligence }) {
       {/* Contact grid */}
       <div className="grid grid-cols-3 gap-4">
         {displayed.map((c, i) => (
-          <div key={i} className="bg-white border border-[#E2E4EA] rounded-2xl p-4 shadow-sm hover:border-[#6B4EFF]/30 hover:shadow-md transition-all">
+          <div key={i} className="bg-white border border-[#E2E4EA] rounded-2xl p-4 shadow-sm hover:border-[#1A7340]/30 hover:shadow-md transition-all">
             <div className="flex items-start gap-3 mb-3">
               <div className={`w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0 text-sm font-black ${colors[i % colors.length]}`}>
                 {c.name.split(" ").map((n: string) => n[0]).join("").slice(0, 2)}
@@ -1013,7 +1013,7 @@ function RelationshipNetworkTab({ account }: { account: AccountIntelligence }) {
                     <p className="text-xs font-bold text-[#111827] truncate">{c.name}</p>
                     <p className="text-[10px] text-[#6B7280] leading-tight truncate">{c.title}</p>
                   </div>
-                  <button className="w-5 h-5 flex items-center justify-center text-[#C4C9D4] hover:text-[#6B4EFF] flex-shrink-0">
+                  <button className="w-5 h-5 flex items-center justify-center text-[#C4C9D4] hover:text-[#1A7340] flex-shrink-0">
                     <ChevronRight className="w-3 h-3"/>
                   </button>
                 </div>
@@ -1046,7 +1046,7 @@ function WorkforceTab({ account }: { account: AccountIntelligence }) {
 
   const DEPT_BREAKDOWN: Record<string, { dept: string; pct: number; growth: string; color: string }[]> = {
     "Financial Services": [
-      { dept:"IT & Technology",  pct:22, growth:"+8%",  color:"#6B4EFF" },
+      { dept:"IT & Technology",  pct:22, growth:"+8%",  color:"#1A7340" },
       { dept:"Operations",       pct:20, growth:"+2%",  color:"#10B981" },
       { dept:"Finance & Risk",   pct:18, growth:"+1%",  color:"#F59E0B" },
       { dept:"Digital Banking",  pct:15, growth:"+24%", color:"#3B82F6" },
@@ -1054,7 +1054,7 @@ function WorkforceTab({ account }: { account: AccountIntelligence }) {
       { dept:"Other",            pct:11, growth:"+4%",  color:"#8B5CF6" },
     ],
     "Telecommunications": [
-      { dept:"Network Engineering", pct:28, growth:"+12%", color:"#6B4EFF" },
+      { dept:"Network Engineering", pct:28, growth:"+12%", color:"#1A7340" },
       { dept:"IT & Cloud",          pct:20, growth:"+18%", color:"#10B981" },
       { dept:"Product & Strategy",  pct:16, growth:"+6%",  color:"#F59E0B" },
       { dept:"Customer Operations", pct:15, growth:"-2%",  color:"#3B82F6" },
@@ -1062,7 +1062,7 @@ function WorkforceTab({ account }: { account: AccountIntelligence }) {
       { dept:"Other",               pct:10, growth:"+3%",  color:"#8B5CF6" },
     ],
     "Manufacturing": [
-      { dept:"Engineering",    pct:30, growth:"+5%",  color:"#6B4EFF" },
+      { dept:"Engineering",    pct:30, growth:"+5%",  color:"#1A7340" },
       { dept:"Operations",     pct:25, growth:"+3%",  color:"#10B981" },
       { dept:"IT",             pct:15, growth:"+10%", color:"#F59E0B" },
       { dept:"Supply Chain",   pct:14, growth:"+2%",  color:"#3B82F6" },
@@ -1070,7 +1070,7 @@ function WorkforceTab({ account }: { account: AccountIntelligence }) {
       { dept:"Other",          pct:6,  growth:"+4%",  color:"#8B5CF6" },
     ],
     "Mining": [
-      { dept:"Operations",     pct:35, growth:"+4%",  color:"#6B4EFF" },
+      { dept:"Operations",     pct:35, growth:"+4%",  color:"#1A7340" },
       { dept:"Engineering",    pct:22, growth:"+8%",  color:"#10B981" },
       { dept:"IT & Digital",   pct:12, growth:"+22%", color:"#F59E0B" },
       { dept:"Safety",         pct:12, growth:"+6%",  color:"#3B82F6" },
@@ -1096,7 +1096,7 @@ function WorkforceTab({ account }: { account: AccountIntelligence }) {
       {/* Summary KPIs */}
       <div className="grid grid-cols-4 gap-4">
         {[
-          { label:"Total Headcount",    val:account.employees,        sub:"FY 2026",           color:"text-[#6B4EFF]" },
+          { label:"Total Headcount",    val:account.employees,        sub:"FY 2026",           color:"text-[#1A7340]" },
           { label:"Open Roles",         val:openRoles.toLocaleString(), sub:"Active postings",  color:"text-amber-600" },
           { label:"Tech Employees",     val:techRoles.toLocaleString(), sub:breakdown[0].dept, color:"text-sky-600"   },
           { label:"Dept Growth (IT)",   val:breakdown[0].growth,      sub:"YoY change",         color:"text-emerald-600" },
@@ -1113,7 +1113,7 @@ function WorkforceTab({ account }: { account: AccountIntelligence }) {
         {/* Department breakdown */}
         <div className="bg-white border border-[#E2E4EA] rounded-2xl p-5 shadow-sm">
           <div className="flex items-center gap-2 mb-4">
-            <BarChart2 className="w-4 h-4 text-[#6B4EFF]"/>
+            <BarChart2 className="w-4 h-4 text-[#1A7340]"/>
             <h3 className="text-sm font-black text-[#111827]">Department Breakdown</h3>
           </div>
           <div className="space-y-3">
@@ -1135,7 +1135,7 @@ function WorkforceTab({ account }: { account: AccountIntelligence }) {
         {/* Hiring trends */}
         <div className="bg-white border border-[#E2E4EA] rounded-2xl p-5 shadow-sm">
           <div className="flex items-center gap-2 mb-4">
-            <TrendingUp className="w-4 h-4 text-[#6B4EFF]"/>
+            <TrendingUp className="w-4 h-4 text-[#1A7340]"/>
             <h3 className="text-sm font-black text-[#111827]">Active Hiring Trends</h3>
           </div>
           <div className="space-y-3">
@@ -1164,7 +1164,7 @@ function WorkforceTab({ account }: { account: AccountIntelligence }) {
       {/* Tech investment signals */}
       <div className="bg-white border border-[#E2E4EA] rounded-2xl p-5 shadow-sm">
         <div className="flex items-center gap-2 mb-4">
-          <Zap className="w-4 h-4 text-[#6B4EFF]"/>
+          <Zap className="w-4 h-4 text-[#1A7340]"/>
           <h3 className="text-sm font-black text-[#111827]">Technology Investment Signals from Workforce Data</h3>
         </div>
         <div className="grid grid-cols-3 gap-3">
@@ -1173,8 +1173,8 @@ function WorkforceTab({ account }: { account: AccountIntelligence }) {
             { signal:"Cybersecurity Team Expansion", detail:"CISO-level hiring across multiple departments indicates security investment cycle", severity:"high" },
             { signal:"Network Modernisation Underway", detail:"Network Engineer roles growing alongside SD-WAN and cloud connectivity programmes", severity:"medium" },
           ].map((s, i) => (
-            <div key={i} className={`rounded-xl border p-3.5 ${i < 2 ? "bg-violet-50 border-violet-200" : "bg-sky-50 border-sky-200"}`}>
-              <p className={`text-xs font-bold mb-1 ${i < 2 ? "text-violet-700" : "text-sky-700"}`}>{s.signal}</p>
+            <div key={i} className={`rounded-xl border p-3.5 ${i < 2 ? "bg-emerald-50 border-emerald-200" : "bg-sky-50 border-sky-200"}`}>
+              <p className={`text-xs font-bold mb-1 ${i < 2 ? "text-emerald-700" : "text-sky-700"}`}>{s.signal}</p>
               <p className="text-[10px] text-[#6B7280] leading-relaxed">{s.detail}</p>
             </div>
           ))}
@@ -1205,7 +1205,7 @@ function CompetitorsTab({ account }: { account: AccountIntelligence }) {
             const pm = POSITION_META[c.position];
             const tm = THREAT_META[c.threat];
             return (
-              <div key={i} className="border border-[#E2E4EA] rounded-2xl p-4 hover:border-[#6B4EFF]/30 transition-all shadow-sm">
+              <div key={i} className="border border-[#E2E4EA] rounded-2xl p-4 hover:border-[#1A7340]/30 transition-all shadow-sm">
                 {/* Header */}
                 <div className="flex items-start justify-between gap-2 mb-3">
                   <div>
@@ -1240,8 +1240,8 @@ function CompetitorsTab({ account }: { account: AccountIntelligence }) {
 
                 {/* Actions */}
                 <div className="mt-3 pt-3 border-t border-[#F5F6FA] flex items-center gap-2">
-                  <button className="flex-1 text-[10px] font-bold text-[#6B4EFF] bg-[#EEE9FF] px-2 py-1.5 rounded-lg hover:bg-[#6B4EFF] hover:text-white transition-all text-center">Battle Card</button>
-                  <button className="flex-1 text-[10px] font-bold text-[#6B7280] border border-[#E2E4EA] px-2 py-1.5 rounded-lg hover:border-[#6B4EFF]/40 transition-all text-center">Win Strategy</button>
+                  <button className="flex-1 text-[10px] font-bold text-[#1A7340] bg-[#E8F5EE] px-2 py-1.5 rounded-lg hover:bg-[#1A7340] hover:text-white transition-all text-center">Battle Card</button>
+                  <button className="flex-1 text-[10px] font-bold text-[#6B7280] border border-[#E2E4EA] px-2 py-1.5 rounded-lg hover:border-[#1A7340]/40 transition-all text-center">Win Strategy</button>
                 </div>
               </div>
             );
@@ -1304,7 +1304,7 @@ export default function AccountIntelligencePage({ params }: { params?: { company
         {/* ── Breadcrumb ── */}
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2 text-xs font-semibold text-[#9CA3AF]">
-            <button onClick={() => navigate("/accounts")} className="flex items-center gap-1 hover:text-[#6B4EFF] transition-colors">
+            <button onClick={() => navigate("/accounts")} className="flex items-center gap-1 hover:text-[#1A7340] transition-colors">
               <ArrowLeft className="w-3.5 h-3.5"/> Enterprise Accounts
             </button>
             <ChevronRight className="w-3 h-3"/>
@@ -1322,7 +1322,7 @@ export default function AccountIntelligencePage({ params }: { params?: { company
         <div className="bg-white border border-[#E2E4EA] rounded-2xl p-5 shadow-sm">
           <div className="flex gap-5">
             <div className="w-16 h-16 bg-[#F5F6FA] border border-[#E2E4EA] rounded-2xl flex items-center justify-center flex-shrink-0">
-              <span className="text-2xl font-black text-[#6B4EFF]">{account.company[0]}</span>
+              <span className="text-2xl font-black text-[#1A7340]">{account.company[0]}</span>
             </div>
             <div className="flex-1 min-w-0">
               <div className="flex items-start gap-3 flex-wrap">
@@ -1335,7 +1335,7 @@ export default function AccountIntelligencePage({ params }: { params?: { company
                       </span>
                     )}
                     <span className="text-[10px] font-bold text-sky-700 bg-sky-50 border border-sky-200 px-2 py-0.5 rounded-full uppercase">{account.tier}</span>
-                    <span className="text-[10px] font-bold text-violet-700 bg-violet-50 border border-violet-200 px-2 py-0.5 rounded-full">{account.priority} PRIORITY</span>
+                    <span className="text-[10px] font-bold text-emerald-700 bg-emerald-50 border border-violet-200 px-2 py-0.5 rounded-full">{account.priority} PRIORITY</span>
                   </div>
                   <p className="text-sm text-[#6B7280] leading-relaxed max-w-2xl">{account.description}</p>
                   <div className="flex items-center gap-2 mt-2">
@@ -1348,13 +1348,13 @@ export default function AccountIntelligencePage({ params }: { params?: { company
                   </div>
                 </div>
                 <div className="flex flex-col gap-2 flex-shrink-0">
-                  <button className="flex items-center gap-2 bg-[#6B4EFF] text-white text-xs font-bold px-4 py-2.5 rounded-xl hover:bg-[#5a3de8] shadow-md hover:shadow-[0_4px_14px_rgba(107,78,255,.4)] transition-all whitespace-nowrap">
+                  <button className="flex items-center gap-2 bg-[#1A7340] text-white text-xs font-bold px-4 py-2.5 rounded-xl hover:bg-[#155E35] shadow-md hover:shadow-[0_4px_14px_rgba(26,115,64,.4)] transition-all whitespace-nowrap">
                     <Target className="w-3.5 h-3.5"/> Create Opportunity
                   </button>
-                  <button className="flex items-center gap-2 border border-[#E2E4EA] text-[#374151] text-xs font-bold px-4 py-2.5 rounded-xl hover:border-[#6B4EFF]/40 transition-colors whitespace-nowrap">
+                  <button className="flex items-center gap-2 border border-[#E2E4EA] text-[#374151] text-xs font-bold px-4 py-2.5 rounded-xl hover:border-[#1A7340]/40 transition-colors whitespace-nowrap">
                     <Download className="w-3.5 h-3.5"/> Export Full Report
                   </button>
-                  <button className="flex items-center gap-2 border border-[#E2E4EA] text-[#374151] text-xs font-bold px-4 py-2.5 rounded-xl hover:border-[#6B4EFF]/40 transition-colors whitespace-nowrap">
+                  <button className="flex items-center gap-2 border border-[#E2E4EA] text-[#374151] text-xs font-bold px-4 py-2.5 rounded-xl hover:border-[#1A7340]/40 transition-colors whitespace-nowrap">
                     <Share2 className="w-3.5 h-3.5"/> Share Analysis
                   </button>
                 </div>
@@ -1385,15 +1385,15 @@ export default function AccountIntelligencePage({ params }: { params?: { company
         <div className="relative">
           <div className="flex items-center justify-between mb-3">
             <div className="flex items-center gap-2">
-              <Layers className="w-4 h-4 text-[#6B4EFF]"/>
+              <Layers className="w-4 h-4 text-[#1A7340]"/>
               <h2 className="text-sm font-black text-[#111827]">Product Whitespaces</h2>
-              <span className="text-[10px] font-bold text-[#6B4EFF] bg-[#EEE9FF] px-2 py-0.5 rounded-full">{account.whitespaces.length} identified</span>
+              <span className="text-[10px] font-bold text-[#1A7340] bg-[#E8F5EE] px-2 py-0.5 rounded-full">{account.whitespaces.length} identified</span>
             </div>
             <div className="flex items-center gap-1.5">
-              <button onClick={() => scrollCarousel("left")} className="w-7 h-7 flex items-center justify-center rounded-lg border border-[#E2E4EA] text-[#9CA3AF] hover:border-[#6B4EFF]/40 hover:text-[#6B4EFF] transition-all bg-white">
+              <button onClick={() => scrollCarousel("left")} className="w-7 h-7 flex items-center justify-center rounded-lg border border-[#E2E4EA] text-[#9CA3AF] hover:border-[#1A7340]/40 hover:text-[#1A7340] transition-all bg-white">
                 <ChevronLeft className="w-3.5 h-3.5"/>
               </button>
-              <button onClick={() => scrollCarousel("right")} className="w-7 h-7 flex items-center justify-center rounded-lg border border-[#E2E4EA] text-[#9CA3AF] hover:border-[#6B4EFF]/40 hover:text-[#6B4EFF] transition-all bg-white">
+              <button onClick={() => scrollCarousel("right")} className="w-7 h-7 flex items-center justify-center rounded-lg border border-[#E2E4EA] text-[#9CA3AF] hover:border-[#1A7340]/40 hover:text-[#1A7340] transition-all bg-white">
                 <ChevronRight className="w-3.5 h-3.5"/>
               </button>
             </div>
@@ -1413,9 +1413,9 @@ export default function AccountIntelligencePage({ params }: { params?: { company
                 <button
                   key={tab.id}
                   onClick={() => setActiveTab(tab.id)}
-                  className={`flex items-center gap-2 px-5 py-3.5 text-xs font-bold whitespace-nowrap flex-shrink-0 border-b-2 transition-all ${isActive ? "border-[#6B4EFF] text-[#6B4EFF] bg-[#EEE9FF]/30" : "border-transparent text-[#9CA3AF] hover:text-[#374151] hover:border-[#E2E4EA]"}`}
+                  className={`flex items-center gap-2 px-5 py-3.5 text-xs font-bold whitespace-nowrap flex-shrink-0 border-b-2 transition-all ${isActive ? "border-[#1A7340] text-[#1A7340] bg-[#E8F5EE]/30" : "border-transparent text-[#9CA3AF] hover:text-[#374151] hover:border-[#E2E4EA]"}`}
                 >
-                  <Icon className={`w-3.5 h-3.5 ${isActive ? "text-[#6B4EFF]" : ""}`}/>
+                  <Icon className={`w-3.5 h-3.5 ${isActive ? "text-[#1A7340]" : ""}`}/>
                   {tab.label}
                 </button>
               );

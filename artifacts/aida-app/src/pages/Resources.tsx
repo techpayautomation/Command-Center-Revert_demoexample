@@ -59,8 +59,8 @@ export default function Resources() {
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           {resources.map((res) => (
             <div key={res.title} className="bg-white border border-[#E2E4EA] rounded-lg p-8 shadow-sm flex flex-col">
-              <div className="w-10 h-10 bg-[#EEE9FF] rounded-lg flex items-center justify-center mb-4">
-                <res.icon className="w-5 h-5 text-[#6B4EFF]" />
+              <div className="w-10 h-10 bg-[#E8F5EE] rounded-lg flex items-center justify-center mb-4">
+                <res.icon className="w-5 h-5 text-[#1A7340]" />
               </div>
               <h3 className="text-lg font-bold text-[#111827] mb-4">{res.title}</h3>
               <ul className="space-y-2 mb-6 flex-1">
@@ -68,7 +68,7 @@ export default function Resources() {
                   <li key={item} className={`text-sm ${res.isLibrary ? "" : "text-[#374151]"}`}>
                     {res.isLibrary ? (
                       <span className="inline-flex items-center gap-2 bg-[#F5F6FA] border border-[#E2E4EA] text-[#374151] px-3 py-1.5 rounded-lg w-full">
-                        <span className="w-1.5 h-1.5 rounded-full bg-[#6B4EFF] flex-shrink-0" />
+                        <span className="w-1.5 h-1.5 rounded-full bg-[#1A7340] flex-shrink-0" />
                         {item}
                       </span>
                     ) : (
@@ -82,7 +82,7 @@ export default function Resources() {
               </ul>
               <Link
                 href={res.href}
-                className="text-[#6B4EFF] text-sm font-semibold hover:underline flex items-center gap-1"
+                className="text-[#1A7340] text-sm font-semibold hover:underline flex items-center gap-1"
                 data-testid={`resource-cta-${res.title.toLowerCase().replace(/\s+/g, "-")}`}
               >
                 {res.cta}
@@ -101,14 +101,14 @@ export default function Resources() {
           <div className="mt-8 flex flex-col sm:flex-row gap-4 justify-center">
             <Link
               href="/signup"
-              className="bg-[#6B4EFF] text-white font-semibold px-6 py-3 rounded-lg hover:bg-[#5a3de8] transition-colors flex items-center justify-center gap-2"
+              className="bg-[#1A7340] text-white font-semibold px-6 py-3 rounded-lg hover:bg-[#155E35] transition-colors flex items-center justify-center gap-2"
               data-testid="resources-book-assessment"
             >
               Book Assessment <ArrowRight className="w-4 h-4" />
             </Link>
             <Link
               href="/contact"
-              className="border border-[#6B4EFF] text-[#6B4EFF] font-semibold px-6 py-3 rounded-lg hover:bg-[#EEE9FF] transition-colors"
+              className="border border-[#1A7340] text-[#1A7340] font-semibold px-6 py-3 rounded-lg hover:bg-[#E8F5EE] transition-colors"
               data-testid="resources-contact"
             >
               Contact Us

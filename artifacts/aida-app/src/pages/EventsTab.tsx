@@ -72,7 +72,7 @@ const OEM_COLOR: Record<string, string> = {
   Cisco: "text-sky-700 bg-sky-50 border-sky-200",
   AWS:   "text-amber-700 bg-amber-50 border-amber-200",
   HPE:   "text-emerald-700 bg-emerald-50 border-emerald-200",
-  Multi: "text-violet-700 bg-violet-50 border-violet-200",
+  Multi: "text-emerald-700 bg-emerald-50 border-emerald-200",
 };
 
 const RSVP_META: Record<RSVP, { label: string; icon: typeof CheckCircle2; color: string; bg: string; border: string }> = {
@@ -85,7 +85,7 @@ const RSVP_META: Record<RSVP, { label: string; icon: typeof CheckCircle2; color:
 const POST_ACTION_META: Record<PostAction, { label: string; icon: typeof Mail; color: string; bg: string }> = {
   none:      { label:"Skip",         icon:X,              color:"text-slate-500",   bg:"bg-slate-100"    },
   email:     { label:"Send Email",   icon:Mail,           color:"text-sky-700",     bg:"bg-sky-50"       },
-  crm:       { label:"Push to CRM",  icon:Database,       color:"text-violet-700",  bg:"bg-violet-50"    },
+  crm:       { label:"Push to CRM",  icon:Database,       color:"text-emerald-700",  bg:"bg-emerald-50"    },
   whatsapp:  { label:"WhatsApp",     icon:MessageCircle,  color:"text-emerald-700", bg:"bg-emerald-50"   },
 };
 
@@ -116,15 +116,15 @@ function EventCard({ event, onClick }: { event: AppEvent; onClick: () => void })
   const d = new Date(event.date);
   const isPast = d < new Date();
   return (
-    <button onClick={onClick} className="w-full text-left bg-white border border-[#E2E4EA] rounded-2xl p-5 hover:border-[#6B4EFF]/40 hover:shadow-[0_4px_16px_rgba(107,78,255,0.1)] transition-all group">
+    <button onClick={onClick} className="w-full text-left bg-white border border-[#E2E4EA] rounded-2xl p-5 hover:border-[#1A7340]/40 hover:shadow-[0_4px_16px_rgba(26,115,64,0.1)] transition-all group">
       <div className="flex items-start gap-4">
-        <div className="flex flex-col items-center justify-center bg-[#EEE9FF] rounded-xl px-3 py-2 min-w-[52px] flex-shrink-0">
-          <span className="text-[10px] font-bold text-[#6B4EFF] uppercase">{d.toLocaleDateString("en-GB",{month:"short"})}</span>
-          <span className="text-xl font-black text-[#6B4EFF] leading-none">{d.getDate()}</span>
+        <div className="flex flex-col items-center justify-center bg-[#E8F5EE] rounded-xl px-3 py-2 min-w-[52px] flex-shrink-0">
+          <span className="text-[10px] font-bold text-[#1A7340] uppercase">{d.toLocaleDateString("en-GB",{month:"short"})}</span>
+          <span className="text-xl font-black text-[#1A7340] leading-none">{d.getDate()}</span>
         </div>
         <div className="flex-1 min-w-0">
           <div className="flex items-center gap-2 mb-0.5">
-            <p className="text-sm font-bold text-[#111827] group-hover:text-[#6B4EFF] transition-colors">{event.name}</p>
+            <p className="text-sm font-bold text-[#111827] group-hover:text-[#1A7340] transition-colors">{event.name}</p>
             <span className={`text-[9px] font-bold px-2 py-0.5 rounded-full border ${isPast || event.status==="completed" ? "text-emerald-700 bg-emerald-50 border-emerald-200" : "text-amber-700 bg-amber-50 border-amber-200"}`}>
               {isPast || event.status==="completed" ? "Completed" : "Upcoming"}
             </span>
@@ -136,7 +136,7 @@ function EventCard({ event, onClick }: { event: AppEvent; onClick: () => void })
           </div>
           <p className="text-[11px] text-[#6B7280] mt-1 line-clamp-1">{event.brief}</p>
         </div>
-        <ChevronDown className="w-4 h-4 text-[#C4C9D4] group-hover:text-[#6B4EFF] -rotate-90 flex-shrink-0 mt-1"/>
+        <ChevronDown className="w-4 h-4 text-[#C4C9D4] group-hover:text-[#1A7340] -rotate-90 flex-shrink-0 mt-1"/>
       </div>
     </button>
   );
@@ -159,8 +159,8 @@ function ContactSelector({
     <div className="fixed inset-0 z-50 flex items-start justify-end p-4" style={{background:"rgba(17,24,39,0.4)",backdropFilter:"blur(4px)"}} onClick={onClose}>
       <div className="bg-white rounded-2xl shadow-2xl w-full max-w-lg h-[calc(100vh-32px)] flex flex-col" onClick={e=>e.stopPropagation()}>
         <div className="px-5 py-4 border-b border-[#E2E4EA] flex items-center gap-3">
-          <div className="w-8 h-8 bg-[#EEE9FF] rounded-xl flex items-center justify-center flex-shrink-0">
-            <UserCheck className="w-4 h-4 text-[#6B4EFF]"/>
+          <div className="w-8 h-8 bg-[#E8F5EE] rounded-xl flex items-center justify-center flex-shrink-0">
+            <UserCheck className="w-4 h-4 text-[#1A7340]"/>
           </div>
           <div className="flex-1">
             <p className="text-sm font-black text-[#111827]">Add Contacts to Event</p>
@@ -175,16 +175,16 @@ function ContactSelector({
           <div className="relative">
             <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-[#9CA3AF]"/>
             <input value={query} onChange={e=>setQuery(e.target.value)} placeholder="Search contacts…"
-              className="w-full pl-9 pr-3 py-2 text-xs bg-[#F5F6FA] border border-[#E2E4EA] rounded-xl outline-none focus:border-[#6B4EFF]/50"/>
+              className="w-full pl-9 pr-3 py-2 text-xs bg-[#F5F6FA] border border-[#E2E4EA] rounded-xl outline-none focus:border-[#1A7340]/50"/>
           </div>
           <div className="flex gap-2">
             <select value={filterOem} onChange={e=>setFilterOem(e.target.value)}
-              className="flex-1 text-[10px] font-semibold text-[#374151] bg-[#F5F6FA] border border-[#E2E4EA] rounded-lg px-2 py-1.5 outline-none focus:border-[#6B4EFF]/50 cursor-pointer">
+              className="flex-1 text-[10px] font-semibold text-[#374151] bg-[#F5F6FA] border border-[#E2E4EA] rounded-lg px-2 py-1.5 outline-none focus:border-[#1A7340]/50 cursor-pointer">
               <option value="">All OEMs</option>
               {["Cisco","AWS","HPE"].map(o=><option key={o} value={o}>{o}</option>)}
             </select>
             <select value={filterIndustry} onChange={e=>setFilterIndustry(e.target.value)}
-              className="flex-1 text-[10px] font-semibold text-[#374151] bg-[#F5F6FA] border border-[#E2E4EA] rounded-lg px-2 py-1.5 outline-none focus:border-[#6B4EFF]/50 cursor-pointer">
+              className="flex-1 text-[10px] font-semibold text-[#374151] bg-[#F5F6FA] border border-[#E2E4EA] rounded-lg px-2 py-1.5 outline-none focus:border-[#1A7340]/50 cursor-pointer">
               <option value="">All Industries</option>
               {["Financial Services","Telecommunications","Manufacturing","Mining"].map(i=><option key={i} value={i}>{i}</option>)}
             </select>
@@ -196,8 +196,8 @@ function ContactSelector({
             const isSelected = selected.has(c.id);
             return (
               <button key={c.id} onClick={()=>onToggle(c.id)}
-                className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-xl mb-1 text-left transition-colors ${isSelected?"bg-[#EEE9FF] border border-[#6B4EFF]/20":"hover:bg-[#F5F6FA]"}`}>
-                <div className="w-8 h-8 bg-[#6B4EFF] rounded-xl flex items-center justify-center flex-shrink-0 text-[10px] font-black text-white">
+                className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-xl mb-1 text-left transition-colors ${isSelected?"bg-[#E8F5EE] border border-[#1A7340]/20":"hover:bg-[#F5F6FA]"}`}>
+                <div className="w-8 h-8 bg-[#1A7340] rounded-xl flex items-center justify-center flex-shrink-0 text-[10px] font-black text-white">
                   {c.contact.split(" ").map(n=>n[0]).join("").slice(0,2)}
                 </div>
                 <div className="flex-1 min-w-0">
@@ -205,7 +205,7 @@ function ContactSelector({
                   <p className="text-[10px] text-[#9CA3AF] truncate">{c.title} · {c.company}</p>
                 </div>
                 <span className={`text-[9px] font-bold px-1.5 py-0.5 rounded-full border ${OEM_COLOR[c.oem]}`}>{c.oem}</span>
-                {isSelected && <CheckCircle2 className="w-4 h-4 text-[#6B4EFF] flex-shrink-0"/>}
+                {isSelected && <CheckCircle2 className="w-4 h-4 text-[#1A7340] flex-shrink-0"/>}
               </button>
             );
           })}
@@ -218,9 +218,9 @@ function ContactSelector({
         </div>
 
         <div className="px-4 py-4 border-t border-[#E2E4EA] flex gap-2">
-          <button onClick={onClose} className="flex-1 border border-[#E2E4EA] text-xs font-bold text-[#374151] py-2.5 rounded-xl hover:border-[#6B4EFF]/40">Cancel</button>
+          <button onClick={onClose} className="flex-1 border border-[#E2E4EA] text-xs font-bold text-[#374151] py-2.5 rounded-xl hover:border-[#1A7340]/40">Cancel</button>
           <button onClick={onClose} disabled={selected.size===0}
-            className="flex-1 bg-[#6B4EFF] text-white text-xs font-bold py-2.5 rounded-xl hover:bg-[#5a3de8] disabled:opacity-40 disabled:cursor-not-allowed">
+            className="flex-1 bg-[#1A7340] text-white text-xs font-bold py-2.5 rounded-xl hover:bg-[#155E35] disabled:opacity-40 disabled:cursor-not-allowed">
             Add {selected.size > 0 ? `${selected.size} Contacts` : "Contacts"}
           </button>
         </div>
@@ -236,7 +236,7 @@ function RSVPBar({ attendees }: { attendees: Attendee[] }) {
   return (
     <div className="bg-white border border-[#E2E4EA] rounded-2xl p-5">
       <div className="flex items-center gap-2 mb-4">
-        <BarChart3 className="w-4 h-4 text-[#6B4EFF]"/>
+        <BarChart3 className="w-4 h-4 text-[#1A7340]"/>
         <h3 className="text-sm font-black text-[#111827]">RSVP Status</h3>
         <span className="text-[10px] text-[#9CA3AF] ml-auto">{total} invited</span>
       </div>
@@ -291,7 +291,7 @@ function AttendeesTable({ attendees, inviteSent }: { attendees: Attendee[]; invi
               const Icon = meta.icon;
               return (
                 <div key={a.id} className="flex items-center gap-3 px-5 py-3">
-                  <div className="w-8 h-8 bg-[#EEE9FF] rounded-xl flex items-center justify-center flex-shrink-0 text-[10px] font-black text-[#6B4EFF]">
+                  <div className="w-8 h-8 bg-[#E8F5EE] rounded-xl flex items-center justify-center flex-shrink-0 text-[10px] font-black text-[#1A7340]">
                     {a.contact.split(" ").map(n=>n[0]).join("").slice(0,2)}
                   </div>
                   <div className="flex-1 min-w-0">
@@ -322,7 +322,7 @@ function EngagementSequence({ emails, onSend }: { emails: EngageEmail[]; onSend:
       <div className="space-y-2">
         {emails.map((e, i) => (
           <div key={e.id} className={`flex items-center gap-3 px-4 py-3 rounded-xl border transition-all ${e.sent ? "bg-emerald-50 border-emerald-200" : "bg-[#FAFAFA] border-[#E2E4EA]"}`}>
-            <div className={`w-7 h-7 rounded-xl flex items-center justify-center flex-shrink-0 text-xs font-black ${e.sent ? "bg-emerald-500 text-white" : "bg-[#EEE9FF] text-[#6B4EFF]"}`}>{i+1}</div>
+            <div className={`w-7 h-7 rounded-xl flex items-center justify-center flex-shrink-0 text-xs font-black ${e.sent ? "bg-emerald-500 text-white" : "bg-[#E8F5EE] text-[#1A7340]"}`}>{i+1}</div>
             <div className="flex-1 min-w-0">
               <p className="text-xs font-bold text-[#111827]">{e.label}</p>
               <p className="text-[10px] text-[#9CA3AF]">{e.daysFromNow===0?"Day of event":`T-${e.daysFromNow} day${e.daysFromNow>1?"s":""}`}</p>
@@ -335,7 +335,7 @@ function EngagementSequence({ emails, onSend }: { emails: EngageEmail[]; onSend:
               <span className="flex items-center gap-1 text-[10px] font-bold text-amber-600"><Loader2 className="w-3 h-3 animate-spin"/>Sending…</span>
             ) : (
               <button onClick={()=>onSend(e.id)}
-                className="flex items-center gap-1 text-[10px] font-bold text-[#6B4EFF] bg-[#EEE9FF] border border-[#6B4EFF]/20 px-2.5 py-1 rounded-xl hover:bg-[#6B4EFF] hover:text-white transition-all">
+                className="flex items-center gap-1 text-[10px] font-bold text-[#1A7340] bg-[#E8F5EE] border border-[#1A7340]/20 px-2.5 py-1 rounded-xl hover:bg-[#1A7340] hover:text-white transition-all">
                 <Send className="w-3 h-3"/>Send Now
               </button>
             )}
@@ -354,7 +354,7 @@ function PostEventRow({
   return (
     <div className={`border rounded-2xl overflow-hidden transition-all ${attendee.postSent ? "border-emerald-200 bg-emerald-50/40" : "border-[#E2E4EA] bg-white"}`}>
       <button onClick={()=>setExpanded(v=>!v)} className="w-full flex items-center gap-3 px-4 py-3.5 hover:bg-[#FAFAFA] transition-colors text-left">
-        <div className="w-9 h-9 bg-[#EEE9FF] rounded-xl flex items-center justify-center flex-shrink-0 text-xs font-black text-[#6B4EFF]">
+        <div className="w-9 h-9 bg-[#E8F5EE] rounded-xl flex items-center justify-center flex-shrink-0 text-xs font-black text-[#1A7340]">
           {attendee.contact.split(" ").map(n=>n[0]).join("").slice(0,2)}
         </div>
         <div className="flex-1 min-w-0">
@@ -366,7 +366,7 @@ function PostEventRow({
         </div>
         <div className="flex items-center gap-2 mr-2">
           {attendee.postNotes ? (
-            <span className="text-[9px] font-bold text-[#6B4EFF] bg-[#EEE9FF] border border-[#6B4EFF]/20 px-2 py-0.5 rounded-full">Notes added</span>
+            <span className="text-[9px] font-bold text-[#1A7340] bg-[#E8F5EE] border border-[#1A7340]/20 px-2 py-0.5 rounded-full">Notes added</span>
           ) : (
             <span className="text-[9px] font-bold text-[#C4C9D4] bg-[#F5F6FA] border border-[#E2E4EA] px-2 py-0.5 rounded-full">No notes yet</span>
           )}
@@ -383,7 +383,7 @@ function PostEventRow({
               onChange={e=>onNotesChange(attendee.id, e.target.value)}
               placeholder={`What did you discuss with ${attendee.contact.split(" ")[0]}? Key interests, objections, next steps…`}
               rows={4}
-              className="w-full text-xs border border-[#E2E4EA] rounded-xl px-3 py-2.5 focus:outline-none focus:border-[#6B4EFF]/50 text-[#374151] bg-white resize-none leading-relaxed"
+              className="w-full text-xs border border-[#E2E4EA] rounded-xl px-3 py-2.5 focus:outline-none focus:border-[#1A7340]/50 text-[#374151] bg-white resize-none leading-relaxed"
             />
           </div>
           <div>
@@ -395,7 +395,7 @@ function PostEventRow({
                 const isSelected = attendee.postAction === a;
                 return (
                   <button key={a} onClick={()=>onActionChange(attendee.id, a)}
-                    className={`flex items-center gap-1.5 text-xs font-bold px-3 py-2 rounded-xl border transition-all ${isSelected ? "bg-[#6B4EFF] text-white border-[#6B4EFF] shadow-md" : "bg-white text-[#374151] border-[#E2E4EA] hover:border-[#6B4EFF]/40"}`}>
+                    className={`flex items-center gap-1.5 text-xs font-bold px-3 py-2 rounded-xl border transition-all ${isSelected ? "bg-[#1A7340] text-white border-[#1A7340] shadow-md" : "bg-white text-[#374151] border-[#E2E4EA] hover:border-[#1A7340]/40"}`}>
                     <Icon className="w-3 h-3"/>{meta.label}
                   </button>
                 );
@@ -404,7 +404,7 @@ function PostEventRow({
           </div>
           <div className="flex justify-end">
             <button onClick={()=>onSend(attendee.id)} disabled={!attendee.postNotes && attendee.postAction==="none" || attendee.postSent}
-              className="flex items-center gap-1.5 bg-[#6B4EFF] text-white text-xs font-bold px-4 py-2.5 rounded-xl hover:bg-[#5a3de8] disabled:opacity-40 disabled:cursor-not-allowed shadow-md transition-all">
+              className="flex items-center gap-1.5 bg-[#1A7340] text-white text-xs font-bold px-4 py-2.5 rounded-xl hover:bg-[#155E35] disabled:opacity-40 disabled:cursor-not-allowed shadow-md transition-all">
               {attendee.postSent ? <><CheckCircle2 className="w-3.5 h-3.5"/>Done</> : <><Send className="w-3.5 h-3.5"/>Save & {attendee.postAction==="none"?"Mark Done":POST_ACTION_META[attendee.postAction].label}</>}
             </button>
           </div>
@@ -435,8 +435,8 @@ function CreateEventModal({ onClose, onCreate }: { onClose: () => void; onCreate
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4" style={{background:"rgba(17,24,39,0.5)",backdropFilter:"blur(4px)"}} onClick={onClose}>
       <div className="bg-white rounded-2xl shadow-2xl w-full max-w-lg" onClick={e=>e.stopPropagation()}>
         <div className="px-5 py-4 border-b border-[#E2E4EA] flex items-center gap-3">
-          <div className="w-9 h-9 bg-[#EEE9FF] rounded-xl flex items-center justify-center">
-            <Calendar className="w-4.5 h-4.5 text-[#6B4EFF]"/>
+          <div className="w-9 h-9 bg-[#E8F5EE] rounded-xl flex items-center justify-center">
+            <Calendar className="w-4.5 h-4.5 text-[#1A7340]"/>
           </div>
           <div className="flex-1">
             <p className="text-sm font-black text-[#111827]">Create New Event</p>
@@ -448,25 +448,25 @@ function CreateEventModal({ onClose, onCreate }: { onClose: () => void; onCreate
           <div>
             <label className="text-[10px] font-bold text-[#9CA3AF] uppercase mb-1.5 block">Event Name *</label>
             <input value={name} onChange={e=>setName(e.target.value)} placeholder="e.g. AIDA Enterprise Summit 2026"
-              className="w-full text-sm border border-[#E2E4EA] rounded-xl px-3 py-2.5 focus:outline-none focus:border-[#6B4EFF]/50 text-[#111827]"/>
+              className="w-full text-sm border border-[#E2E4EA] rounded-xl px-3 py-2.5 focus:outline-none focus:border-[#1A7340]/50 text-[#111827]"/>
           </div>
           <div className="grid grid-cols-2 gap-3">
             <div>
               <label className="text-[10px] font-bold text-[#9CA3AF] uppercase mb-1.5 block">Event Date *</label>
               <input type="date" value={date} onChange={e=>setDate(e.target.value)}
-                className="w-full text-sm border border-[#E2E4EA] rounded-xl px-3 py-2.5 focus:outline-none focus:border-[#6B4EFF]/50 text-[#374151]"/>
+                className="w-full text-sm border border-[#E2E4EA] rounded-xl px-3 py-2.5 focus:outline-none focus:border-[#1A7340]/50 text-[#374151]"/>
             </div>
             <div>
               <label className="text-[10px] font-bold text-[#9CA3AF] uppercase mb-1.5 block">Venue *</label>
               <input value={venue} onChange={e=>setVenue(e.target.value)} placeholder="e.g. Sandton Convention Centre"
-                className="w-full text-sm border border-[#E2E4EA] rounded-xl px-3 py-2.5 focus:outline-none focus:border-[#6B4EFF]/50 text-[#374151]"/>
+                className="w-full text-sm border border-[#E2E4EA] rounded-xl px-3 py-2.5 focus:outline-none focus:border-[#1A7340]/50 text-[#374151]"/>
             </div>
           </div>
           <div>
             <div className="flex items-center justify-between mb-1.5">
               <label className="text-[10px] font-bold text-[#9CA3AF] uppercase">Event Brief *</label>
               <button onClick={generateBrief} disabled={!name || generating}
-                className="flex items-center gap-1 text-[10px] font-bold text-[#6B4EFF] bg-[#EEE9FF] border border-[#6B4EFF]/20 px-2.5 py-1 rounded-lg hover:bg-[#6B4EFF] hover:text-white transition-all disabled:opacity-40">
+                className="flex items-center gap-1 text-[10px] font-bold text-[#1A7340] bg-[#E8F5EE] border border-[#1A7340]/20 px-2.5 py-1 rounded-lg hover:bg-[#1A7340] hover:text-white transition-all disabled:opacity-40">
                 {generating ? <Loader2 className="w-2.5 h-2.5 animate-spin"/> : <Sparkles className="w-2.5 h-2.5"/>}
                 {generating ? "Generating…" : "Generate with AI"}
               </button>
@@ -474,13 +474,13 @@ function CreateEventModal({ onClose, onCreate }: { onClose: () => void; onCreate
             <textarea value={brief} onChange={e=>setBrief(e.target.value)}
               placeholder="Describe the event purpose, target audience, and key themes…"
               rows={5}
-              className="w-full text-xs border border-[#E2E4EA] rounded-xl px-3 py-2.5 focus:outline-none focus:border-[#6B4EFF]/50 text-[#374151] resize-none leading-relaxed"/>
+              className="w-full text-xs border border-[#E2E4EA] rounded-xl px-3 py-2.5 focus:outline-none focus:border-[#1A7340]/50 text-[#374151] resize-none leading-relaxed"/>
           </div>
         </div>
         <div className="px-5 pb-5 flex gap-2">
-          <button onClick={onClose} className="flex-1 border border-[#E2E4EA] text-xs font-bold text-[#374151] py-2.5 rounded-xl hover:border-[#6B4EFF]/40">Cancel</button>
+          <button onClick={onClose} className="flex-1 border border-[#E2E4EA] text-xs font-bold text-[#374151] py-2.5 rounded-xl hover:border-[#1A7340]/40">Cancel</button>
           <button onClick={()=>{if(canCreate){onCreate({name,date,venue,brief});onClose();}}} disabled={!canCreate}
-            className="flex-1 bg-[#6B4EFF] text-white text-xs font-bold py-2.5 rounded-xl hover:bg-[#5a3de8] disabled:opacity-40 disabled:cursor-not-allowed shadow-md">
+            className="flex-1 bg-[#1A7340] text-white text-xs font-bold py-2.5 rounded-xl hover:bg-[#155E35] disabled:opacity-40 disabled:cursor-not-allowed shadow-md">
             Create Event
           </button>
         </div>
@@ -556,12 +556,12 @@ function EventDetail({
       {/* Header */}
       <div className="bg-white border border-[#E2E4EA] rounded-2xl p-5">
         <div className="flex items-start gap-4">
-          <button onClick={onBack} className="flex items-center gap-1.5 text-xs font-bold text-[#9CA3AF] hover:text-[#6B4EFF] transition-colors flex-shrink-0 mt-0.5">
+          <button onClick={onBack} className="flex items-center gap-1.5 text-xs font-bold text-[#9CA3AF] hover:text-[#1A7340] transition-colors flex-shrink-0 mt-0.5">
             <ChevronLeft className="w-3.5 h-3.5"/>Back
           </button>
-          <div className="flex flex-col items-center justify-center bg-[#EEE9FF] rounded-xl px-3 py-2 min-w-[52px] flex-shrink-0">
-            <span className="text-[9px] font-bold text-[#6B4EFF] uppercase">{d.toLocaleDateString("en-GB",{month:"short"})}</span>
-            <span className="text-xl font-black text-[#6B4EFF] leading-none">{d.getDate()}</span>
+          <div className="flex flex-col items-center justify-center bg-[#E8F5EE] rounded-xl px-3 py-2 min-w-[52px] flex-shrink-0">
+            <span className="text-[9px] font-bold text-[#1A7340] uppercase">{d.toLocaleDateString("en-GB",{month:"short"})}</span>
+            <span className="text-xl font-black text-[#1A7340] leading-none">{d.getDate()}</span>
           </div>
           <div className="flex-1 min-w-0">
             <div className="flex items-center gap-2 mb-0.5">
@@ -588,13 +588,13 @@ function EventDetail({
       {/* Sub-tabs */}
       <div className="flex items-center gap-2">
         <button onClick={()=>setSubTab("pre")}
-          className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold border transition-all ${subTab==="pre" ? "bg-[#6B4EFF] text-white border-[#6B4EFF] shadow-md" : "bg-white text-[#374151] border-[#E2E4EA] hover:border-[#6B4EFF]/40"}`}>
+          className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold border transition-all ${subTab==="pre" ? "bg-[#1A7340] text-white border-[#1A7340] shadow-md" : "bg-white text-[#374151] border-[#E2E4EA] hover:border-[#1A7340]/40"}`}>
           <Calendar className="w-3.5 h-3.5"/>Pre-Event
         </button>
         <button onClick={()=>{ if(isCompleted||attendees.some(a=>a.attended)) setSubTab("post"); }}
           className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold border transition-all relative
-            ${subTab==="post" ? "bg-[#6B4EFF] text-white border-[#6B4EFF] shadow-md"
-              : (isCompleted||attendees.some(a=>a.attended)) ? "bg-white text-[#374151] border-[#E2E4EA] hover:border-[#6B4EFF]/40"
+            ${subTab==="post" ? "bg-[#1A7340] text-white border-[#1A7340] shadow-md"
+              : (isCompleted||attendees.some(a=>a.attended)) ? "bg-white text-[#374151] border-[#E2E4EA] hover:border-[#1A7340]/40"
               : "bg-[#F5F6FA] text-[#C4C9D4] border-[#F0F1F5] cursor-default"}`}>
           <PartyPopper className="w-3.5 h-3.5"/>Post-Event
           {!(isCompleted||attendees.some(a=>a.attended)) && (
@@ -614,7 +614,7 @@ function EventDetail({
           {/* Contact selection + invite */}
           <div className="bg-white border border-[#E2E4EA] rounded-2xl p-5">
             <div className="flex items-center gap-2 mb-4">
-              <UserCheck className="w-4 h-4 text-[#6B4EFF]"/>
+              <UserCheck className="w-4 h-4 text-[#1A7340]"/>
               <h3 className="text-sm font-black text-[#111827]">Event Contacts</h3>
               <span className="ml-auto text-[10px] text-[#9CA3AF]">{selectedIds.size} contacts selected</span>
             </div>
@@ -626,7 +626,7 @@ function EventDetail({
                 </div>
                 <p className="text-sm font-semibold text-[#9CA3AF]">No contacts added yet</p>
                 <button onClick={()=>setShowSelector(true)}
-                  className="flex items-center gap-1.5 bg-[#6B4EFF] text-white text-xs font-bold px-4 py-2 rounded-xl hover:bg-[#5a3de8] shadow-md transition-all">
+                  className="flex items-center gap-1.5 bg-[#1A7340] text-white text-xs font-bold px-4 py-2 rounded-xl hover:bg-[#155E35] shadow-md transition-all">
                   <Plus className="w-3.5 h-3.5"/>Add Contacts from ICP
                 </button>
               </div>
@@ -638,7 +638,7 @@ function EventDetail({
                     if (!c) return null;
                     return (
                       <div key={id} className={`flex items-center gap-1.5 text-[10px] font-semibold px-2.5 py-1 rounded-full border ${OEM_COLOR[c.oem]}`}>
-                        <span className="w-4 h-4 bg-[#6B4EFF] rounded-full flex items-center justify-center text-[7px] font-black text-white flex-shrink-0">{c.company[0]}</span>
+                        <span className="w-4 h-4 bg-[#1A7340] rounded-full flex items-center justify-center text-[7px] font-black text-white flex-shrink-0">{c.company[0]}</span>
                         {c.contact}
                         {!inviteSent && (
                           <button onClick={()=>toggleContact(id)} className="ml-0.5 hover:text-rose-500 transition-colors">
@@ -652,12 +652,12 @@ function EventDetail({
                 <div className="flex items-center gap-2">
                   {!inviteSent && (
                     <button onClick={()=>setShowSelector(true)}
-                      className="flex items-center gap-1.5 border border-[#E2E4EA] text-xs font-bold text-[#374151] px-3 py-2 rounded-xl hover:border-[#6B4EFF]/40 transition-colors">
+                      className="flex items-center gap-1.5 border border-[#E2E4EA] text-xs font-bold text-[#374151] px-3 py-2 rounded-xl hover:border-[#1A7340]/40 transition-colors">
                       <Plus className="w-3.5 h-3.5"/>Add More
                     </button>
                   )}
                   <button onClick={sendInvites} disabled={inviteSending || inviteSent || selectedIds.size===0}
-                    className="flex items-center gap-1.5 bg-[#6B4EFF] text-white text-xs font-bold px-4 py-2 rounded-xl hover:bg-[#5a3de8] disabled:opacity-50 disabled:cursor-not-allowed shadow-md transition-all">
+                    className="flex items-center gap-1.5 bg-[#1A7340] text-white text-xs font-bold px-4 py-2 rounded-xl hover:bg-[#155E35] disabled:opacity-50 disabled:cursor-not-allowed shadow-md transition-all">
                     {inviteSending ? <><Loader2 className="w-3.5 h-3.5 animate-spin"/>Sending invites…</> :
                      inviteSent   ? <><CheckCircle2 className="w-3.5 h-3.5"/>Invites Sent</> :
                                     <><Send className="w-3.5 h-3.5"/>Send Invite Campaign</>}
@@ -684,9 +684,9 @@ function EventDetail({
       {/* POST-EVENT */}
       {subTab==="post" && (
         <div className="space-y-4">
-          <div className="bg-[#EEE9FF] border border-[#6B4EFF]/20 rounded-2xl px-4 py-3 flex items-center gap-3">
-            <PartyPopper className="w-4 h-4 text-[#6B4EFF] flex-shrink-0"/>
-            <p className="text-xs font-semibold text-[#6B4EFF]">
+          <div className="bg-[#E8F5EE] border border-[#1A7340]/20 rounded-2xl px-4 py-3 flex items-center gap-3">
+            <PartyPopper className="w-4 h-4 text-[#1A7340] flex-shrink-0"/>
+            <p className="text-xs font-semibold text-[#1A7340]">
               Event complete — add your notes for each attendee and choose how to follow up.
               {acceptedAttendees.length > 0 ? ` ${acceptedAttendees.length} attendees joined.` : ""}
             </p>
@@ -695,7 +695,7 @@ function EventDetail({
           {/* Summary stats */}
           <div className="grid grid-cols-4 gap-3">
             {[
-              { label:"Invited",   value:attendees.length,                            color:"text-[#6B4EFF]",   bg:"bg-[#EEE9FF]" },
+              { label:"Invited",   value:attendees.length,                            color:"text-[#1A7340]",   bg:"bg-[#E8F5EE]" },
               { label:"Attended",  value:acceptedAttendees.length,                    color:"text-emerald-600", bg:"bg-emerald-50" },
               { label:"Notes Added",value:attendees.filter(a=>a.postNotes).length,   color:"text-sky-600",     bg:"bg-sky-50"     },
               { label:"Actions Sent",value:attendees.filter(a=>a.postSent).length,   color:"text-amber-600",   bg:"bg-amber-50"   },
@@ -774,7 +774,7 @@ export default function EventsTab() {
               <p className="text-xs text-[#9CA3AF]">Create and manage enterprise events — invites, RSVP tracking, and post-event follow-ups</p>
             </div>
             <button onClick={()=>setShowCreate(true)}
-              className="flex items-center gap-1.5 bg-[#6B4EFF] text-white text-xs font-bold px-4 py-2.5 rounded-xl hover:bg-[#5a3de8] shadow-md hover:shadow-[0_4px_14px_rgba(107,78,255,.4)] transition-all">
+              className="flex items-center gap-1.5 bg-[#1A7340] text-white text-xs font-bold px-4 py-2.5 rounded-xl hover:bg-[#155E35] shadow-md hover:shadow-[0_4px_14px_rgba(26,115,64,.4)] transition-all">
               <Plus className="w-3.5 h-3.5"/>Create Event
             </button>
           </div>
@@ -782,15 +782,15 @@ export default function EventsTab() {
           {/* Events list */}
           {events.length === 0 ? (
             <div className="bg-white border border-[#E2E4EA] rounded-2xl py-20 flex flex-col items-center gap-4">
-              <div className="w-16 h-16 bg-[#EEE9FF] rounded-2xl flex items-center justify-center">
-                <Calendar className="w-8 h-8 text-[#6B4EFF]"/>
+              <div className="w-16 h-16 bg-[#E8F5EE] rounded-2xl flex items-center justify-center">
+                <Calendar className="w-8 h-8 text-[#1A7340]"/>
               </div>
               <div className="text-center">
                 <p className="text-sm font-bold text-[#374151]">No events yet</p>
                 <p className="text-xs text-[#9CA3AF] mt-1">Create your first event to start managing invites, RSVPs, and follow-ups</p>
               </div>
               <button onClick={()=>setShowCreate(true)}
-                className="flex items-center gap-1.5 bg-[#6B4EFF] text-white text-xs font-bold px-5 py-2.5 rounded-xl hover:bg-[#5a3de8] shadow-md transition-all">
+                className="flex items-center gap-1.5 bg-[#1A7340] text-white text-xs font-bold px-5 py-2.5 rounded-xl hover:bg-[#155E35] shadow-md transition-all">
                 <Plus className="w-3.5 h-3.5"/>Create Your First Event
               </button>
             </div>

@@ -1,4 +1,15 @@
-import { createContext, useContext, useState, ReactNode } from "react";
+import { createContext, useContext, useState, useEffect, ReactNode } from "react";
+
+/* ─── localStorage helpers ─── */
+function load<T>(key: string, fallback: T): T {
+  try {
+    const raw = localStorage.getItem(key);
+    return raw ? (JSON.parse(raw) as T) : fallback;
+  } catch { return fallback; }
+}
+function save<T>(key: string, val: T) {
+  try { localStorage.setItem(key, JSON.stringify(val)); } catch { /* quota */ }
+}
 
 export type AssetType = "IMAGE" | "BROCHURE" | "EMAIL" | "BANNER" | "VIDEO" | "REPORT";
 
@@ -79,6 +90,37 @@ export type ActivityLog = {
   time: string;
 };
 
+export type ContentMetric = {
+  id: string;
+  label: string;
+  channel: string;
+  subject?: string;
+  sent: number;
+  openRate: number;
+  clickRate: number;
+  replyRate: number;
+};
+
+export type CampaignReport = {
+  id: string;
+  name: string;
+  brandId: string;
+  brandName: string;
+  campaignType: string;
+  objective: string;
+  createdAt: string;
+  startDate: string;
+  endDate: string;
+  totalAccounts: number;
+  totalContacts: number;
+  status: "active" | "completed";
+  totalSent: number;
+  avgOpenRate: number;
+  avgClickRate: number;
+  avgReplyRate: number;
+  contentMetrics: ContentMetric[];
+};
+
 type BrandContextType = {
   brands: Brand[];
   activeBrandId: string | null;
@@ -103,6 +145,9 @@ type BrandContextType = {
   addCampaign: (campaign: Omit<ActiveCampaign, "id">) => string;
   updateCampaign: (id: string, update: Partial<ActiveCampaign>) => void;
   completeCampaign: (id: string) => void;
+  campaignReports: CampaignReport[];
+  saveCampaignReport: (report: Omit<CampaignReport, "id">) => void;
+  deleteCampaignReport: (id: string) => void;
   getProjectAssets: (projectId: string) => Asset[];
   getProjectMessages: (projectId: string) => ChatMessage[];
   getBrandProjects: (brandId: string) => Project[];
@@ -117,14 +162,25 @@ function nowLabel() {
 }
 
 export function BrandProvider({ children }: { children: ReactNode }) {
-  const [brands, setBrands] = useState<Brand[]>([]);
-  const [activeBrandId, setActiveBrandId] = useState<string | null>(null);
-  const [projects, setProjects] = useState<Project[]>([]);
-  const [activeProjectId, setActiveProjectId] = useState<string | null>(null);
-  const [assets, setAssets] = useState<Asset[]>([]);
-  const [messages, setMessages] = useState<Record<string, ChatMessage[]>>({});
-  const [activity, setActivity] = useState<ActivityLog[]>([]);
+  const [brands, setBrands]               = useState<Brand[]>(() => load("aida:brands", []));
+  const [activeBrandId, setActiveBrandId] = useState<string | null>(() => load("aida:activeBrandId", null));
+  const [projects, setProjects]           = useState<Project[]>(() => load("aida:projects", []));
+  const [activeProjectId, setActiveProjectId] = useState<string | null>(() => load("aida:activeProjectId", null));
+  const [assets, setAssets]               = useState<Asset[]>(() => load("aida:assets", []));
+  const [messages, setMessages]           = useState<Record<string, ChatMessage[]>>(() => load("aida:messages", {}));
+  const [activity, setActivity]           = useState<ActivityLog[]>(() => load("aida:activity", []));
   const [activeCampaigns, setActiveCampaigns] = useState<ActiveCampaign[]>([]);
+  const [campaignReports, setCampaignReports] = useState<CampaignReport[]>(() => load("aida:campaignReports", []));
+
+  /* Persist key state to localStorage on every change */
+  useEffect(() => { save("aida:brands", brands); }, [brands]);
+  useEffect(() => { save("aida:activeBrandId", activeBrandId); }, [activeBrandId]);
+  useEffect(() => { save("aida:projects", projects); }, [projects]);
+  useEffect(() => { save("aida:activeProjectId", activeProjectId); }, [activeProjectId]);
+  useEffect(() => { save("aida:assets", assets); }, [assets]);
+  useEffect(() => { save("aida:messages", messages); }, [messages]);
+  useEffect(() => { save("aida:activity", activity); }, [activity]);
+  useEffect(() => { save("aida:campaignReports", campaignReports); }, [campaignReports]);
 
   const activeBrand = brands.find((b) => b.id === activeBrandId) ?? null;
   const activeProject = projects.find((p) => p.id === activeProjectId) ?? null;
@@ -211,6 +267,14 @@ export function BrandProvider({ children }: { children: ReactNode }) {
     }, 4000);
   };
 
+  const saveCampaignReport = (report: Omit<CampaignReport, "id">) => {
+    setCampaignReports((prev) => [{ ...report, id: uid() }, ...prev]);
+  };
+
+  const deleteCampaignReport = (id: string) => {
+    setCampaignReports((prev) => prev.filter((r) => r.id !== id));
+  };
+
   const getProjectAssets = (pid: string) => assets.filter((a) => a.projectId === pid);
   const getProjectMessages = (pid: string) => messages[pid] ?? [];
   const getBrandProjects = (brandId: string) => projects.filter((p) => p.brandId === brandId);
@@ -222,6 +286,7 @@ export function BrandProvider({ children }: { children: ReactNode }) {
       createBrand, updateBrand, setActiveBrandId, createProject, setActiveProjectId,
       addAsset, addMessage, addLibraryFile, addActivity,
       addCampaign, updateCampaign, completeCampaign,
+      campaignReports, saveCampaignReport, deleteCampaignReport,
       getProjectAssets, getProjectMessages, getBrandProjects,
     }}>
       {children}

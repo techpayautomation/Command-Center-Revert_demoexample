@@ -57,7 +57,7 @@ interface ICP {
 const STAGE_CONFIG: Record<Stage, { label: string; color: string; bg: string; border: string; icon: typeof Clock }> = {
   prospecting:    { label: "Prospecting",    color: "text-slate-600",   bg: "bg-slate-50",   border: "border-slate-200",  icon: Target        },
   contacted:      { label: "Contacted",      color: "text-sky-700",     bg: "bg-sky-50",     border: "border-sky-200",    icon: Send          },
-  responded:      { label: "Responded",      color: "text-violet-700",  bg: "bg-violet-50",  border: "border-violet-200", icon: CheckCircle2  },
+  responded:      { label: "Responded",      color: "text-emerald-700",  bg: "bg-emerald-50",  border: "border-violet-200", icon: CheckCircle2  },
   meeting_booked: { label: "Meeting Booked", color: "text-amber-700",   bg: "bg-amber-50",   border: "border-amber-200",  icon: Clock         },
   proposal_sent:  { label: "Proposal Sent",  color: "text-emerald-700", bg: "bg-emerald-50", border: "border-emerald-200",icon: Briefcase     },
 };
@@ -66,7 +66,7 @@ const OEM_BADGE: Record<OEM, string> = {
   Cisco: "bg-sky-50 text-sky-700 border-sky-200",
   AWS:   "bg-amber-50 text-amber-700 border-amber-200",
   HPE:   "bg-emerald-50 text-emerald-700 border-emerald-200",
-  Multi: "bg-violet-50 text-violet-700 border-violet-200",
+  Multi: "bg-emerald-50 text-emerald-700 border-violet-200",
 };
 
 const ALL_INDUSTRIES = ["Financial Services","Telecommunications","Manufacturing","Retail","Energy","Healthcare","Mining","Insurance","Government"];
@@ -112,7 +112,7 @@ const DEFAULT_ICP: ICP = {
 /* ─── Score badge ─── */
 function ScoreBadge({ score }: { score: number }) {
   const color = score >= 90 ? "text-emerald-700 bg-emerald-50 border-emerald-200"
-              : score >= 80 ? "text-violet-700 bg-violet-50 border-violet-200"
+              : score >= 80 ? "text-emerald-700 bg-emerald-50 border-emerald-200"
               : "text-amber-700 bg-amber-50 border-amber-200";
   return (
     <div className={`flex items-center gap-1 text-[10px] font-black px-2 py-0.5 rounded-full border ${color}`}>
@@ -131,9 +131,9 @@ function StageBar({ stage }: { stage: Stage }) {
         const done = STAGE_CONFIG[s].step <= current;
         return (
           <div key={s} className="flex items-center gap-1">
-            <div className={`w-2 h-2 rounded-full transition-all ${done ? "bg-[#6B4EFF]" : "bg-[#E2E4EA]"}`} />
+            <div className={`w-2 h-2 rounded-full transition-all ${done ? "bg-[#1A7340]" : "bg-[#E2E4EA]"}`} />
             {i < STAGES.length - 1 && (
-              <div className={`w-4 h-0.5 ${done && STAGE_CONFIG[STAGES[i+1]].step <= current ? "bg-[#6B4EFF]" : "bg-[#E2E4EA]"}`} />
+              <div className={`w-4 h-0.5 ${done && STAGE_CONFIG[STAGES[i+1]].step <= current ? "bg-[#1A7340]" : "bg-[#E2E4EA]"}`} />
             )}
           </div>
         );
@@ -163,7 +163,7 @@ function ICPPanel({ icp, onUpdate, onClose }: { icp: ICP; onUpdate: (icp: ICP) =
 
   const chip = (label: string, active: boolean, onClick: () => void) => (
     <button key={label} onClick={onClick}
-      className={`text-[10px] font-bold px-2.5 py-1 rounded-full border transition-all ${active ? "bg-[#6B4EFF] text-white border-[#6B4EFF]" : "bg-[#F5F6FA] text-[#6B7280] border-[#E2E4EA] hover:border-[#6B4EFF]/40 hover:text-[#6B4EFF]"}`}>
+      className={`text-[10px] font-bold px-2.5 py-1 rounded-full border transition-all ${active ? "bg-[#1A7340] text-white border-[#1A7340]" : "bg-[#F5F6FA] text-[#6B7280] border-[#E2E4EA] hover:border-[#1A7340]/40 hover:text-[#1A7340]"}`}>
       {label}
     </button>
   );
@@ -186,7 +186,7 @@ function ICPPanel({ icp, onUpdate, onClose }: { icp: ICP; onUpdate: (icp: ICP) =
         <div>
           <label className="text-[10px] font-bold text-[#9CA3AF] uppercase mb-1.5 block">ICP Name</label>
           <input value={draft.name} onChange={e => setDraft(d => ({ ...d, name: e.target.value }))}
-            className="w-full text-xs border border-[#E2E4EA] rounded-xl px-3 py-2 focus:outline-none focus:border-[#6B4EFF]/50 text-[#111827] font-semibold" />
+            className="w-full text-xs border border-[#E2E4EA] rounded-xl px-3 py-2 focus:outline-none focus:border-[#1A7340]/50 text-[#111827] font-semibold" />
         </div>
 
         {/* Industries */}
@@ -253,10 +253,10 @@ function ICPPanel({ icp, onUpdate, onClose }: { icp: ICP; onUpdate: (icp: ICP) =
       {/* Footer actions */}
       <div className="px-4 py-3.5 border-t border-[#E2E4EA] flex gap-2 flex-shrink-0">
         <button onClick={() => { onUpdate(draft); onClose(); }}
-          className="flex-1 flex items-center justify-center gap-1.5 bg-[#6B4EFF] text-white text-xs font-bold py-2.5 rounded-xl hover:bg-[#5a3de8] transition-colors">
+          className="flex-1 flex items-center justify-center gap-1.5 bg-[#1A7340] text-white text-xs font-bold py-2.5 rounded-xl hover:bg-[#155E35] transition-colors">
           <Zap className="w-3.5 h-3.5" /> Apply ICP
         </button>
-        <button className="flex items-center justify-center gap-1.5 border border-[#E2E4EA] text-[#374151] text-xs font-bold px-3 py-2.5 rounded-xl hover:border-[#6B4EFF]/40 transition-colors">
+        <button className="flex items-center justify-center gap-1.5 border border-[#E2E4EA] text-[#374151] text-xs font-bold px-3 py-2.5 rounded-xl hover:border-[#1A7340]/40 transition-colors">
           <Save className="w-3.5 h-3.5" />
         </button>
       </div>
@@ -358,7 +358,7 @@ export default function AcquisitionPage() {
             {/* ICP toggle */}
             <button onClick={() => setShowIcp(v => !v)}
               className={`flex items-center gap-1.5 text-xs font-bold px-3 py-2 rounded-xl border transition-all
-                ${showIcp ? "bg-[#6B4EFF] text-white border-[#6B4EFF]" : "border-[#E2E4EA] text-[#374151] hover:border-[#6B4EFF]/40"}`}>
+                ${showIcp ? "bg-[#1A7340] text-white border-[#1A7340]" : "border-[#E2E4EA] text-[#374151] hover:border-[#1A7340]/40"}`}>
               <Settings2 className="w-3.5 h-3.5" /> ICP
             </button>
 
@@ -366,12 +366,12 @@ export default function AcquisitionPage() {
             <div className="relative flex-1 max-w-64">
               <Search className="w-3.5 h-3.5 text-[#9CA3AF] absolute left-3 top-1/2 -translate-y-1/2" />
               <input value={search} onChange={e => setSearch(e.target.value)} placeholder="Search companies, contacts…"
-                className="w-full text-xs border border-[#E2E4EA] rounded-xl pl-8 pr-3 py-2 focus:outline-none focus:border-[#6B4EFF]/50 text-[#374151]" />
+                className="w-full text-xs border border-[#E2E4EA] rounded-xl pl-8 pr-3 py-2 focus:outline-none focus:border-[#1A7340]/50 text-[#374151]" />
             </div>
 
             {/* Stage filter */}
             <select value={stageFilter} onChange={e => setStageFilter(e.target.value as Stage | "all")}
-              className="text-[11px] font-bold border border-[#E2E4EA] rounded-xl px-2.5 py-2 bg-white text-[#374151] focus:outline-none focus:border-[#6B4EFF]/50 cursor-pointer">
+              className="text-[11px] font-bold border border-[#E2E4EA] rounded-xl px-2.5 py-2 bg-white text-[#374151] focus:outline-none focus:border-[#1A7340]/50 cursor-pointer">
               <option value="all">All Stages</option>
               {STAGES.map(s => <option key={s} value={s}>{STAGE_CONFIG[s].label}</option>)}
             </select>
@@ -380,7 +380,7 @@ export default function AcquisitionPage() {
             <div className="flex gap-1">
               {(["all","Cisco","AWS","HPE"] as const).map(o => (
                 <button key={o} onClick={() => setOemFilter(o)}
-                  className={`text-[11px] font-bold px-2.5 py-1.5 rounded-xl transition-all ${oemFilter === o ? "bg-[#6B4EFF] text-white" : "bg-[#F5F6FA] text-[#6B7280] hover:text-[#374151]"}`}>
+                  className={`text-[11px] font-bold px-2.5 py-1.5 rounded-xl transition-all ${oemFilter === o ? "bg-[#1A7340] text-white" : "bg-[#F5F6FA] text-[#6B7280] hover:text-[#374151]"}`}>
                   {o === "all" ? "All OEM" : o}
                 </button>
               ))}
@@ -388,17 +388,17 @@ export default function AcquisitionPage() {
 
             {/* My list toggle */}
             <button onClick={() => setListOnly(v => !v)}
-              className={`flex items-center gap-1.5 text-[11px] font-bold px-3 py-1.5 rounded-xl border transition-all ${listOnly ? "bg-[#6B4EFF] text-white border-[#6B4EFF]" : "border-[#E2E4EA] text-[#6B7280] hover:border-[#6B4EFF]/40"}`}>
+              className={`flex items-center gap-1.5 text-[11px] font-bold px-3 py-1.5 rounded-xl border transition-all ${listOnly ? "bg-[#1A7340] text-white border-[#1A7340]" : "border-[#E2E4EA] text-[#6B7280] hover:border-[#1A7340]/40"}`}>
               <BookOpen className="w-3 h-3" /> My List {listOnly && `(${inList.length})`}
             </button>
 
             <div className="flex-1" />
 
             {/* Actions */}
-            <button className="flex items-center gap-1.5 border border-[#E2E4EA] text-[#374151] text-xs font-bold px-3 py-2 rounded-xl hover:border-[#6B4EFF]/40 transition-colors">
+            <button className="flex items-center gap-1.5 border border-[#E2E4EA] text-[#374151] text-xs font-bold px-3 py-2 rounded-xl hover:border-[#1A7340]/40 transition-colors">
               <Download className="w-3.5 h-3.5" /> Export
             </button>
-            <button className="flex items-center gap-1.5 border border-[#E2E4EA] text-[#374151] text-xs font-bold px-3 py-2 rounded-xl hover:border-[#6B4EFF]/40 transition-colors">
+            <button className="flex items-center gap-1.5 border border-[#E2E4EA] text-[#374151] text-xs font-bold px-3 py-2 rounded-xl hover:border-[#1A7340]/40 transition-colors">
               <RefreshCw className="w-3.5 h-3.5" /> Refresh
             </button>
           </div>
@@ -406,8 +406,8 @@ export default function AcquisitionPage() {
           {/* KPI strip */}
           <div className="grid grid-cols-4 gap-3 p-4 pb-0">
             {[
-              { label:"Companies Matched",  value:String(filtered.length),     icon:Building2, color:"text-[#6B4EFF]"   },
-              { label:"Contacts Found",     value:String(totalContacts),        icon:Users,     color:"text-violet-600"  },
+              { label:"Companies Matched",  value:String(filtered.length),     icon:Building2, color:"text-[#1A7340]"   },
+              { label:"Contacts Found",     value:String(totalContacts),        icon:Users,     color:"text-emerald-700"  },
               { label:"In My List",         value:String(inList.length),        icon:BookOpen,  color:"text-emerald-600" },
               { label:"Avg ICP Match",      value:`${avgScore}%`,              icon:Star,      color:"text-amber-600"   },
             ].map(k => {
@@ -428,11 +428,11 @@ export default function AcquisitionPage() {
 
           {/* Selection action bar */}
           {selectedIds.size > 0 && (
-            <div className="mx-4 mt-3 bg-[#6B4EFF] rounded-2xl px-4 py-2.5 flex items-center gap-3">
+            <div className="mx-4 mt-3 bg-[#1A7340] rounded-2xl px-4 py-2.5 flex items-center gap-3">
               <span className="text-white text-xs font-bold">{selectedIds.size} selected</span>
               <div className="flex-1" />
               <button onClick={() => handleCreateCampaign()}
-                className="flex items-center gap-1.5 bg-white text-[#6B4EFF] text-xs font-bold px-3 py-1.5 rounded-xl hover:bg-[#F5F1FF] transition-colors">
+                className="flex items-center gap-1.5 bg-white text-[#1A7340] text-xs font-bold px-3 py-1.5 rounded-xl hover:bg-[#F5F1FF] transition-colors">
                 <Megaphone className="w-3.5 h-3.5" /> Create Campaign
               </button>
               <button className="flex items-center gap-1.5 bg-white/20 text-white text-xs font-bold px-3 py-1.5 rounded-xl hover:bg-white/30 transition-colors">
@@ -454,7 +454,7 @@ export default function AcquisitionPage() {
                 <div className="flex items-center">
                   <input type="checkbox" checked={selectedIds.size === filtered.length && filtered.length > 0}
                     onChange={toggleAll}
-                    className="w-3.5 h-3.5 accent-[#6B4EFF] cursor-pointer" />
+                    className="w-3.5 h-3.5 accent-[#1A7340] cursor-pointer" />
                 </div>
                 {["Company","Country","Contact","Match","OEM","Stage",""].map((h, i) => (
                   <p key={i} className="text-[10px] font-bold text-[#9CA3AF] uppercase">{h}</p>
@@ -475,13 +475,13 @@ export default function AcquisitionPage() {
 
                         {/* Checkbox */}
                         <input type="checkbox" checked={isSelected} onChange={() => toggleSelect(p.id)}
-                          className="w-3.5 h-3.5 accent-[#6B4EFF] cursor-pointer" />
+                          className="w-3.5 h-3.5 accent-[#1A7340] cursor-pointer" />
 
                         {/* Company */}
                         <div className="flex items-center gap-2.5 min-w-0">
                           <button onClick={() => setExpandedId(isExpanded ? null : p.id)}
-                            className="w-7 h-7 bg-[#F5F6FA] border border-[#E2E4EA] rounded-lg flex items-center justify-center flex-shrink-0 hover:bg-[#EEE9FF] transition-colors">
-                            {isExpanded ? <ChevronUp className="w-3 h-3 text-[#6B4EFF]" /> : <ChevronDown className="w-3 h-3 text-[#9CA3AF]" />}
+                            className="w-7 h-7 bg-[#F5F6FA] border border-[#E2E4EA] rounded-lg flex items-center justify-center flex-shrink-0 hover:bg-[#E8F5EE] transition-colors">
+                            {isExpanded ? <ChevronUp className="w-3 h-3 text-[#1A7340]" /> : <ChevronDown className="w-3 h-3 text-[#9CA3AF]" />}
                           </button>
                           <div className="min-w-0">
                             <div className="flex items-center gap-1.5">
@@ -517,7 +517,7 @@ export default function AcquisitionPage() {
                         <div className="flex items-center gap-1.5">
                           {!p.inList ? (
                             <button onClick={() => addToList(p.id)}
-                              className="flex items-center gap-1 text-[10px] font-bold text-[#6B4EFF] bg-[#EEE9FF] border border-[#6B4EFF]/20 px-2 py-1 rounded-lg hover:bg-[#E0D8FF] transition-colors">
+                              className="flex items-center gap-1 text-[10px] font-bold text-[#1A7340] bg-[#E8F5EE] border border-[#1A7340]/20 px-2 py-1 rounded-lg hover:bg-[#E0D8FF] transition-colors">
                               <Plus className="w-2.5 h-2.5" /> List
                             </button>
                           ) : (
@@ -526,13 +526,13 @@ export default function AcquisitionPage() {
                             </span>
                           )}
                           <button onClick={() => advanceStage(p.id)}
-                            className="w-6 h-6 flex items-center justify-center rounded-lg bg-[#F5F6FA] border border-[#E2E4EA] hover:bg-[#EEE9FF] hover:border-[#6B4EFF]/30 transition-colors">
+                            className="w-6 h-6 flex items-center justify-center rounded-lg bg-[#F5F6FA] border border-[#E2E4EA] hover:bg-[#E8F5EE] hover:border-[#1A7340]/30 transition-colors">
                             <ChevronRight className="w-3 h-3 text-[#9CA3AF]" />
                           </button>
                           <button onClick={() => navigate(`/accounts/${encodeURIComponent(p.company)}`)}
                             title="View Account Intelligence"
-                            className="w-6 h-6 flex items-center justify-center rounded-lg bg-[#EEE9FF] border border-[#6B4EFF]/20 hover:bg-[#6B4EFF] hover:border-[#6B4EFF] transition-colors group/intel">
-                            <BarChart3 className="w-3 h-3 text-[#6B4EFF] group-hover/intel:text-white" />
+                            className="w-6 h-6 flex items-center justify-center rounded-lg bg-[#E8F5EE] border border-[#1A7340]/20 hover:bg-[#1A7340] hover:border-[#1A7340] transition-colors group/intel">
+                            <BarChart3 className="w-3 h-3 text-[#1A7340] group-hover/intel:text-white" />
                           </button>
                         </div>
                       </div>
@@ -547,7 +547,7 @@ export default function AcquisitionPage() {
                               <div className="space-y-3">
                                 {p.contacts.map(c => (
                                   <div key={c.id} className="flex items-start gap-2.5">
-                                    <div className="w-7 h-7 bg-[#6B4EFF] rounded-full flex items-center justify-center flex-shrink-0 text-[10px] font-black text-white">
+                                    <div className="w-7 h-7 bg-[#1A7340] rounded-full flex items-center justify-center flex-shrink-0 text-[10px] font-black text-white">
                                       {c.name.split(" ").map(n=>n[0]).join("").slice(0,2)}
                                     </div>
                                     <div className="min-w-0 flex-1">
@@ -598,17 +598,17 @@ export default function AcquisitionPage() {
                               <p className="text-[10px] font-bold text-[#9CA3AF] uppercase mb-3">Actions</p>
                               <div className="space-y-2">
                                 <button onClick={() => handleCreateCampaign(new Set([p.id]))}
-                                  className="w-full flex items-center gap-2 bg-[#6B4EFF] text-white text-xs font-bold px-3 py-2.5 rounded-xl hover:bg-[#5a3de8] transition-colors">
+                                  className="w-full flex items-center gap-2 bg-[#1A7340] text-white text-xs font-bold px-3 py-2.5 rounded-xl hover:bg-[#155E35] transition-colors">
                                   <Megaphone className="w-3.5 h-3.5" /> Create Campaign
                                 </button>
-                                <button className="w-full flex items-center gap-2 border border-[#E2E4EA] text-[#374151] text-xs font-bold px-3 py-2.5 rounded-xl hover:border-[#6B4EFF]/40 transition-colors">
-                                  <TrendingUp className="w-3.5 h-3.5 text-[#6B4EFF]" /> Add to Deal Reg
+                                <button className="w-full flex items-center gap-2 border border-[#E2E4EA] text-[#374151] text-xs font-bold px-3 py-2.5 rounded-xl hover:border-[#1A7340]/40 transition-colors">
+                                  <TrendingUp className="w-3.5 h-3.5 text-[#1A7340]" /> Add to Deal Reg
                                 </button>
-                                <button className="w-full flex items-center gap-2 border border-[#E2E4EA] text-[#374151] text-xs font-bold px-3 py-2.5 rounded-xl hover:border-[#6B4EFF]/40 transition-colors">
-                                  <Sparkles className="w-3.5 h-3.5 text-[#6B4EFF]" /> AI Research Brief
+                                <button className="w-full flex items-center gap-2 border border-[#E2E4EA] text-[#374151] text-xs font-bold px-3 py-2.5 rounded-xl hover:border-[#1A7340]/40 transition-colors">
+                                  <Sparkles className="w-3.5 h-3.5 text-[#1A7340]" /> AI Research Brief
                                 </button>
                                 <button onClick={() => advanceStage(p.id)}
-                                  className="w-full flex items-center gap-2 border border-[#E2E4EA] text-[#374151] text-xs font-bold px-3 py-2.5 rounded-xl hover:border-[#6B4EFF]/40 transition-colors">
+                                  className="w-full flex items-center gap-2 border border-[#E2E4EA] text-[#374151] text-xs font-bold px-3 py-2.5 rounded-xl hover:border-[#1A7340]/40 transition-colors">
                                   <CheckCircle2 className="w-3.5 h-3.5 text-emerald-500" /> Advance Stage
                                 </button>
                               </div>
@@ -640,7 +640,7 @@ export default function AcquisitionPage() {
                     </div>
                     <p className="text-sm font-semibold text-[#9CA3AF]">No prospects match your ICP</p>
                     <button onClick={() => setShowIcp(true)}
-                      className="text-xs font-bold text-[#6B4EFF] hover:underline">
+                      className="text-xs font-bold text-[#1A7340] hover:underline">
                       Adjust your ICP criteria →
                     </button>
                   </div>

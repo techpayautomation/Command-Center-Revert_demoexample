@@ -227,7 +227,7 @@ const SEED_ASSETS: Asset[] = [...CSV_ASSETS, ...TEXT_AUDIO_ASSETS]
    UI Constants
 ───────────────────────────────────────────── */
 const TYPE_META: Record<AssetType, { label: string; color: string; bg: string; icon: React.FC<{className?:string}> }> = {
-  image: { label:"Image",  color:"text-violet-600", bg:"bg-violet-50 border-violet-200",  icon: ImageIcon },
+  image: { label:"Image",  color:"text-emerald-700", bg:"bg-emerald-50 border-emerald-200",  icon: ImageIcon },
   video: { label:"Video",  color:"text-sky-600",    bg:"bg-sky-50 border-sky-200",         icon: Video     },
   text:  { label:"Text",   color:"text-emerald-600",bg:"bg-emerald-50 border-emerald-200", icon: FileText  },
   audio: { label:"Audio",  color:"text-rose-600",   bg:"bg-rose-50 border-rose-200",       icon: Mic       },
@@ -236,7 +236,7 @@ const OEM_COLORS: Record<string, string> = {
   Cisco:      "text-sky-600 bg-sky-50 border-sky-200",
   AWS:        "text-amber-600 bg-amber-50 border-amber-200",
   HPE:        "text-emerald-600 bg-emerald-50 border-emerald-200",
-  Direct:     "text-violet-600 bg-violet-50 border-violet-200",
+  Direct:     "text-emerald-700 bg-emerald-50 border-emerald-200",
 };
 
 /* ─── Thumbnail ─── */
@@ -343,21 +343,21 @@ function GenerateModal({ onClose, onGenerated }: { onClose: () => void; onGenera
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4" style={{ background:"rgba(17,24,39,0.55)", backdropFilter:"blur(6px)" }} onClick={onClose}>
       <div className="bg-white rounded-2xl shadow-2xl w-full max-w-lg overflow-hidden" onClick={e => e.stopPropagation()}>
         <div className="flex items-center gap-3 px-6 py-4 border-b border-[#E2E4EA]">
-          <div className="w-8 h-8 bg-[#EEE9FF] rounded-xl flex items-center justify-center"><Sparkles className="w-4 h-4 text-[#6B4EFF]" /></div>
+          <div className="w-8 h-8 bg-[#E8F5EE] rounded-xl flex items-center justify-center"><Sparkles className="w-4 h-4 text-[#1A7340]" /></div>
           <div>
             <h3 className="text-sm font-bold text-[#111827]">Generate with AI</h3>
             <p className="text-xs text-[#9CA3AF]">{step === "type" ? "Choose an asset type" : step === "prompt" ? `Describe your ${selType}` : step === "generating" ? "AIDA is generating…" : "Asset ready!"}</p>
           </div>
-          <button onClick={onClose} className="ml-auto"><X className="w-4 h-4 text-[#9CA3AF] hover:text-[#6B4EFF]" /></button>
+          <button onClick={onClose} className="ml-auto"><X className="w-4 h-4 text-[#9CA3AF] hover:text-[#1A7340]" /></button>
         </div>
         <div className="px-6 py-5">
           {step === "type" && (
             <div className="grid grid-cols-2 gap-3">
               {ASSET_TYPES.map(t => { const Icon = t.icon; return (
                 <button key={t.type} onClick={() => { setSelType(t.type); setStep("prompt"); }}
-                  className="flex flex-col items-start gap-2 p-4 border-2 border-[#E2E4EA] rounded-2xl hover:border-[#6B4EFF] hover:bg-[#F8F7FF] transition-all group text-left">
-                  <div className="w-9 h-9 bg-[#F5F6FA] rounded-xl flex items-center justify-center group-hover:bg-[#EEE9FF]">
-                    <Icon className="w-4 h-4 text-[#6B7280] group-hover:text-[#6B4EFF]" />
+                  className="flex flex-col items-start gap-2 p-4 border-2 border-[#E2E4EA] rounded-2xl hover:border-[#1A7340] hover:bg-[#F8F7FF] transition-all group text-left">
+                  <div className="w-9 h-9 bg-[#F5F6FA] rounded-xl flex items-center justify-center group-hover:bg-[#E8F5EE]">
+                    <Icon className="w-4 h-4 text-[#6B7280] group-hover:text-[#1A7340]" />
                   </div>
                   <div><p className="text-sm font-bold text-[#111827]">{t.label}</p><p className="text-[11px] text-[#9CA3AF]">{t.desc}</p></div>
                 </button>
@@ -369,22 +369,22 @@ function GenerateModal({ onClose, onGenerated }: { onClose: () => void; onGenera
               <div>
                 <label className="text-xs font-bold text-[#374151] block mb-1.5">Describe what you want</label>
                 <textarea value={prompt} onChange={e => setPrompt(e.target.value)} rows={4} placeholder="Describe your asset in detail…"
-                  className="w-full border border-[#E2E4EA] rounded-xl px-3 py-2.5 text-sm text-[#374151] resize-none focus:outline-none focus:border-[#6B4EFF]/60 placeholder-[#C4C9D4]" />
+                  className="w-full border border-[#E2E4EA] rounded-xl px-3 py-2.5 text-sm text-[#374151] resize-none focus:outline-none focus:border-[#1A7340]/60 placeholder-[#C4C9D4]" />
               </div>
               <div className="grid grid-cols-2 gap-3">
                 <div><label className="text-xs font-bold text-[#374151] block mb-1.5">Campaign</label>
                   <input value={campaign} onChange={e => setCampaign(e.target.value)} placeholder="e.g. Q2 Enterprise Nurture"
-                    className="w-full border border-[#E2E4EA] rounded-xl px-3 py-2 text-xs text-[#374151] focus:outline-none focus:border-[#6B4EFF]/60 placeholder-[#C4C9D4]" /></div>
+                    className="w-full border border-[#E2E4EA] rounded-xl px-3 py-2 text-xs text-[#374151] focus:outline-none focus:border-[#1A7340]/60 placeholder-[#C4C9D4]" /></div>
                 <div><label className="text-xs font-bold text-[#374151] block mb-1.5">Brand / OEM</label>
                   <select value={oem} onChange={e => setOem(e.target.value)}
-                    className="w-full border border-[#E2E4EA] rounded-xl px-3 py-2 text-xs text-[#374151] focus:outline-none focus:border-[#6B4EFF]/60 bg-white">
+                    className="w-full border border-[#E2E4EA] rounded-xl px-3 py-2 text-xs text-[#374151] focus:outline-none focus:border-[#1A7340]/60 bg-white">
                     {["Cisco","AWS","HPE","Direct"].map(o => <option key={o}>{o}</option>)}
                   </select></div>
               </div>
               <div className="flex gap-2 pt-1">
                 <button onClick={() => setStep("type")} className="flex-1 border border-[#E2E4EA] text-xs font-semibold text-[#6B7280] py-2.5 rounded-xl">Back</button>
                 <button disabled={!prompt.trim()} onClick={startGeneration}
-                  className="flex-1 bg-[#6B4EFF] text-white text-xs font-bold py-2.5 rounded-xl hover:bg-[#5a3de8] disabled:opacity-40 disabled:cursor-not-allowed flex items-center justify-center gap-1.5">
+                  className="flex-1 bg-[#1A7340] text-white text-xs font-bold py-2.5 rounded-xl hover:bg-[#155E35] disabled:opacity-40 disabled:cursor-not-allowed flex items-center justify-center gap-1.5">
                   <Sparkles className="w-3.5 h-3.5" /> Generate
                 </button>
               </div>
@@ -392,13 +392,13 @@ function GenerateModal({ onClose, onGenerated }: { onClose: () => void; onGenera
           )}
           {step === "generating" && (
             <div className="py-6 flex flex-col items-center gap-5">
-              <div className="w-16 h-16 bg-[#EEE9FF] rounded-2xl flex items-center justify-center">
-                <Loader2 className="w-8 h-8 text-[#6B4EFF] animate-spin" />
+              <div className="w-16 h-16 bg-[#E8F5EE] rounded-2xl flex items-center justify-center">
+                <Loader2 className="w-8 h-8 text-[#1A7340] animate-spin" />
               </div>
               <div className="w-full space-y-2">
-                <div className="flex justify-between text-xs"><span className="font-semibold text-[#374151]">Generating with Mavic AI…</span><span className="font-bold text-[#6B4EFF]">{progress}%</span></div>
+                <div className="flex justify-between text-xs"><span className="font-semibold text-[#374151]">Generating with Mavic AI…</span><span className="font-bold text-[#1A7340]">{progress}%</span></div>
                 <div className="w-full h-2 bg-[#F5F6FA] rounded-full overflow-hidden">
-                  <div className="h-2 bg-gradient-to-r from-[#6B4EFF] to-[#9B84FF] rounded-full transition-all duration-100" style={{ width:`${progress}%` }} />
+                  <div className="h-2 bg-gradient-to-r from-[#1A7340] to-[#9B84FF] rounded-full transition-all duration-100" style={{ width:`${progress}%` }} />
                 </div>
                 <p className="text-[11px] text-[#9CA3AF]">{progress < 40 ? "Analysing prompt and context…" : progress < 75 ? "Generating with AIDA AI…" : "Applying brand guidelines…"}</p>
               </div>
@@ -411,7 +411,7 @@ function GenerateModal({ onClose, onGenerated }: { onClose: () => void; onGenera
               <p className="text-xs text-[#6B7280] mb-5">Your {selType} has been created and added to your library.</p>
               <div className="flex gap-2">
                 <button onClick={onClose} className="flex-1 border border-[#E2E4EA] text-xs font-semibold text-[#6B7280] py-2.5 rounded-xl">Close</button>
-                <button onClick={confirmGenerated} className="flex-1 bg-[#6B4EFF] text-white text-xs font-bold py-2.5 rounded-xl hover:bg-[#5a3de8] flex items-center justify-center gap-1.5">
+                <button onClick={confirmGenerated} className="flex-1 bg-[#1A7340] text-white text-xs font-bold py-2.5 rounded-xl hover:bg-[#155E35] flex items-center justify-center gap-1.5">
                   <Eye className="w-3.5 h-3.5" /> View in Library
                 </button>
               </div>
@@ -447,7 +447,7 @@ function AssetDetail({ asset, onClose, projects, onLinkToProject }: {
             <h3 className="text-sm font-bold text-[#111827] truncate">{asset.title}</h3>
             <p className="text-[11px] text-[#9CA3AF]">{asset.createdAt} · {asset.campaign}</p>
           </div>
-          <button onClick={onClose}><X className="w-4 h-4 text-[#9CA3AF] hover:text-[#6B4EFF]" /></button>
+          <button onClick={onClose}><X className="w-4 h-4 text-[#9CA3AF] hover:text-[#1A7340]" /></button>
         </div>
 
         <div className="flex-1 overflow-y-auto p-5 space-y-4">
@@ -486,7 +486,7 @@ function AssetDetail({ asset, onClose, projects, onLinkToProject }: {
             <div>
               <p className="text-[11px] font-bold text-[#9CA3AF] uppercase mb-1.5">Tags</p>
               <div className="flex flex-wrap gap-1.5">
-                {asset.tags.map(t => <span key={t} className="text-[11px] font-semibold text-[#6B4EFF] bg-[#EEE9FF] px-2.5 py-1 rounded-full">{t}</span>)}
+                {asset.tags.map(t => <span key={t} className="text-[11px] font-semibold text-[#1A7340] bg-[#E8F5EE] px-2.5 py-1 rounded-full">{t}</span>)}
               </div>
             </div>
           )}
@@ -497,7 +497,7 @@ function AssetDetail({ asset, onClose, projects, onLinkToProject }: {
           <div className="px-5 pb-4 relative">
             <button
               onClick={() => setShowProjectPicker(v => !v)}
-              className={`w-full flex items-center gap-2 px-3 py-2.5 rounded-xl border text-xs font-bold transition-all ${linkedProjectIds.length > 0 ? "bg-[#EEE9FF] border-[#6B4EFF]/30 text-[#6B4EFF]" : "bg-[#F5F6FA] border-[#E2E4EA] text-[#6B7280] hover:border-[#6B4EFF]/40 hover:text-[#6B4EFF]"}`}>
+              className={`w-full flex items-center gap-2 px-3 py-2.5 rounded-xl border text-xs font-bold transition-all ${linkedProjectIds.length > 0 ? "bg-[#E8F5EE] border-[#1A7340]/30 text-[#1A7340]" : "bg-[#F5F6FA] border-[#E2E4EA] text-[#6B7280] hover:border-[#1A7340]/40 hover:text-[#1A7340]"}`}>
               <FolderOpen className="w-3.5 h-3.5 flex-shrink-0" />
               <span className="flex-1 text-left">
                 {linkedProjectIds.length > 0
@@ -516,8 +516,8 @@ function AssetDetail({ asset, onClose, projects, onLinkToProject }: {
                   return (
                     <button key={p.id}
                       onClick={() => { onLinkToProject(asset.id, asset.title, p.id); setShowProjectPicker(false); }}
-                      className={`w-full flex items-center gap-2 px-3 py-2.5 text-xs text-left transition-colors hover:bg-[#F5F6FA] ${isLinked ? "text-[#6B4EFF] font-bold" : "text-[#374151] font-semibold"}`}>
-                      <span className="text-[9px] font-bold px-1.5 py-0.5 rounded-full bg-[#EEE9FF] text-[#6B4EFF] border border-[#6B4EFF]/20 flex-shrink-0">{p.brand}</span>
+                      className={`w-full flex items-center gap-2 px-3 py-2.5 text-xs text-left transition-colors hover:bg-[#F5F6FA] ${isLinked ? "text-[#1A7340] font-bold" : "text-[#374151] font-semibold"}`}>
+                      <span className="text-[9px] font-bold px-1.5 py-0.5 rounded-full bg-[#E8F5EE] text-[#1A7340] border border-[#1A7340]/20 flex-shrink-0">{p.brand}</span>
                       <span className="truncate flex-1">{p.name}</span>
                       {isLinked && <span className="text-[9px] text-emerald-600 font-bold flex items-center gap-0.5"><CheckCircle2 className="w-3 h-3" />Linked</span>}
                     </button>
@@ -531,7 +531,7 @@ function AssetDetail({ asset, onClose, projects, onLinkToProject }: {
         <div className="flex gap-2 px-5 py-4 border-t border-[#E2E4EA] flex-shrink-0">
           <button
             onClick={() => console.log("Reopen Workspace")}
-            className="flex-1 flex items-center justify-center gap-1.5 text-xs font-bold py-2.5 bg-[#6B4EFF] text-white rounded-xl hover:bg-[#5a3de8] transition-colors">
+            className="flex-1 flex items-center justify-center gap-1.5 text-xs font-bold py-2.5 bg-[#1A7340] text-white rounded-xl hover:bg-[#155E35] transition-colors">
             <ExternalLink className="w-3.5 h-3.5" /> Reopen Workspace
           </button>
           {asset.mediaUrl && (
@@ -569,7 +569,7 @@ function AssetCard({ asset, onClick, isLinked, onQuickLink }: {
 }) {
   const meta = TYPE_META[asset.type];
   return (
-    <div onClick={onClick} className="bg-white border-2 border-[#E2E4EA] rounded-2xl overflow-hidden cursor-pointer hover:border-[#6B4EFF]/50 hover:shadow-md transition-all group">
+    <div onClick={onClick} className="bg-white border-2 border-[#E2E4EA] rounded-2xl overflow-hidden cursor-pointer hover:border-[#1A7340]/50 hover:shadow-md transition-all group">
       <div className="relative">
         <Thumbnail asset={asset} className="w-full h-36" />
         <div className="absolute top-2 left-2">
@@ -579,7 +579,7 @@ function AssetCard({ asset, onClick, isLinked, onQuickLink }: {
           <button
             onClick={onQuickLink}
             title="Link to project"
-            className={`absolute top-2 right-2 w-6 h-6 rounded-lg flex items-center justify-center transition-all opacity-0 group-hover:opacity-100 shadow-sm ${isLinked ? "bg-[#6B4EFF] text-white" : "bg-white/90 text-[#6B4EFF] hover:bg-[#6B4EFF] hover:text-white"}`}>
+            className={`absolute top-2 right-2 w-6 h-6 rounded-lg flex items-center justify-center transition-all opacity-0 group-hover:opacity-100 shadow-sm ${isLinked ? "bg-[#1A7340] text-white" : "bg-white/90 text-[#1A7340] hover:bg-[#1A7340] hover:text-white"}`}>
             <FolderOpen className="w-3 h-3" />
           </button>
         )}
@@ -593,7 +593,7 @@ function AssetCard({ asset, onClick, isLinked, onQuickLink }: {
             <span className="text-[9px] font-semibold text-[#9CA3AF] truncate max-w-[120px]">{asset.campaign}</span>
           )}
           <div className="flex items-center gap-1">
-            {isLinked && <Link2 className="w-3 h-3 text-[#6B4EFF] flex-shrink-0" />}
+            {isLinked && <Link2 className="w-3 h-3 text-[#1A7340] flex-shrink-0" />}
             <span className="text-[9px] text-[#C4C9D4] flex-shrink-0"><Clock className="w-2.5 h-2.5 inline mr-0.5" />{asset.createdAt}</span>
           </div>
         </div>
@@ -684,7 +684,7 @@ export default function AssetsPage() {
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4" style={{ background:"rgba(17,24,39,0.4)", backdropFilter:"blur(4px)" }} onClick={() => setQuickLinkAsset(null)}>
           <div className="bg-white rounded-2xl shadow-2xl w-full max-w-xs overflow-hidden" onClick={e => e.stopPropagation()}>
             <div className="px-4 py-3 border-b border-[#E2E4EA] flex items-center gap-2">
-              <FolderOpen className="w-4 h-4 text-[#6B4EFF]" />
+              <FolderOpen className="w-4 h-4 text-[#1A7340]" />
               <p className="text-sm font-bold text-[#111827] flex-1 truncate">Link to Project</p>
               <button onClick={() => setQuickLinkAsset(null)}><X className="w-4 h-4 text-[#9CA3AF]" /></button>
             </div>
@@ -695,8 +695,8 @@ export default function AssetsPage() {
                 return (
                   <button key={p.id}
                     onClick={() => { handleLinkToProject(quickLinkAsset.id, quickLinkAsset.title, p.id); setQuickLinkAsset(null); }}
-                    className={`w-full flex items-center gap-2 px-3 py-2.5 rounded-xl text-xs text-left transition-colors hover:bg-[#F5F6FA] ${isLinked ? "text-[#6B4EFF] font-bold bg-[#EEE9FF]" : "text-[#374151] font-semibold"}`}>
-                    <span className="text-[9px] font-bold px-1.5 py-0.5 rounded-full bg-[#EEE9FF] text-[#6B4EFF] border border-[#6B4EFF]/20 flex-shrink-0">{p.brand}</span>
+                    className={`w-full flex items-center gap-2 px-3 py-2.5 rounded-xl text-xs text-left transition-colors hover:bg-[#F5F6FA] ${isLinked ? "text-[#1A7340] font-bold bg-[#E8F5EE]" : "text-[#374151] font-semibold"}`}>
+                    <span className="text-[9px] font-bold px-1.5 py-0.5 rounded-full bg-[#E8F5EE] text-[#1A7340] border border-[#1A7340]/20 flex-shrink-0">{p.brand}</span>
                     <span className="truncate flex-1">{p.name}</span>
                     {isLinked && <CheckCircle2 className="w-3.5 h-3.5 text-emerald-500 flex-shrink-0" />}
                   </button>
@@ -715,7 +715,7 @@ export default function AssetsPage() {
             <p className="text-sm text-[#6B7280] mt-0.5">AI-generated images, videos, text and audio · powered by Mavic AI</p>
           </div>
           <button onClick={() => setShowGenerate(true)}
-            className="flex items-center gap-2 bg-[#6B4EFF] text-white text-xs font-bold px-4 py-2.5 rounded-xl hover:bg-[#5a3de8] transition-colors shadow-sm shadow-[#6B4EFF]/30">
+            className="flex items-center gap-2 bg-[#1A7340] text-white text-xs font-bold px-4 py-2.5 rounded-xl hover:bg-[#155E35] transition-colors shadow-sm shadow-[#1A7340]/30">
             <Sparkles className="w-3.5 h-3.5" /> Generate with AI
           </button>
         </div>
@@ -723,8 +723,8 @@ export default function AssetsPage() {
         {/* KPI strip */}
         <div className="grid grid-cols-5 gap-3">
           {([
-            { label:"Total Assets", value:counts.all,   color:"text-[#6B4EFF]", icon: Layers   },
-            { label:"Images",       value:counts.image,  color:"text-violet-600",icon: ImageIcon},
+            { label:"Total Assets", value:counts.all,   color:"text-[#1A7340]", icon: Layers   },
+            { label:"Images",       value:counts.image,  color:"text-emerald-700",icon: ImageIcon},
             { label:"Videos",       value:counts.video,  color:"text-sky-600",   icon: Video    },
             { label:"Text",         value:counts.text,   color:"text-emerald-600",icon:FileText },
             { label:"Audio",        value:counts.audio,  color:"text-rose-600",  icon: Mic      },
@@ -751,14 +751,14 @@ export default function AssetsPage() {
               <h3 className="text-sm font-bold text-[#111827]">Recently Generated</h3>
               <p className="text-xs text-[#9CA3AF]">Latest 4 assets from Mavic AI</p>
             </div>
-            <span className="text-[10px] font-bold text-[#6B4EFF] bg-[#EEE9FF] px-2 py-1 rounded-full flex items-center gap-1">
+            <span className="text-[10px] font-bold text-[#1A7340] bg-[#E8F5EE] px-2 py-1 rounded-full flex items-center gap-1">
               <Star className="w-2.5 h-2.5" /> Live
             </span>
           </div>
           <div className="grid grid-cols-4 gap-3">
             {recentlyGenerated.map(a => (
               <div key={a.id} onClick={() => setDetailAsset(a)}
-                className="rounded-xl overflow-hidden border border-[#E2E4EA] cursor-pointer hover:border-[#6B4EFF]/50 hover:shadow-sm transition-all">
+                className="rounded-xl overflow-hidden border border-[#E2E4EA] cursor-pointer hover:border-[#1A7340]/50 hover:shadow-sm transition-all">
                 <Thumbnail asset={a} className="w-full h-28" />
                 <div className="p-2">
                   <p className="text-[10px] font-bold text-[#111827] line-clamp-1">{a.title}</p>
@@ -774,7 +774,7 @@ export default function AssetsPage() {
           <div className="flex gap-1.5 flex-wrap">
             {FILTERS.map(f => (
               <button key={f.type} onClick={() => setTypeFilter(f.type)}
-                className={`text-[11px] font-bold px-3 py-1.5 rounded-full transition-all ${typeFilter === f.type ? "bg-[#6B4EFF] text-white" : "bg-white border border-[#E2E4EA] text-[#6B7280] hover:border-[#6B4EFF]/40"}`}>
+                className={`text-[11px] font-bold px-3 py-1.5 rounded-full transition-all ${typeFilter === f.type ? "bg-[#1A7340] text-white" : "bg-white border border-[#E2E4EA] text-[#6B7280] hover:border-[#1A7340]/40"}`}>
                 {f.label} ({counts[f.type]})
               </button>
             ))}
@@ -783,7 +783,7 @@ export default function AssetsPage() {
           <div className="flex gap-1.5">
             {["All","Cisco","AWS","HPE"].map(o => (
               <button key={o} onClick={() => { setOemFilter(o); setGroupFilter("All Groups"); }}
-                className={`text-[11px] font-bold px-2.5 py-1.5 rounded-full transition-all ${oemFilter === o && groupFilter === "All Groups" ? "bg-[#6B4EFF] text-white" : "bg-white border border-[#E2E4EA] text-[#6B7280] hover:border-[#6B4EFF]/40"}`}>
+                className={`text-[11px] font-bold px-2.5 py-1.5 rounded-full transition-all ${oemFilter === o && groupFilter === "All Groups" ? "bg-[#1A7340] text-white" : "bg-white border border-[#E2E4EA] text-[#6B7280] hover:border-[#1A7340]/40"}`}>
                 {o}
               </button>
             ))}
@@ -791,7 +791,7 @@ export default function AssetsPage() {
               <select
                 value={groupFilter}
                 onChange={e => { setGroupFilter(e.target.value); setOemFilter("All"); }}
-                className={`appearance-none text-[11px] font-bold pl-2.5 pr-6 py-1.5 rounded-full border cursor-pointer focus:outline-none transition-all bg-white ${groupFilter !== "All Groups" ? "border-[#6B4EFF] text-[#6B4EFF]" : "border-[#E2E4EA] text-[#6B7280] hover:border-[#6B4EFF]/40"}`}>
+                className={`appearance-none text-[11px] font-bold pl-2.5 pr-6 py-1.5 rounded-full border cursor-pointer focus:outline-none transition-all bg-white ${groupFilter !== "All Groups" ? "border-[#1A7340] text-[#1A7340]" : "border-[#E2E4EA] text-[#6B7280] hover:border-[#1A7340]/40"}`}>
                 <option value="All Groups">Group ▾</option>
                 {ALL_GROUPS.map(g => <option key={g} value={g}>{g}</option>)}
               </select>
@@ -800,7 +800,7 @@ export default function AssetsPage() {
           <div className="relative ml-auto">
             <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-[#9CA3AF]" />
             <input value={search} onChange={e => setSearch(e.target.value)} placeholder="Search assets…"
-              className="pl-8 pr-3 py-2 bg-white border border-[#E2E4EA] rounded-xl text-xs text-[#374151] focus:outline-none focus:border-[#6B4EFF]/60 placeholder-[#C4C9D4] w-52" />
+              className="pl-8 pr-3 py-2 bg-white border border-[#E2E4EA] rounded-xl text-xs text-[#374151] focus:outline-none focus:border-[#1A7340]/60 placeholder-[#C4C9D4] w-52" />
           </div>
         </div>
 
@@ -809,18 +809,18 @@ export default function AssetsPage() {
           <div className="flex flex-col items-center justify-center py-20 gap-3">
             <div className="w-14 h-14 bg-[#F5F6FA] rounded-2xl flex items-center justify-center"><Layers className="w-7 h-7 text-[#C4C9D4]" /></div>
             <p className="text-sm font-semibold text-[#9CA3AF]">No assets match your filters</p>
-            <button onClick={() => setShowGenerate(true)} className="flex items-center gap-1.5 text-xs font-bold text-[#6B4EFF] hover:underline">
+            <button onClick={() => setShowGenerate(true)} className="flex items-center gap-1.5 text-xs font-bold text-[#1A7340] hover:underline">
               <Plus className="w-3.5 h-3.5" /> Generate your first asset
             </button>
           </div>
         ) : (
           <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4">
             <div onClick={() => setShowGenerate(true)}
-              className="border-2 border-dashed border-[#D1CBF9] rounded-2xl h-[13.5rem] flex flex-col items-center justify-center gap-2 cursor-pointer hover:border-[#6B4EFF] hover:bg-[#F8F7FF] transition-all group">
-              <div className="w-10 h-10 bg-[#EEE9FF] rounded-xl flex items-center justify-center group-hover:bg-[#6B4EFF] transition-all">
-                <Plus className="w-5 h-5 text-[#6B4EFF] group-hover:text-white" />
+              className="border-2 border-dashed border-[#D1CBF9] rounded-2xl h-[13.5rem] flex flex-col items-center justify-center gap-2 cursor-pointer hover:border-[#1A7340] hover:bg-[#F8F7FF] transition-all group">
+              <div className="w-10 h-10 bg-[#E8F5EE] rounded-xl flex items-center justify-center group-hover:bg-[#1A7340] transition-all">
+                <Plus className="w-5 h-5 text-[#1A7340] group-hover:text-white" />
               </div>
-              <p className="text-xs font-bold text-[#6B4EFF]">Generate New</p>
+              <p className="text-xs font-bold text-[#1A7340]">Generate New</p>
               <p className="text-[10px] text-[#9CA3AF]">Mavic AI</p>
             </div>
             {filtered.map(a => (

@@ -43,12 +43,12 @@ export default function BrandLibraryTab({ brand }: Props) {
               onClick={() => setActiveFolder(f)}
               className="flex items-center gap-1.5 text-xs font-semibold px-3 py-1.5 rounded-full border whitespace-nowrap transition-all"
               style={isActive
-                ? { background: "#EEE9FF", color: "#6B4EFF", borderColor: "rgba(107,78,255,0.3)" }
+                ? { background: "#E8F5EE", color: "#1A7340", borderColor: "rgba(26,115,64,0.3)" }
                 : { background: "#F5F6FA", color: "#6B7280", borderColor: "#E2E4EA" }}
             >
               {f}
               {count > 0 && (
-                <span className="text-[10px] px-1.5 rounded-full" style={isActive ? { background: "#6B4EFF", color: "#fff" } : { background: "#E2E4EA", color: "#9CA3AF" }}>
+                <span className="text-[10px] px-1.5 rounded-full" style={isActive ? { background: "#1A7340", color: "#fff" } : { background: "#E2E4EA", color: "#9CA3AF" }}>
                   {count}
                 </span>
               )}
@@ -58,7 +58,7 @@ export default function BrandLibraryTab({ brand }: Props) {
 
         <button
           onClick={() => fileRef.current?.click()}
-          className="ml-auto flex items-center gap-1.5 text-xs font-semibold text-white bg-[#6B4EFF] px-3 py-1.5 rounded-full whitespace-nowrap hover:bg-[#5a3de8] transition-colors flex-shrink-0"
+          className="ml-auto flex items-center gap-1.5 text-xs font-semibold text-white bg-[#1A7340] px-3 py-1.5 rounded-full whitespace-nowrap hover:bg-[#155E35] transition-colors flex-shrink-0"
         >
           <Upload className="w-3 h-3" />
           Upload
@@ -72,7 +72,7 @@ export default function BrandLibraryTab({ brand }: Props) {
           <div className="flex flex-col items-center justify-center h-full py-12 text-center">
             <div
               onClick={() => fileRef.current?.click()}
-              className="w-16 h-16 border-2 border-dashed border-[#E2E4EA] rounded-2xl flex items-center justify-center mb-3 cursor-pointer hover:border-[#6B4EFF]/40 hover:bg-[#EEE9FF]/20 transition-all"
+              className="w-16 h-16 border-2 border-dashed border-[#E2E4EA] rounded-2xl flex items-center justify-center mb-3 cursor-pointer hover:border-[#1A7340]/40 hover:bg-[#E8F5EE]/20 transition-all"
             >
               <Upload className="w-6 h-6 text-[#C4C9D4]" />
             </div>
@@ -92,18 +92,18 @@ export default function BrandLibraryTab({ brand }: Props) {
 function LibraryFileCard({ file }: { file: LibraryFile }) {
   return (
     <div className="bg-white border border-[#E2E4EA] rounded-2xl overflow-hidden shadow-sm hover:-translate-y-0.5 hover:shadow-md transition-all duration-200 group">
-      <div className="h-28 bg-gradient-to-br from-[#EEE9FF] to-[#F5F6FA] flex items-center justify-center overflow-hidden relative">
+      <div className="h-28 bg-gradient-to-br from-[#E8F5EE] to-[#F5F6FA] flex items-center justify-center overflow-hidden relative">
         {file.fileType === "image" && file.url ? (
           <img src={file.url} alt={file.name} className="w-full h-full object-contain p-2" />
         ) : (
           <div className="w-10 h-10 bg-white/80 rounded-xl flex items-center justify-center">
-            <FileText className="w-5 h-5 text-[#6B4EFF]" />
+            <FileText className="w-5 h-5 text-[#1A7340]" />
           </div>
         )}
         <div className="absolute top-2 right-2 opacity-0 group-hover:opacity-100 transition-opacity">
           <a href={file.url} download={file.name} target="_blank" rel="noreferrer"
-            className="w-7 h-7 bg-white rounded-lg shadow-md flex items-center justify-center hover:bg-[#EEE9FF] transition-colors">
-            <Download className="w-3.5 h-3.5 text-[#6B4EFF]" />
+            className="w-7 h-7 bg-white rounded-lg shadow-md flex items-center justify-center hover:bg-[#E8F5EE] transition-colors">
+            <Download className="w-3.5 h-3.5 text-[#1A7340]" />
           </a>
         </div>
       </div>

@@ -21,7 +21,7 @@ export default function Footer() {
             <ul className="space-y-2">
               {[["Platform", "/platform"], ["Solutions", "/solutions"], ["Pricing", "/pricing"]].map(([label, href]) => (
                 <li key={href}>
-                  <Link href={href} className="text-sm text-[#6B7280] hover:text-[#6B4EFF] transition-colors">{label}</Link>
+                  <Link href={href} className="text-sm text-[#6B7280] hover:text-[#1A7340] transition-colors">{label}</Link>
                 </li>
               ))}
             </ul>
@@ -31,7 +31,7 @@ export default function Footer() {
             <ul className="space-y-2">
               {[["How-To Guides", "/resources"], ["Case Studies", "/resources"], ["Campaign Library", "/resources"]].map(([label, href]) => (
                 <li key={label}>
-                  <Link href={href} className="text-sm text-[#6B7280] hover:text-[#6B4EFF] transition-colors">{label}</Link>
+                  <Link href={href} className="text-sm text-[#6B7280] hover:text-[#1A7340] transition-colors">{label}</Link>
                 </li>
               ))}
             </ul>
@@ -41,7 +41,7 @@ export default function Footer() {
             <ul className="space-y-2">
               {["About", "Contact", "Privacy"].map((label) => (
                 <li key={label}>
-                  <span className="text-sm text-[#6B7280] cursor-pointer hover:text-[#6B4EFF] transition-colors">{label}</span>
+                  <span className="text-sm text-[#6B7280] cursor-pointer hover:text-[#1A7340] transition-colors">{label}</span>
                 </li>
               ))}
             </ul>

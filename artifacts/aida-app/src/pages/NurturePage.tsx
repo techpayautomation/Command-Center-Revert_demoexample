@@ -381,14 +381,14 @@ const EMAIL_RATES = [
 
 const OEM_COLORS: Record<string, string> = {
   Cisco:"text-sky-600 bg-sky-50 border-sky-200", AWS:"text-amber-600 bg-amber-50 border-amber-200",
-  HPE:"text-emerald-600 bg-emerald-50 border-emerald-200", Direct:"text-violet-600 bg-violet-50 border-violet-200",
+  HPE:"text-emerald-600 bg-emerald-50 border-emerald-200", Direct:"text-emerald-700 bg-emerald-50 border-emerald-200",
 };
 
 const fmt = (n: number) => n >= 1_000_000 ? `$${(n/1_000_000).toFixed(1)}M` : `$${(n/1000).toFixed(0)}K`;
 
 const ACTION_META: Record<BranchAction, { label: string; color: string; bg: string; border: string }> = {
   none:           { label:"Continue sequence",         color:"text-slate-600",   bg:"bg-slate-50",   border:"border-slate-200"  },
-  resend_subject: { label:"Re-send: new subject line", color:"text-violet-700",  bg:"bg-violet-50",  border:"border-violet-200" },
+  resend_subject: { label:"Re-send: new subject line", color:"text-emerald-700",  bg:"bg-emerald-50",  border:"border-violet-200" },
   skip_to_next:   { label:"Skip to next email",        color:"text-amber-700",   bg:"bg-amber-50",   border:"border-amber-200"  },
   switch_channel: { label:"Switch channel",            color:"text-sky-700",     bg:"bg-sky-50",     border:"border-sky-200"    },
   mark_cold:      { label:"Mark as cold",              color:"text-slate-500",   bg:"bg-slate-50",   border:"border-slate-200"  },
@@ -450,14 +450,14 @@ function BookingModal({lead,onClose,onBooked}:{lead:{company:string;contact:stri
       <div className="bg-white rounded-2xl shadow-2xl p-6 max-w-md w-full" onClick={e=>e.stopPropagation()}>
         {!confirmed ? (<>
           <div className="flex items-center gap-3 mb-4">
-            <div className="w-10 h-10 bg-[#EEE9FF] rounded-xl flex items-center justify-center"><Phone className="w-5 h-5 text-[#6B4EFF]"/></div>
+            <div className="w-10 h-10 bg-[#E8F5EE] rounded-xl flex items-center justify-center"><Phone className="w-5 h-5 text-[#1A7340]"/></div>
             <div><h3 className="text-sm font-bold text-[#111827]">Book Discovery Call</h3><p className="text-xs text-[#6B7280]">{lead.contact} · {lead.company}</p></div>
             <button onClick={onClose} className="ml-auto"><X className="w-4 h-4 text-[#9CA3AF]"/></button>
           </div>
           <p className="text-xs text-[#6B7280] mb-3">AIDA Sales AI will join the call and handle the full discovery conversation.</p>
           <div className="space-y-2 mb-4">
             {SLOTS.map((s,i)=>(
-              <button key={i} onClick={()=>setSelected(i)} className={`w-full flex items-center justify-between px-4 py-3 rounded-xl border-2 text-sm transition-all ${selected===i?"border-[#6B4EFF] bg-[#EEE9FF]":"border-[#E2E4EA] hover:border-[#6B4EFF]/40"}`}>
+              <button key={i} onClick={()=>setSelected(i)} className={`w-full flex items-center justify-between px-4 py-3 rounded-xl border-2 text-sm transition-all ${selected===i?"border-[#1A7340] bg-[#E8F5EE]":"border-[#E2E4EA] hover:border-[#1A7340]/40"}`}>
                 <span className="font-semibold text-[#111827]">{s.label} — {s.time}</span>
                 <span className="text-[11px] text-[#9CA3AF]">{s.date}</span>
               </button>
@@ -465,7 +465,7 @@ function BookingModal({lead,onClose,onBooked}:{lead:{company:string;contact:stri
           </div>
           <div className="flex gap-2">
             <button onClick={onClose} className="flex-1 border border-[#E2E4EA] text-xs font-semibold text-[#6B7280] py-2.5 rounded-xl">Cancel</button>
-            <button disabled={selected===null} onClick={()=>setConfirmed(true)} className="flex-1 bg-[#6B4EFF] text-white text-xs font-bold py-2.5 rounded-xl hover:bg-[#5a3de8] disabled:opacity-40 disabled:cursor-not-allowed">Confirm Booking</button>
+            <button disabled={selected===null} onClick={()=>setConfirmed(true)} className="flex-1 bg-[#1A7340] text-white text-xs font-bold py-2.5 rounded-xl hover:bg-[#155E35] disabled:opacity-40 disabled:cursor-not-allowed">Confirm Booking</button>
           </div>
         </>) : (
           <div className="text-center py-4">
@@ -475,7 +475,7 @@ function BookingModal({lead,onClose,onBooked}:{lead:{company:string;contact:stri
             <p className="text-xs text-[#9CA3AF] mb-5">AIDA Sales AI will call {lead.contact} and handle the discovery session.</p>
             <div className="flex gap-2">
               <button onClick={onClose} className="flex-1 border border-[#E2E4EA] text-xs font-semibold text-[#6B7280] py-2.5 rounded-xl">Close</button>
-              <button onClick={onBooked} className="flex-1 bg-[#6B4EFF] text-white text-xs font-bold py-2.5 rounded-xl hover:bg-[#5a3de8] flex items-center justify-center gap-1.5"><ExternalLink className="w-3.5 h-3.5"/>View AI Calls</button>
+              <button onClick={onBooked} className="flex-1 bg-[#1A7340] text-white text-xs font-bold py-2.5 rounded-xl hover:bg-[#155E35] flex items-center justify-center gap-1.5"><ExternalLink className="w-3.5 h-3.5"/>View AI Calls</button>
             </div>
           </div>
         )}
@@ -495,7 +495,7 @@ function BranchRuleEditor({rule,onChange,readOnly=false}:{rule:BranchRule;onChan
           <span className="text-[11px] font-bold text-[#374151] bg-[#F5F6FA] border border-[#E2E4EA] px-2 py-1 rounded-lg">{TRIGGER_LABELS[rule.trigger]}</span>
         ) : (
           <select value={rule.trigger} onChange={e=>onChange({...rule,trigger:e.target.value as BranchTrigger})}
-            className="text-[11px] font-bold border border-[#E2E4EA] rounded-lg px-2 py-1 bg-white text-[#374151] focus:outline-none focus:border-[#6B4EFF]/50 cursor-pointer">
+            className="text-[11px] font-bold border border-[#E2E4EA] rounded-lg px-2 py-1 bg-white text-[#374151] focus:outline-none focus:border-[#1A7340]/50 cursor-pointer">
             <option value="not_opened">is not opened</option>
             <option value="not_clicked">is not clicked</option>
             <option value="not_replied">has no reply</option>
@@ -506,7 +506,7 @@ function BranchRuleEditor({rule,onChange,readOnly=false}:{rule:BranchRule;onChan
           <span className={`text-[11px] font-bold px-2 py-1 rounded-lg border ${ACTION_META[rule.action].color} ${ACTION_META[rule.action].bg} ${ACTION_META[rule.action].border}`}>{ACTION_META[rule.action].label}</span>
         ) : (
           <select value={rule.action} onChange={e=>onChange({...rule,action:e.target.value as BranchAction})}
-            className="text-[11px] font-bold border border-[#E2E4EA] rounded-lg px-2 py-1 bg-white text-[#374151] focus:outline-none focus:border-[#6B4EFF]/50 cursor-pointer">
+            className="text-[11px] font-bold border border-[#E2E4EA] rounded-lg px-2 py-1 bg-white text-[#374151] focus:outline-none focus:border-[#1A7340]/50 cursor-pointer">
             {actions.map(a=><option key={a} value={a}>{ACTION_META[a].label}</option>)}
           </select>
         )}
@@ -514,13 +514,13 @@ function BranchRuleEditor({rule,onChange,readOnly=false}:{rule:BranchRule;onChan
       {!readOnly && rule.action==="resend_subject" && (
         <input value={rule.altSubject??""} onChange={e=>onChange({...rule,altSubject:e.target.value})}
           placeholder="Alternative subject line…"
-          className="w-full text-xs border border-[#E2E4EA] rounded-xl px-3 py-2 focus:outline-none focus:border-[#6B4EFF]/50 text-[#374151] bg-white"/>
+          className="w-full text-xs border border-[#E2E4EA] rounded-xl px-3 py-2 focus:outline-none focus:border-[#1A7340]/50 text-[#374151] bg-white"/>
       )}
       {!readOnly && rule.action==="switch_channel" && (
         <div className="flex gap-2">
           {(["linkedin","sms"] as const).map(ch=>(
             <button key={ch} onClick={()=>onChange({...rule,channel:ch})}
-              className={`flex items-center gap-1.5 text-[11px] font-bold px-3 py-1.5 rounded-xl border transition-all ${rule.channel===ch?"bg-[#6B4EFF] text-white border-[#6B4EFF]":"bg-[#F5F6FA] text-[#6B7280] border-[#E2E4EA] hover:border-[#6B4EFF]/40"}`}>
+              className={`flex items-center gap-1.5 text-[11px] font-bold px-3 py-1.5 rounded-xl border transition-all ${rule.channel===ch?"bg-[#1A7340] text-white border-[#1A7340]":"bg-[#F5F6FA] text-[#6B7280] border-[#E2E4EA] hover:border-[#1A7340]/40"}`}>
               {ch==="linkedin"?<Linkedin className="w-3 h-3"/>:<MessageSquare className="w-3 h-3"/>}
               {ch==="linkedin"?"LinkedIn":"SMS"}
             </button>
@@ -591,7 +591,7 @@ function EmailTimelineCard({
                 <p className="text-[10px] font-bold text-[#9CA3AF] uppercase">Scheduled</p>
                 <p className="text-xs font-bold text-[#374151]">{email.scheduledDate}</p>
               </div>
-              <button onClick={onSendNow} className="flex items-center gap-1.5 bg-[#6B4EFF] text-white text-xs font-bold px-3 py-2 rounded-xl hover:bg-[#5a3de8] shadow-sm">
+              <button onClick={onSendNow} className="flex items-center gap-1.5 bg-[#1A7340] text-white text-xs font-bold px-3 py-2 rounded-xl hover:bg-[#155E35] shadow-sm">
                 <Send className="w-3 h-3"/>Send Now
               </button>
             </div>
@@ -603,9 +603,9 @@ function EmailTimelineCard({
           <div className="px-4 py-3 border-t border-emerald-100 bg-white">
             <div className="grid grid-cols-4 gap-4 mb-3">
               {[
-                {label:"Sent",    value:email.metrics.sent,           color:"text-[#6B4EFF]"  },
+                {label:"Sent",    value:email.metrics.sent,           color:"text-[#1A7340]"  },
                 {label:"Opened",  value:`${email.metrics.openRate}%`, color:"text-sky-600"    },
-                {label:"Clicked", value:`${email.metrics.clickRate}%`,color:"text-violet-600" },
+                {label:"Clicked", value:`${email.metrics.clickRate}%`,color:"text-emerald-700" },
                 {label:"Replied", value:email.metrics.replied,        color:"text-emerald-600"},
               ].map(m=>(
                 <div key={m.label} className="text-center">
@@ -629,7 +629,7 @@ function EmailTimelineCard({
                 </div>
               ))}
             </div>
-            <button onClick={()=>setShowRecipients(v=>!v)} className="flex items-center gap-1.5 text-xs font-bold text-[#6B7280] hover:text-[#6B4EFF] transition-colors">
+            <button onClick={()=>setShowRecipients(v=>!v)} className="flex items-center gap-1.5 text-xs font-bold text-[#6B7280] hover:text-[#1A7340] transition-colors">
               {showRecipients?<EyeOff className="w-3.5 h-3.5"/>:<Eye className="w-3.5 h-3.5"/>}
               {showRecipients?"Hide":"View"} per-recipient engagement ({email.recipients.filter(r=>r.eligible).length})
               {notOpenedCount>0&&<span className="ml-1 text-[9px] font-black text-amber-600 bg-amber-50 border border-amber-200 px-1.5 py-0.5 rounded-full">{notOpenedCount} didn't open</span>}
@@ -683,7 +683,7 @@ function EmailTimelineCard({
             {email.status==="scheduled" ? (
               /* Scheduled: always-visible editable rule — this needs configuring before sending */
               <>
-                <p className="text-[10px] font-bold text-[#6B4EFF] uppercase mb-2.5 flex items-center gap-1.5">
+                <p className="text-[10px] font-bold text-[#1A7340] uppercase mb-2.5 flex items-center gap-1.5">
                   <GitBranch className="w-3 h-3"/>Dynamic Rule — what happens if recipients don't engage?
                 </p>
                 <BranchRuleEditor rule={email.rule} onChange={onRuleChange} readOnly={false}/>
@@ -691,7 +691,7 @@ function EmailTimelineCard({
             ) : (
               /* Sent: collapsible read-only summary of what was applied */
               <>
-                <button onClick={()=>setShowRule(v=>!v)} className="flex items-center gap-1.5 text-[10px] font-bold text-[#9CA3AF] hover:text-[#6B4EFF] transition-colors mb-1">
+                <button onClick={()=>setShowRule(v=>!v)} className="flex items-center gap-1.5 text-[10px] font-bold text-[#9CA3AF] hover:text-[#1A7340] transition-colors mb-1">
                   <GitBranch className="w-3 h-3"/>Rule applied{showRule?<ChevronUp className="w-3 h-3"/>:<ChevronDown className="w-3 h-3"/>}
                 </button>
                 {showRule&&<BranchRuleEditor rule={email.rule} onChange={()=>{}} readOnly={true}/>}
@@ -723,23 +723,23 @@ function AddEmailModal({onAdd,onClose}:{onAdd:(e:{name:string;subject:string;pre
           <div>
             <label className="text-[10px] font-bold text-[#9CA3AF] uppercase mb-1.5 block">Step Name</label>
             <input value={name} onChange={e=>setName(e.target.value)} placeholder="e.g. Re-engagement Nudge"
-              className="w-full text-xs border border-[#E2E4EA] rounded-xl px-3 py-2.5 focus:outline-none focus:border-[#6B4EFF]/50 text-[#111827]"/>
+              className="w-full text-xs border border-[#E2E4EA] rounded-xl px-3 py-2.5 focus:outline-none focus:border-[#1A7340]/50 text-[#111827]"/>
           </div>
           <div>
             <label className="text-[10px] font-bold text-[#9CA3AF] uppercase mb-1.5 block">Subject Line</label>
             <input value={subject} onChange={e=>setSubject(e.target.value)} placeholder="e.g. One last thought on [Company]'s costs"
-              className="w-full text-xs border border-[#E2E4EA] rounded-xl px-3 py-2.5 focus:outline-none focus:border-[#6B4EFF]/50 text-[#111827]"/>
+              className="w-full text-xs border border-[#E2E4EA] rounded-xl px-3 py-2.5 focus:outline-none focus:border-[#1A7340]/50 text-[#111827]"/>
           </div>
           <div>
             <label className="text-[10px] font-bold text-[#9CA3AF] uppercase mb-1.5 block">Send on Day</label>
             <input type="number" value={day} onChange={e=>setDay(Number(e.target.value))} min={1} max={90}
-              className="w-full text-xs border border-[#E2E4EA] rounded-xl px-3 py-2.5 focus:outline-none focus:border-[#6B4EFF]/50 text-[#111827]"/>
+              className="w-full text-xs border border-[#E2E4EA] rounded-xl px-3 py-2.5 focus:outline-none focus:border-[#1A7340]/50 text-[#111827]"/>
           </div>
         </div>
         <div className="px-5 pb-5 flex gap-2">
           <button onClick={onClose} className="flex-1 border border-[#E2E4EA] text-xs font-bold text-[#374151] py-2.5 rounded-xl">Cancel</button>
           <button onClick={()=>{if(name&&subject){onAdd({name,subject,preview:subject,day});onClose();}}} disabled={!name||!subject}
-            className="flex-1 bg-[#6B4EFF] text-white text-xs font-bold py-2.5 rounded-xl hover:bg-[#5a3de8] disabled:opacity-40 disabled:cursor-not-allowed">
+            className="flex-1 bg-[#1A7340] text-white text-xs font-bold py-2.5 rounded-xl hover:bg-[#155E35] disabled:opacity-40 disabled:cursor-not-allowed">
             Add Email
           </button>
         </div>
@@ -779,8 +779,8 @@ function NewCampaignModal({ onClose, onCreate }: {
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4" style={{background:"rgba(17,24,39,0.5)",backdropFilter:"blur(4px)"}} onClick={onClose}>
       <div className="bg-white rounded-2xl shadow-2xl w-full max-w-lg max-h-[90vh] overflow-y-auto" onClick={e=>e.stopPropagation()}>
         <div className="px-6 py-4 border-b border-[#E2E4EA] flex items-center gap-3 sticky top-0 bg-white z-10">
-          <div className="w-9 h-9 bg-[#EEE9FF] rounded-xl flex items-center justify-center flex-shrink-0">
-            <Sparkles className="w-4 h-4 text-[#6B4EFF]"/>
+          <div className="w-9 h-9 bg-[#E8F5EE] rounded-xl flex items-center justify-center flex-shrink-0">
+            <Sparkles className="w-4 h-4 text-[#1A7340]"/>
           </div>
           <div className="flex-1">
             <p className="text-sm font-black text-[#111827]">New Campaign</p>
@@ -796,7 +796,7 @@ function NewCampaignModal({ onClose, onCreate }: {
           <div>
             <label className="text-[10px] font-bold text-[#9CA3AF] uppercase mb-1.5 block">Campaign Name *</label>
             <input value={name} onChange={e=>setName(e.target.value)} placeholder="e.g. Q3 Enterprise Nurture Sequence"
-              className="w-full text-sm border border-[#E2E4EA] rounded-xl px-3 py-2.5 focus:outline-none focus:border-[#6B4EFF]/50 text-[#111827]"/>
+              className="w-full text-sm border border-[#E2E4EA] rounded-xl px-3 py-2.5 focus:outline-none focus:border-[#1A7340]/50 text-[#111827]"/>
           </div>
 
           {/* Number of emails */}
@@ -811,7 +811,7 @@ function NewCampaignModal({ onClose, onCreate }: {
               <div className="flex gap-1.5">
                 {[3,5,7,10].map(n=>(
                   <button key={n} onClick={()=>setNumEmails(n)}
-                    className={`text-xs font-bold px-2.5 py-1 rounded-lg border transition-all ${numEmails===n?"bg-[#6B4EFF] text-white border-[#6B4EFF]":"bg-[#F5F6FA] text-[#6B7280] border-[#E2E4EA] hover:border-[#6B4EFF]/40"}`}>
+                    className={`text-xs font-bold px-2.5 py-1 rounded-lg border transition-all ${numEmails===n?"bg-[#1A7340] text-white border-[#1A7340]":"bg-[#F5F6FA] text-[#6B7280] border-[#E2E4EA] hover:border-[#1A7340]/40"}`}>
                     {n}
                   </button>
                 ))}
@@ -824,21 +824,21 @@ function NewCampaignModal({ onClose, onCreate }: {
             <div>
               <label className="text-[10px] font-bold text-[#9CA3AF] uppercase mb-1.5 block">Start Date *</label>
               <input type="date" value={startDate} min={today} onChange={e=>setStartDate(e.target.value)}
-                className="w-full text-sm border border-[#E2E4EA] rounded-xl px-3 py-2.5 focus:outline-none focus:border-[#6B4EFF]/50 text-[#374151]"/>
+                className="w-full text-sm border border-[#E2E4EA] rounded-xl px-3 py-2.5 focus:outline-none focus:border-[#1A7340]/50 text-[#374151]"/>
             </div>
             <div>
               <label className="text-[10px] font-bold text-[#9CA3AF] uppercase mb-1.5 block">Send Frequency</label>
               <select value={freqDays} onChange={e=>setFreqDays(Number(e.target.value))}
-                className="w-full text-sm border border-[#E2E4EA] rounded-xl px-3 py-2.5 focus:outline-none focus:border-[#6B4EFF]/50 text-[#374151] cursor-pointer">
+                className="w-full text-sm border border-[#E2E4EA] rounded-xl px-3 py-2.5 focus:outline-none focus:border-[#1A7340]/50 text-[#374151] cursor-pointer">
                 {FREQ_OPTIONS.map(f=><option key={f.value} value={f.value}>{f.label}</option>)}
               </select>
             </div>
           </div>
 
           {/* Preview pill */}
-          <div className="flex items-center gap-2 bg-[#EEE9FF] border border-[#6B4EFF]/20 rounded-xl px-3 py-2.5">
-            <Calendar className="w-3.5 h-3.5 text-[#6B4EFF] flex-shrink-0"/>
-            <p className="text-xs text-[#6B4EFF] font-semibold">
+          <div className="flex items-center gap-2 bg-[#E8F5EE] border border-[#1A7340]/20 rounded-xl px-3 py-2.5">
+            <Calendar className="w-3.5 h-3.5 text-[#1A7340] flex-shrink-0"/>
+            <p className="text-xs text-[#1A7340] font-semibold">
               {numEmails} email{numEmails>1?"s":""} · {freqLabel} · spans ~{totalDays} day{totalDays>1?"s":""}
               {startDate && ` · starts ${new Date(startDate+"T00:00").toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric"})}`}
             </p>
@@ -849,7 +849,7 @@ function NewCampaignModal({ onClose, onCreate }: {
             <div className="flex items-center justify-between mb-1.5">
               <label className="text-[10px] font-bold text-[#9CA3AF] uppercase">Campaign Brief <span className="text-[#C4C9D4] normal-case font-normal">(optional)</span></label>
               <button onClick={generateBrief} disabled={!name.trim() || genBrief}
-                className="flex items-center gap-1 text-[10px] font-bold text-[#6B4EFF] bg-[#EEE9FF] border border-[#6B4EFF]/20 px-2.5 py-1 rounded-lg hover:bg-[#6B4EFF] hover:text-white transition-all disabled:opacity-40 disabled:cursor-not-allowed">
+                className="flex items-center gap-1 text-[10px] font-bold text-[#1A7340] bg-[#E8F5EE] border border-[#1A7340]/20 px-2.5 py-1 rounded-lg hover:bg-[#1A7340] hover:text-white transition-all disabled:opacity-40 disabled:cursor-not-allowed">
                 {genBrief ? <Loader2 className="w-2.5 h-2.5 animate-spin"/> : <Sparkles className="w-2.5 h-2.5"/>}
                 {genBrief ? "Generating…" : "Generate with AI"}
               </button>
@@ -857,14 +857,14 @@ function NewCampaignModal({ onClose, onCreate }: {
             <textarea value={brief} onChange={e=>setBrief(e.target.value)}
               placeholder="Describe the goal of this campaign, the target audience, and key messages…"
               rows={4}
-              className="w-full text-xs border border-[#E2E4EA] rounded-xl px-3 py-2.5 focus:outline-none focus:border-[#6B4EFF]/50 text-[#374151] resize-none leading-relaxed"/>
+              className="w-full text-xs border border-[#E2E4EA] rounded-xl px-3 py-2.5 focus:outline-none focus:border-[#1A7340]/50 text-[#374151] resize-none leading-relaxed"/>
           </div>
         </div>
 
         <div className="px-6 pb-6 flex gap-2 sticky bottom-0 bg-white border-t border-[#F0F1F5] pt-4">
-          <button onClick={onClose} className="flex-1 border border-[#E2E4EA] text-xs font-bold text-[#374151] py-2.5 rounded-xl hover:border-[#6B4EFF]/40 transition-colors">Cancel</button>
+          <button onClick={onClose} className="flex-1 border border-[#E2E4EA] text-xs font-bold text-[#374151] py-2.5 rounded-xl hover:border-[#1A7340]/40 transition-colors">Cancel</button>
           <button onClick={()=>{ if(canSave){ onCreate({name:name.trim(),numEmails,startDate,freqDays,brief}); onClose(); }}} disabled={!canSave}
-            className="flex-1 bg-[#6B4EFF] text-white text-xs font-bold py-2.5 rounded-xl hover:bg-[#5a3de8] disabled:opacity-40 disabled:cursor-not-allowed shadow-md transition-all flex items-center justify-center gap-1.5">
+            className="flex-1 bg-[#1A7340] text-white text-xs font-bold py-2.5 rounded-xl hover:bg-[#155E35] disabled:opacity-40 disabled:cursor-not-allowed shadow-md transition-all flex items-center justify-center gap-1.5">
             <Sparkles className="w-3.5 h-3.5"/>Open Campaign Builder
           </button>
         </div>
@@ -1081,7 +1081,7 @@ export default function NurturePage() {
                 className={`flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-bold transition-all ${view===t.id?"bg-white text-[#111827] shadow-sm border border-[#E2E4EA]":"text-[#6B7280] hover:text-[#374151]"}`}>
                 <TIcon className="w-3.5 h-3.5"/>{t.label}
                 {t.id==="campaigns"&&campaigns.length>0&&(
-                  <span className="bg-[#6B4EFF] text-white text-[9px] font-black w-4 h-4 rounded-full flex items-center justify-center">{campaigns.length}</span>
+                  <span className="bg-[#1A7340] text-white text-[9px] font-black w-4 h-4 rounded-full flex items-center justify-center">{campaigns.length}</span>
                 )}
               </button>
             );
@@ -1093,7 +1093,7 @@ export default function NurturePage() {
           <div className="space-y-4">
             <div className="grid grid-cols-4 gap-3">
               {[
-                {label:"Total Campaigns",value:String(campaigns.length),                                                                   icon:Megaphone,     color:"text-[#6B4EFF]"  },
+                {label:"Total Campaigns",value:String(campaigns.length),                                                                   icon:Megaphone,     color:"text-[#1A7340]"  },
                 {label:"Emails Sent",    value:String(campaigns.reduce((s,c)=>s+c.sentEmails,0)),                                          icon:BarChart3,     color:"text-sky-600"    },
                 {label:"Total Replies",  value:String(campaigns.reduce((s,c)=>s+c.replies,0)),                                             icon:MessageCircle, color:"text-emerald-600"},
                 {label:"Avg Open Rate",  value:campaigns.length?`${Math.round(campaigns.reduce((s,c)=>s+c.avgOpenRate,0)/campaigns.length)}%`:"—",icon:TrendingUp,color:"text-amber-600"},
@@ -1109,7 +1109,7 @@ export default function NurturePage() {
               <div className="bg-white border border-[#E2E4EA] rounded-2xl py-20 flex flex-col items-center gap-3">
                 <div className="w-12 h-12 bg-[#F5F6FA] rounded-2xl flex items-center justify-center border border-[#E2E4EA]"><Megaphone className="w-6 h-6 text-[#C4C9D4]"/></div>
                 <p className="text-sm font-semibold text-[#9CA3AF]">No campaigns yet</p>
-                <button onClick={()=>setView("builder")} className="flex items-center gap-1.5 bg-[#6B4EFF] text-white text-xs font-bold px-4 py-2 rounded-xl"><Zap className="w-3.5 h-3.5"/>Go to Builder</button>
+                <button onClick={()=>setView("builder")} className="flex items-center gap-1.5 bg-[#1A7340] text-white text-xs font-bold px-4 py-2 rounded-xl"><Zap className="w-3.5 h-3.5"/>Go to Builder</button>
               </div>
             ):(
               <div className="space-y-3">
@@ -1121,7 +1121,7 @@ export default function NurturePage() {
                         <div className="flex items-center gap-2 flex-wrap">
                           <p className="text-sm font-bold text-[#111827]">{c.name}</p>
                           <span className="text-[10px] font-bold px-2 py-0.5 rounded-full border text-emerald-700 bg-emerald-50 border-emerald-200">Completed</span>
-                          <span className={`text-[10px] font-bold px-2 py-0.5 rounded-full border flex items-center gap-1 ${c.source==="acquisition"?"text-violet-700 bg-violet-50 border-violet-200":"text-sky-700 bg-sky-50 border-sky-200"}`}>
+                          <span className={`text-[10px] font-bold px-2 py-0.5 rounded-full border flex items-center gap-1 ${c.source==="acquisition"?"text-emerald-700 bg-emerald-50 border-emerald-200":"text-sky-700 bg-sky-50 border-sky-200"}`}>
                             {c.source==="acquisition"?<><UserPlus className="w-2.5 h-2.5"/>New Acquisition</>:<><Users className="w-2.5 h-2.5"/>Nurture</>}
                           </span>
                         </div>
@@ -1131,17 +1131,17 @@ export default function NurturePage() {
                         </div>
                       </div>
                       <div className="hidden sm:flex items-center gap-5">
-                        {[{l:"Sent",v:String(c.sentEmails),c:"text-[#6B4EFF]"},{l:"Open",v:`${c.avgOpenRate}%`,c:"text-sky-600"},{l:"Click",v:`${c.avgClickRate}%`,c:"text-violet-600"},{l:"Replies",v:String(c.replies),c:"text-emerald-600"}].map(s=>(
+                        {[{l:"Sent",v:String(c.sentEmails),c:"text-[#1A7340]"},{l:"Open",v:`${c.avgOpenRate}%`,c:"text-sky-600"},{l:"Click",v:`${c.avgClickRate}%`,c:"text-emerald-700"},{l:"Replies",v:String(c.replies),c:"text-emerald-600"}].map(s=>(
                           <div key={s.l} className="text-center"><p className={`text-base font-black ${s.c}`}>{s.v}</p><p className="text-[9px] text-[#9CA3AF] font-bold uppercase">{s.l}</p></div>
                         ))}
                       </div>
                       <div className="flex items-center gap-2">
                         <button onClick={()=>setExpandedCamp(expandedCamp===c.id?null:c.id)}
-                          className="flex items-center gap-1.5 border border-[#E2E4EA] text-xs font-bold text-[#374151] px-3 py-1.5 rounded-xl hover:border-[#6B4EFF]/40 hover:text-[#6B4EFF]">
+                          className="flex items-center gap-1.5 border border-[#E2E4EA] text-xs font-bold text-[#374151] px-3 py-1.5 rounded-xl hover:border-[#1A7340]/40 hover:text-[#1A7340]">
                           {expandedCamp===c.id?<ChevronUp className="w-3 h-3"/>:<ChevronDown className="w-3 h-3"/>}Report
                         </button>
                         <button onClick={()=>{setLeads(c.leads.map((l,i)=>({id:`hist-${i}`,company:l.company,contact:l.contact,oem:l.oem,dealSize:250000,bantPct:80})));setCampaignName(c.name);setPhase("idle");setEmails([]);setView("builder");}}
-                          className="flex items-center gap-1.5 border border-[#E2E4EA] text-xs font-bold text-[#374151] px-3 py-1.5 rounded-xl hover:border-[#6B4EFF]/40">
+                          className="flex items-center gap-1.5 border border-[#E2E4EA] text-xs font-bold text-[#374151] px-3 py-1.5 rounded-xl hover:border-[#1A7340]/40">
                           <TrendingUp className="w-3 h-3"/>Re-run
                         </button>
                         <button onClick={()=>deleteCampaign(c.id)} className="w-7 h-7 flex items-center justify-center rounded-xl border border-[#E2E4EA] hover:border-rose-200 hover:bg-rose-50">
@@ -1167,8 +1167,8 @@ export default function NurturePage() {
                                   <td className="px-4 py-3"><p className="text-xs font-bold text-[#111827]">{em.name}</p><p className="text-[10px] text-[#9CA3AF] truncate max-w-[180px]">{em.subject}</p></td>
                                   <td className="px-4 py-3 text-xs text-[#374151]">Day {em.day}</td>
                                   <td className="px-4 py-3"><span className={`text-[10px] font-bold px-2 py-0.5 rounded-full border ${em.status==="sent"?"text-emerald-700 bg-emerald-50 border-emerald-200":"text-slate-500 bg-slate-50 border-slate-200"}`}>{em.status==="sent"?"Sent":"Skipped"}</span></td>
-                                  <td className="px-4 py-3 text-xs font-bold text-[#6B4EFF]">{em.sent}</td>
-                                  {[{v:em.openRate,c:"bg-sky-400",tc:"text-sky-600"},{v:em.clickRate,c:"bg-violet-400",tc:"text-violet-600"},{v:em.replyRate,c:"bg-emerald-400",tc:"text-emerald-600"}].map((b,bi)=>(
+                                  <td className="px-4 py-3 text-xs font-bold text-[#1A7340]">{em.sent}</td>
+                                  {[{v:em.openRate,c:"bg-sky-400",tc:"text-sky-600"},{v:em.clickRate,c:"bg-violet-400",tc:"text-emerald-700"},{v:em.replyRate,c:"bg-emerald-400",tc:"text-emerald-600"}].map((b,bi)=>(
                                     <td key={bi} className="px-4 py-3">
                                       <div className="flex items-center gap-2">
                                         <div className="w-16 h-1.5 bg-[#F0F1F5] rounded-full overflow-hidden"><div className={`h-full ${b.c} rounded-full`} style={{width:`${b.v}%`}}/></div>
@@ -1186,7 +1186,7 @@ export default function NurturePage() {
                             <span className="text-[10px] font-bold text-[#9CA3AF] uppercase mr-1">Recipients:</span>
                             {c.leads.slice(0,6).map((l,i)=>(
                               <div key={i} className={`flex items-center gap-1.5 text-[10px] font-semibold px-2 py-0.5 rounded-full border ${OEM_COLORS[l.oem]??"text-slate-600 bg-slate-50 border-slate-200"}`}>
-                                <div className="w-3.5 h-3.5 bg-[#6B4EFF] rounded-full flex items-center justify-center"><span className="text-[7px] font-black text-white">{l.company[0]}</span></div>
+                                <div className="w-3.5 h-3.5 bg-[#1A7340] rounded-full flex items-center justify-center"><span className="text-[7px] font-black text-white">{l.company[0]}</span></div>
                                 {l.company}
                               </div>
                             ))}
@@ -1206,9 +1206,9 @@ export default function NurturePage() {
         {view==="builder"&&(
         <>
           {fromAcquisition&&leads.length>0&&phase==="idle"&&(
-            <div className="bg-[#F5F1FF] border border-[#6B4EFF]/25 rounded-2xl px-4 py-3 flex items-center gap-3">
-              <UserPlus className="w-4 h-4 text-[#6B4EFF] flex-shrink-0"/>
-              <p className="text-xs font-semibold text-[#6B4EFF]">{leads.length} prospect{leads.length>1?"s":""} from New Acquisition loaded — edit each email's content and rules below, then hit <strong>Run Campaign</strong></p>
+            <div className="bg-[#F5F1FF] border border-[#1A7340]/25 rounded-2xl px-4 py-3 flex items-center gap-3">
+              <UserPlus className="w-4 h-4 text-[#1A7340] flex-shrink-0"/>
+              <p className="text-xs font-semibold text-[#1A7340]">{leads.length} prospect{leads.length>1?"s":""} from New Acquisition loaded — edit each email's content and rules below, then hit <strong>Run Campaign</strong></p>
               <button onClick={()=>setFromAcquisition(false)} className="ml-auto"><X className="w-3.5 h-3.5 text-[#9CA3AF]"/></button>
             </div>
           )}
@@ -1219,7 +1219,7 @@ export default function NurturePage() {
               <div className="flex items-center gap-2 mb-0.5">
                 <Edit3 className="w-4 h-4 text-[#9CA3AF] flex-shrink-0"/>
                 <input value={campaignName} onChange={e=>setCampaignName(e.target.value)} disabled={phase!=="idle"}
-                  className="text-xl font-bold text-[#111827] bg-transparent border-b border-dashed border-[#E2E4EA] focus:border-[#6B4EFF] focus:outline-none pb-0.5 flex-1 max-w-lg disabled:cursor-default"/>
+                  className="text-xl font-bold text-[#111827] bg-transparent border-b border-dashed border-[#E2E4EA] focus:border-[#1A7340] focus:outline-none pb-0.5 flex-1 max-w-lg disabled:cursor-default"/>
               </div>
               <p className="text-sm text-[#6B7280] ml-6">{leads.length>0?`${leads.length} lead${leads.length!==1?"s":""} in sequence`:"No leads — go to Deals or New Acquisition to add leads"}</p>
             </div>
@@ -1228,7 +1228,7 @@ export default function NurturePage() {
               {projects.length>0&&phase==="idle"&&(
                 <div className="relative">
                   <button onClick={()=>setShowProjectPicker(v=>!v)}
-                    className={`flex items-center gap-1.5 text-xs font-bold px-3 py-2.5 rounded-xl border transition-all ${selectedProjectId?"bg-[#EEE9FF] text-[#6B4EFF] border-[#6B4EFF]/30":"bg-white text-[#6B7280] border-[#E2E4EA] hover:border-[#6B4EFF]/40"}`}>
+                    className={`flex items-center gap-1.5 text-xs font-bold px-3 py-2.5 rounded-xl border transition-all ${selectedProjectId?"bg-[#E8F5EE] text-[#1A7340] border-[#1A7340]/30":"bg-white text-[#6B7280] border-[#E2E4EA] hover:border-[#1A7340]/40"}`}>
                     <FileText className="w-3.5 h-3.5"/>
                     {selectedProjectId?projects.find(p=>p.id===selectedProjectId)?.name??"Project":"Link to Project"}
                     <ChevronDown className="w-3 h-3"/>
@@ -1246,10 +1246,10 @@ export default function NurturePage() {
                       )}
                       {projects.map(p=>(
                         <button key={p.id} onClick={()=>{setSelectedProjectId(p.id);setShowProjectPicker(false);}}
-                          className={`w-full flex items-center gap-2 px-3 py-2.5 text-xs text-left transition-colors hover:bg-[#F5F6FA] ${selectedProjectId===p.id?"text-[#6B4EFF] font-bold":"text-[#374151] font-semibold"}`}>
-                          <span className="text-[9px] font-bold px-1.5 py-0.5 rounded-full bg-[#EEE9FF] text-[#6B4EFF] border border-[#6B4EFF]/20 flex-shrink-0">{p.brand}</span>
+                          className={`w-full flex items-center gap-2 px-3 py-2.5 text-xs text-left transition-colors hover:bg-[#F5F6FA] ${selectedProjectId===p.id?"text-[#1A7340] font-bold":"text-[#374151] font-semibold"}`}>
+                          <span className="text-[9px] font-bold px-1.5 py-0.5 rounded-full bg-[#E8F5EE] text-[#1A7340] border border-[#1A7340]/20 flex-shrink-0">{p.brand}</span>
                           <span className="truncate">{p.name}</span>
-                          {selectedProjectId===p.id&&<span className="w-1.5 h-1.5 rounded-full bg-[#6B4EFF] ml-auto flex-shrink-0"/>}
+                          {selectedProjectId===p.id&&<span className="w-1.5 h-1.5 rounded-full bg-[#1A7340] ml-auto flex-shrink-0"/>}
                         </button>
                       ))}
                     </div>
@@ -1257,18 +1257,18 @@ export default function NurturePage() {
                 </div>
               )}
               <button onClick={()=>setShowNewCampaign(true)}
-                className="flex items-center gap-1.5 border border-[#6B4EFF]/30 text-[#6B4EFF] bg-[#EEE9FF] text-xs font-bold px-3 py-2.5 rounded-xl hover:bg-[#6B4EFF] hover:text-white transition-all">
+                className="flex items-center gap-1.5 border border-[#1A7340]/30 text-[#1A7340] bg-[#E8F5EE] text-xs font-bold px-3 py-2.5 rounded-xl hover:bg-[#1A7340] hover:text-white transition-all">
                 <Plus className="w-3.5 h-3.5"/>New Campaign
               </button>
               {phase==="idle"&&channel==="email"&&(
                 <>
                   {!customSequence&&extraEmails.length<5&&(
-                    <button onClick={()=>setShowAddEmail(true)} className="flex items-center gap-1.5 border border-[#E2E4EA] text-[#374151] text-xs font-bold px-3 py-2.5 rounded-xl hover:border-[#6B4EFF]/40">
+                    <button onClick={()=>setShowAddEmail(true)} className="flex items-center gap-1.5 border border-[#E2E4EA] text-[#374151] text-xs font-bold px-3 py-2.5 rounded-xl hover:border-[#1A7340]/40">
                       <Plus className="w-3.5 h-3.5"/>Add Email
                     </button>
                   )}
                   <button onClick={runCampaign} disabled={leads.length===0}
-                    className="flex items-center gap-2 bg-[#6B4EFF] text-white text-sm font-bold px-5 py-2.5 rounded-xl hover:bg-[#5a3de8] shadow-md hover:shadow-[0_4px_14px_rgba(107,78,255,.4)] disabled:opacity-40 disabled:cursor-not-allowed">
+                    className="flex items-center gap-2 bg-[#1A7340] text-white text-sm font-bold px-5 py-2.5 rounded-xl hover:bg-[#155E35] shadow-md hover:shadow-[0_4px_14px_rgba(26,115,64,.4)] disabled:opacity-40 disabled:cursor-not-allowed">
                     <Zap className="w-4 h-4"/>Run Campaign
                   </button>
                 </>
@@ -1276,7 +1276,7 @@ export default function NurturePage() {
               {phase==="running"&&<div className="flex items-center gap-2 bg-amber-50 border border-amber-200 text-amber-700 text-sm font-semibold px-4 py-2.5 rounded-xl"><Loader2 className="w-4 h-4 animate-spin"/>Sending…</div>}
               {phase==="done"&&(
                 <>
-                  <button onClick={resetCampaign} className="flex items-center gap-1.5 text-xs font-semibold text-[#6B7280] border border-[#E2E4EA] bg-white px-4 py-2.5 rounded-xl hover:border-[#6B4EFF]/40"><RefreshCw className="w-3.5 h-3.5"/>Reset</button>
+                  <button onClick={resetCampaign} className="flex items-center gap-1.5 text-xs font-semibold text-[#6B7280] border border-[#E2E4EA] bg-white px-4 py-2.5 rounded-xl hover:border-[#1A7340]/40"><RefreshCw className="w-3.5 h-3.5"/>Reset</button>
                   <div className="flex items-center gap-2 bg-emerald-50 border border-emerald-200 text-emerald-700 text-sm font-semibold px-4 py-2.5 rounded-xl"><CheckCircle2 className="w-4 h-4"/>Campaign Saved</div>
                 </>
               )}
@@ -1285,9 +1285,9 @@ export default function NurturePage() {
 
           {/* Campaign brief banner */}
           {campaignBrief&&phase==="idle"&&(
-            <div className="flex items-start gap-3 bg-[#EEE9FF] border border-[#6B4EFF]/20 rounded-2xl px-4 py-3">
-              <FileText className="w-3.5 h-3.5 text-[#6B4EFF] flex-shrink-0 mt-0.5"/>
-              <p className="text-xs text-[#6B4EFF] leading-relaxed line-clamp-2 font-medium">{campaignBrief}</p>
+            <div className="flex items-start gap-3 bg-[#E8F5EE] border border-[#1A7340]/20 rounded-2xl px-4 py-3">
+              <FileText className="w-3.5 h-3.5 text-[#1A7340] flex-shrink-0 mt-0.5"/>
+              <p className="text-xs text-[#1A7340] leading-relaxed line-clamp-2 font-medium">{campaignBrief}</p>
               <button onClick={()=>setCampaignBrief("")} className="ml-auto flex-shrink-0"><X className="w-3.5 h-3.5 text-[#9CA3AF]"/></button>
             </div>
           )}
@@ -1308,7 +1308,7 @@ export default function NurturePage() {
           <div className="flex items-center gap-2 flex-wrap border-b border-[#E2E4EA] pb-4">
             {CHANNELS.map(c=>(
               <button key={c.id} onClick={()=>c.available&&setChannel(c.id)}
-                className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-semibold border transition-all ${c.available?channel===c.id?"bg-[#6B4EFF] text-white border-[#6B4EFF] shadow-md":"bg-white text-[#374151] border-[#E2E4EA] hover:border-[#6B4EFF]/40":"bg-[#F5F6FA] text-[#C4C9D4] border-[#F0F1F5] cursor-default"}`}>
+                className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-semibold border transition-all ${c.available?channel===c.id?"bg-[#1A7340] text-white border-[#1A7340] shadow-md":"bg-white text-[#374151] border-[#E2E4EA] hover:border-[#1A7340]/40":"bg-[#F5F6FA] text-[#C4C9D4] border-[#F0F1F5] cursor-default"}`}>
                 <c.icon className="w-3.5 h-3.5"/>{c.label}
                 {!c.available&&<span className="text-[9px] font-bold bg-[#E2E4EA] text-[#9CA3AF] px-1.5 py-0.5 rounded-full ml-0.5">Soon</span>}
               </button>
@@ -1341,7 +1341,7 @@ export default function NurturePage() {
                   <div key={e.id} className="bg-white border border-[#E2E4EA] rounded-2xl overflow-hidden shadow-sm">
                     {/* Collapsed header */}
                     <button onClick={()=>toggleExpand(e.id)} className="w-full px-4 py-3.5 flex items-center gap-3 text-left hover:bg-[#FAFAFA] transition-colors">
-                      <div className="w-7 h-7 bg-[#EEE9FF] rounded-xl flex items-center justify-center flex-shrink-0 text-xs font-black text-[#6B4EFF]">{i+1}</div>
+                      <div className="w-7 h-7 bg-[#E8F5EE] rounded-xl flex items-center justify-center flex-shrink-0 text-xs font-black text-[#1A7340]">{i+1}</div>
                       <div className="flex-1 min-w-0">
                         <div className="flex items-center gap-2 mb-0.5">
                           <span className="text-[10px] font-bold text-[#9CA3AF] uppercase"><Clock className="w-2.5 h-2.5 inline mr-0.5"/>Day {e.day}</span>
@@ -1367,7 +1367,7 @@ export default function NurturePage() {
                         <div>
                           <label className="text-[10px] font-bold text-[#9CA3AF] uppercase mb-1.5 block">Subject Line</label>
                           <input value={draft.subject} onChange={ev=>patchDraft(e.id,{subject:ev.target.value})}
-                            className="w-full text-sm border border-[#E2E4EA] rounded-xl px-3 py-2 focus:outline-none focus:border-[#6B4EFF]/50 text-[#111827] bg-white"/>
+                            className="w-full text-sm border border-[#E2E4EA] rounded-xl px-3 py-2 focus:outline-none focus:border-[#1A7340]/50 text-[#111827] bg-white"/>
                         </div>
 
                         {/* Body editor */}
@@ -1375,7 +1375,7 @@ export default function NurturePage() {
                           <div className="flex items-center justify-between mb-1.5">
                             <label className="text-[10px] font-bold text-[#9CA3AF] uppercase">Email Body</label>
                             <button onClick={()=>generateBody(e.id)} disabled={draft.generating}
-                              className="flex items-center gap-1.5 text-xs font-bold text-[#6B4EFF] bg-[#EEE9FF] border border-[#6B4EFF]/20 px-3 py-1.5 rounded-xl hover:bg-[#6B4EFF] hover:text-white transition-all disabled:opacity-50 disabled:cursor-not-allowed">
+                              className="flex items-center gap-1.5 text-xs font-bold text-[#1A7340] bg-[#E8F5EE] border border-[#1A7340]/20 px-3 py-1.5 rounded-xl hover:bg-[#1A7340] hover:text-white transition-all disabled:opacity-50 disabled:cursor-not-allowed">
                               {draft.generating?<Loader2 className="w-3 h-3 animate-spin"/>:<Sparkles className="w-3 h-3"/>}
                               {draft.generating?"Generating…":"Generate with AI"}
                             </button>
@@ -1385,12 +1385,12 @@ export default function NurturePage() {
                             onChange={ev=>patchDraft(e.id,{body:ev.target.value})}
                             placeholder={draft.generating?"Generating personalised email content…":"Click 'Generate with AI' above, or write your email body here"}
                             rows={9}
-                            className="w-full text-xs border border-[#E2E4EA] rounded-xl px-3 py-2.5 focus:outline-none focus:border-[#6B4EFF]/50 text-[#374151] bg-white resize-none leading-relaxed font-mono"/>
+                            className="w-full text-xs border border-[#E2E4EA] rounded-xl px-3 py-2.5 focus:outline-none focus:border-[#1A7340]/50 text-[#374151] bg-white resize-none leading-relaxed font-mono"/>
                         </div>
 
                         {/* Branch rule editor */}
                         <div className="border-t border-[#E2E4EA] pt-3">
-                          <p className="text-[10px] font-bold text-[#6B4EFF] uppercase mb-2.5 flex items-center gap-1.5">
+                          <p className="text-[10px] font-bold text-[#1A7340] uppercase mb-2.5 flex items-center gap-1.5">
                             <GitBranch className="w-3 h-3"/>Dynamic Rule — what happens if recipients don't engage?
                           </p>
                           {!isLast?(
@@ -1407,7 +1407,7 @@ export default function NurturePage() {
 
               {/* Add email card */}
               <button onClick={()=>setShowAddEmail(true)}
-                className="w-full bg-white border-2 border-dashed border-[#E2E4EA] rounded-2xl py-4 flex items-center justify-center gap-2 text-sm font-bold text-[#C4C9D4] hover:border-[#6B4EFF]/40 hover:text-[#6B4EFF] hover:bg-[#F5F1FF] transition-all group">
+                className="w-full bg-white border-2 border-dashed border-[#E2E4EA] rounded-2xl py-4 flex items-center justify-center gap-2 text-sm font-bold text-[#C4C9D4] hover:border-[#1A7340]/40 hover:text-[#1A7340] hover:bg-[#F5F1FF] transition-all group">
                 <Plus className="w-4 h-4"/><span>Add another email step</span>
               </button>
             </div>
@@ -1428,9 +1428,9 @@ export default function NurturePage() {
                   {(()=>{
                     const sentEmails=emails.filter(e=>e.status==="sent");
                     return [
-                      {label:"Emails Sent",  value:sentEmails.length,                                                                                                       c:"text-[#6B4EFF]"  },
+                      {label:"Emails Sent",  value:sentEmails.length,                                                                                                       c:"text-[#1A7340]"  },
                       {label:"Avg Open",     value:`${sentEmails.length?Math.round(sentEmails.reduce((s,e)=>s+e.metrics.openRate,0)/sentEmails.length):0}%`,                c:"text-sky-600"    },
-                      {label:"Avg Click",    value:`${sentEmails.length?Math.round(sentEmails.reduce((s,e)=>s+e.metrics.clickRate,0)/sentEmails.length):0}%`,               c:"text-violet-600" },
+                      {label:"Avg Click",    value:`${sentEmails.length?Math.round(sentEmails.reduce((s,e)=>s+e.metrics.clickRate,0)/sentEmails.length):0}%`,               c:"text-emerald-700" },
                       {label:"Replies",      value:emails.reduce((s,e)=>s+e.metrics.replied,0),                                                                             c:"text-emerald-600"},
                     ];
                   })().map(k=>(

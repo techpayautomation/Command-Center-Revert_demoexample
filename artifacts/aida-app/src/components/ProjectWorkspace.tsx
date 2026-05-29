@@ -14,7 +14,7 @@ export default function ProjectWorkspace({ project }: Props) {
   const assetCount = getProjectAssets(project.id).length;
 
   const channelColors: Record<string, string> = {
-    Social: "text-violet-600 bg-violet-50 border-violet-200",
+    Social: "text-emerald-700 bg-emerald-50 border-emerald-200",
     Email: "text-sky-600 bg-sky-50 border-sky-200",
     Website: "text-emerald-600 bg-emerald-50 border-emerald-200",
     Ads: "text-amber-600 bg-amber-50 border-amber-200",
@@ -73,7 +73,7 @@ export default function ProjectWorkspace({ project }: Props) {
               onClick={() => setTab(id)}
               className="flex-1 flex items-center justify-center gap-1.5 text-xs font-semibold py-1.5 rounded-lg transition-all"
               style={tab === id
-                ? { background: "#fff", color: "#6B4EFF", boxShadow: "0 1px 3px rgba(0,0,0,0.08)" }
+                ? { background: "#fff", color: "#1A7340", boxShadow: "0 1px 3px rgba(0,0,0,0.08)" }
                 : { color: "#9CA3AF" }}
             >
               <Icon className="w-3.5 h-3.5" />

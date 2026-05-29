@@ -11,6 +11,7 @@ import Solutions from "@/pages/Solutions";
 import Pricing from "@/pages/Pricing";
 import Resources from "@/pages/Resources";
 import CommandCenter from "@/pages/CommandCenter";
+import LaunchpadPage from "@/pages/LaunchpadPage";
 import BrandsPage from "@/pages/BrandsPage";
 import AnalyticsPage from "@/pages/AnalyticsPage";
 import ActivityPage from "@/pages/ActivityPage";
@@ -26,6 +27,9 @@ import AcquisitionPage from "@/pages/AcquisitionPage";
 import EnterpriseAccountsPage from "@/pages/EnterpriseAccountsPage";
 import AccountIntelligencePage from "@/pages/AccountIntelligencePage";
 import ProjectsPage from "@/pages/ProjectsPage";
+import BrandLabPage from "@/pages/BrandLabPage";
+import CampaignBuilderPage from "@/pages/CampaignBuilderPage";
+import CampaignsPage from "@/pages/CampaignsPage";
 import Login from "@/pages/Login";
 import Signup from "@/pages/Signup";
 
@@ -39,7 +43,8 @@ function Router() {
       <Route path="/solutions" component={Solutions} />
       <Route path="/pricing" component={Pricing} />
       <Route path="/resources" component={Resources} />
-      <Route path="/dashboard" component={CommandCenter} />
+      <Route path="/dashboard" component={LaunchpadPage} />
+      <Route path="/maas-overview" component={CommandCenter} />
       <Route path="/brands" component={BrandsPage} />
       <Route path="/deals" component={DealsPage} />
       <Route path="/nurture" component={NurturePage} />
@@ -51,6 +56,9 @@ function Router() {
       <Route path="/accounts" component={EnterpriseAccountsPage} />
       <Route path="/accounts/:company" component={AccountIntelligencePage} />
       <Route path="/projects" component={ProjectsPage} />
+      <Route path="/brand-lab" component={BrandLabPage} />
+      <Route path="/campaign-builder" component={CampaignBuilderPage} />
+      <Route path="/campaigns" component={CampaignsPage} />
       <Route path="/history" component={HistoryPage} />
       <Route path="/analytics" component={AnalyticsPage} />
       <Route path="/activity" component={ActivityPage} />

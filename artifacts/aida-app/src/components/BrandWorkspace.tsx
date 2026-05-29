@@ -233,9 +233,9 @@ function ComingSoonModal({ onClose }: { onClose: () => void }) {
         {/* Icon */}
         <div
           className="w-14 h-14 rounded-2xl flex items-center justify-center"
-          style={{ background: "linear-gradient(135deg, #EEE9FF, #F5F6FA)" }}
+          style={{ background: "linear-gradient(135deg, #E8F5EE, #F5F6FA)" }}
         >
-          <Rocket className="w-7 h-7 text-[#6B4EFF]" />
+          <Rocket className="w-7 h-7 text-[#1A7340]" />
         </div>
 
         {/* Content */}
@@ -249,7 +249,7 @@ function ComingSoonModal({ onClose }: { onClose: () => void }) {
         {/* CTA */}
         <button
           onClick={onClose}
-          className="w-full bg-[#6B4EFF] text-white text-sm font-semibold py-2.5 rounded-xl hover:bg-[#5a3de8] transition-all hover:shadow-[0_4px_14px_rgba(107,78,255,.35)]"
+          className="w-full bg-[#1A7340] text-white text-sm font-semibold py-2.5 rounded-xl hover:bg-[#155E35] transition-all hover:shadow-[0_4px_14px_rgba(26,115,64,.35)]"
         >
           OK
         </button>

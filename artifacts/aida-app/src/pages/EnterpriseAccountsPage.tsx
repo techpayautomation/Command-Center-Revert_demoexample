@@ -17,7 +17,7 @@ const ENGAGEMENT_META: Record<EngagementLevel, { color: string; bg: string; bord
 };
 
 const PRIORITY_COLOR: Record<string, string> = {
-  "A+": "text-violet-700 bg-violet-50 border-violet-200",
+  "A+": "text-emerald-700 bg-emerald-50 border-emerald-200",
   "A":  "text-sky-700 bg-sky-50 border-sky-200",
   "B":  "text-slate-600 bg-slate-50 border-slate-200",
 };
@@ -27,7 +27,7 @@ const ALL_COUNTRIES  = [...new Set(ACCOUNTS.map(a => a.country))].sort();
 const ALL_ENGAGEMENT: EngagementLevel[] = ["Critical", "High", "Medium", "Low"];
 
 function ScoreBar({ score }: { score: number }) {
-  const colour = score >= 90 ? "#10B981" : score >= 75 ? "#6B4EFF" : score >= 60 ? "#F59E0B" : "#EF4444";
+  const colour = score >= 90 ? "#10B981" : score >= 75 ? "#1A7340" : score >= 60 ? "#F59E0B" : "#EF4444";
   return (
     <div className="flex items-center gap-2">
       <span className="text-sm font-black" style={{ color: colour }}>{score}</span>
@@ -43,16 +43,16 @@ function AccountCard({ account, onClick }: { account: AccountIntelligence; onCli
   return (
     <button
       onClick={onClick}
-      className="w-full text-left bg-white border border-[#E2E4EA] rounded-2xl p-4 hover:border-[#6B4EFF]/50 hover:shadow-[0_4px_16px_rgba(107,78,255,0.1)] transition-all group"
+      className="w-full text-left bg-white border border-[#E2E4EA] rounded-2xl p-4 hover:border-[#1A7340]/50 hover:shadow-[0_4px_16px_rgba(26,115,64,0.1)] transition-all group"
     >
       {/* Header */}
       <div className="flex items-start gap-3 mb-3">
-        <div className="w-10 h-10 bg-[#EEE9FF] rounded-xl flex items-center justify-center flex-shrink-0">
-          <span className="text-base font-black text-[#6B4EFF]">{account.company[0]}</span>
+        <div className="w-10 h-10 bg-[#E8F5EE] rounded-xl flex items-center justify-center flex-shrink-0">
+          <span className="text-base font-black text-[#1A7340]">{account.company[0]}</span>
         </div>
         <div className="flex-1 min-w-0">
           <div className="flex items-center gap-1.5 flex-wrap mb-0.5">
-            <p className="text-sm font-bold text-[#111827] group-hover:text-[#6B4EFF] transition-colors truncate">{account.company}</p>
+            <p className="text-sm font-bold text-[#111827] group-hover:text-[#1A7340] transition-colors truncate">{account.company}</p>
             <span className={`text-[9px] font-bold px-1.5 py-0.5 rounded-full border ${PRIORITY_COLOR[account.priority]}`}>{account.priority}</span>
           </div>
           <div className="flex items-center gap-2 text-[10px] text-[#9CA3AF]">
@@ -61,7 +61,7 @@ function AccountCard({ account, onClick }: { account: AccountIntelligence; onCli
             <span>{account.industry}</span>
           </div>
         </div>
-        <ChevronRight className="w-4 h-4 text-[#C4C9D4] group-hover:text-[#6B4EFF] transition-colors flex-shrink-0 mt-1"/>
+        <ChevronRight className="w-4 h-4 text-[#C4C9D4] group-hover:text-[#1A7340] transition-colors flex-shrink-0 mt-1"/>
       </div>
 
       {/* Opportunity score */}
@@ -95,7 +95,7 @@ function AccountCard({ account, onClick }: { account: AccountIntelligence; onCli
           </span>
         </div>
         <div className="flex items-center gap-1 text-[10px] text-[#9CA3AF]">
-          <Zap className="w-3 h-3 text-[#6B4EFF]"/>
+          <Zap className="w-3 h-3 text-[#1A7340]"/>
           <span className="font-semibold">{account.buyingSignals.length} signals</span>
           <span>·</span>
           <AlertTriangle className="w-3 h-3 text-rose-400"/>
@@ -150,7 +150,7 @@ export default function EnterpriseAccountsPage() {
               value={query}
               onChange={e => setQuery(e.target.value)}
               placeholder="Search accounts by name, industry, or country…"
-              className="w-full pl-10 pr-4 py-3 bg-white border border-[#E2E4EA] rounded-2xl text-sm text-[#111827] placeholder-[#C4C9D4] outline-none focus:border-[#6B4EFF] focus:ring-2 focus:ring-[#6B4EFF]/10 transition-all"
+              className="w-full pl-10 pr-4 py-3 bg-white border border-[#E2E4EA] rounded-2xl text-sm text-[#111827] placeholder-[#C4C9D4] outline-none focus:border-[#1A7340] focus:ring-2 focus:ring-[#1A7340]/10 transition-all"
             />
             {query && (
               <button onClick={() => setQuery("")} className="absolute right-3.5 top-1/2 -translate-y-1/2 text-[#9CA3AF] hover:text-[#374151]">
@@ -160,11 +160,11 @@ export default function EnterpriseAccountsPage() {
           </div>
           <button
             onClick={() => setShowFilters(v => !v)}
-            className={`flex items-center gap-2 px-4 py-3 rounded-2xl border text-sm font-bold transition-all ${showFilters || activeFilters > 0 ? "bg-[#EEE9FF] text-[#6B4EFF] border-[#6B4EFF]/40" : "bg-white text-[#374151] border-[#E2E4EA] hover:border-[#6B4EFF]/40"}`}
+            className={`flex items-center gap-2 px-4 py-3 rounded-2xl border text-sm font-bold transition-all ${showFilters || activeFilters > 0 ? "bg-[#E8F5EE] text-[#1A7340] border-[#1A7340]/40" : "bg-white text-[#374151] border-[#E2E4EA] hover:border-[#1A7340]/40"}`}
           >
             <Filter className="w-4 h-4"/>
             Filters
-            {activeFilters > 0 && <span className="w-5 h-5 bg-[#6B4EFF] text-white text-[10px] font-black rounded-full flex items-center justify-center">{activeFilters}</span>}
+            {activeFilters > 0 && <span className="w-5 h-5 bg-[#1A7340] text-white text-[10px] font-black rounded-full flex items-center justify-center">{activeFilters}</span>}
           </button>
         </div>
 
@@ -174,7 +174,7 @@ export default function EnterpriseAccountsPage() {
             <select
               value={filterIndustry}
               onChange={e => setFilterIndustry(e.target.value)}
-              className="text-xs font-semibold text-[#374151] bg-[#F5F6FA] border border-[#E2E4EA] rounded-xl px-3 py-2 outline-none focus:border-[#6B4EFF] transition-colors cursor-pointer"
+              className="text-xs font-semibold text-[#374151] bg-[#F5F6FA] border border-[#E2E4EA] rounded-xl px-3 py-2 outline-none focus:border-[#1A7340] transition-colors cursor-pointer"
             >
               <option value="">All Industries</option>
               {ALL_INDUSTRIES.map(i => <option key={i} value={i}>{i}</option>)}
@@ -182,7 +182,7 @@ export default function EnterpriseAccountsPage() {
             <select
               value={filterCountry}
               onChange={e => setFilterCountry(e.target.value)}
-              className="text-xs font-semibold text-[#374151] bg-[#F5F6FA] border border-[#E2E4EA] rounded-xl px-3 py-2 outline-none focus:border-[#6B4EFF] transition-colors cursor-pointer"
+              className="text-xs font-semibold text-[#374151] bg-[#F5F6FA] border border-[#E2E4EA] rounded-xl px-3 py-2 outline-none focus:border-[#1A7340] transition-colors cursor-pointer"
             >
               <option value="">All Countries</option>
               {ALL_COUNTRIES.map(c => <option key={c} value={c}>{c}</option>)}
@@ -190,7 +190,7 @@ export default function EnterpriseAccountsPage() {
             <select
               value={filterEngagement}
               onChange={e => setFilterEngagement(e.target.value)}
-              className="text-xs font-semibold text-[#374151] bg-[#F5F6FA] border border-[#E2E4EA] rounded-xl px-3 py-2 outline-none focus:border-[#6B4EFF] transition-colors cursor-pointer"
+              className="text-xs font-semibold text-[#374151] bg-[#F5F6FA] border border-[#E2E4EA] rounded-xl px-3 py-2 outline-none focus:border-[#1A7340] transition-colors cursor-pointer"
             >
               <option value="">All Engagement Levels</option>
               {ALL_ENGAGEMENT.map(e => <option key={e} value={e}>{e}</option>)}
@@ -209,7 +209,7 @@ export default function EnterpriseAccountsPage() {
         {/* ── KPI strip ── */}
         <div className="grid grid-cols-4 gap-3">
           {[
-            { icon: Building2,  label: "Total Accounts",     value: String(filtered.length),   color: "text-[#6B4EFF]", bg: "bg-[#EEE9FF]" },
+            { icon: Building2,  label: "Total Accounts",     value: String(filtered.length),   color: "text-[#1A7340]", bg: "bg-[#E8F5EE]" },
             { icon: BarChart3,  label: "Avg Opportunity Score", value: `${avgScore}/100`,       color: "text-emerald-600", bg: "bg-emerald-50" },
             { icon: DollarSign, label: "Total Pipeline",     value: fmt(totalPipeline),         color: "text-amber-600",  bg: "bg-amber-50"   },
             { icon: Activity,   label: "Critical Accounts",  value: String(criticalCount),      color: "text-rose-600",   bg: "bg-rose-50"    },
@@ -246,7 +246,7 @@ export default function EnterpriseAccountsPage() {
               <Building2 className="w-7 h-7 text-[#C4C9D4]"/>
             </div>
             <p className="text-sm font-semibold text-[#9CA3AF]">No accounts match your search</p>
-            <button onClick={() => { setQuery(""); setFilterIndustry(""); setFilterCountry(""); setFilterEngagement(""); }} className="text-xs font-bold text-[#6B4EFF] hover:underline">Clear all filters</button>
+            <button onClick={() => { setQuery(""); setFilterIndustry(""); setFilterCountry(""); setFilterEngagement(""); }} className="text-xs font-bold text-[#1A7340] hover:underline">Clear all filters</button>
           </div>
         )}
       </div>

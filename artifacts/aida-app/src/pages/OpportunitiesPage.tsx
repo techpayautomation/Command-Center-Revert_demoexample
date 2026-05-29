@@ -31,7 +31,7 @@ const OEM_BADGE: Record<string, string> = {
   Cisco:      "bg-sky-50 text-sky-700 border-sky-200",
   AWS:        "bg-amber-50 text-amber-700 border-amber-200",
   HPE:        "bg-emerald-50 text-emerald-700 border-emerald-200",
-  Reddington: "bg-violet-50 text-violet-700 border-violet-200",
+  Reddington: "bg-emerald-50 text-emerald-700 border-violet-200",
 };
 
 const PRIORITY_CONFIG: Record<Priority, { label: string; color: string; bg: string; dot: string }> = {
@@ -42,7 +42,7 @@ const PRIORITY_CONFIG: Record<Priority, { label: string; color: string; bg: stri
 
 const ACTION_CONFIG = {
   email:    { label: "Send Email",       icon: Mail,      color: "text-sky-600",     bg: "bg-sky-50 border-sky-200"       },
-  call:     { label: "Book a Call",      icon: Phone,     color: "text-violet-600",  bg: "bg-violet-50 border-violet-200" },
+  call:     { label: "Book a Call",      icon: Phone,     color: "text-emerald-700",  bg: "bg-emerald-50 border-emerald-200" },
   campaign: { label: "Launch Campaign",  icon: Megaphone, color: "text-amber-600",   bg: "bg-amber-50 border-amber-200"   },
   meeting:  { label: "Schedule Meeting", icon: Target,    color: "text-emerald-600", bg: "bg-emerald-50 border-emerald-200" },
 };
@@ -91,8 +91,8 @@ export default function OpportunitiesPage() {
         {/* KPI Strip */}
         <div className="grid grid-cols-4 gap-3">
           {[
-            { label:"Total Pipeline",   value:`$${(totalValue/1000).toFixed(0)}K`, icon:DollarSign, color:"text-[#6B4EFF]"    },
-            { label:"Opportunities",    value:String(SEED_OPPS.length),            icon:TrendingUp,  color:"text-violet-600"   },
+            { label:"Total Pipeline",   value:`$${(totalValue/1000).toFixed(0)}K`, icon:DollarSign, color:"text-[#1A7340]"    },
+            { label:"Opportunities",    value:String(SEED_OPPS.length),            icon:TrendingUp,  color:"text-emerald-700"   },
             { label:"High Priority",    value:String(highCount),                   icon:Zap,         color:"text-rose-600"     },
             { label:"Accounts Covered", value:"7",                                 icon:Building2,   color:"text-emerald-600"  },
           ].map(k => {
@@ -117,7 +117,7 @@ export default function OpportunitiesPage() {
           <div className="flex gap-1.5">
             {([["all","All"],["crosssell","Cross-sell"],["upsell","Up-sell"]] as const).map(([v, label]) => (
               <button key={v} onClick={() => setTypeFilter(v)}
-                className={`text-[11px] font-bold px-3 py-1.5 rounded-full transition-all ${typeFilter === v ? "bg-[#6B4EFF] text-white" : "bg-[#F5F6FA] text-[#6B7280] hover:bg-[#EEE9FF] hover:text-[#6B4EFF]"}`}>
+                className={`text-[11px] font-bold px-3 py-1.5 rounded-full transition-all ${typeFilter === v ? "bg-[#1A7340] text-white" : "bg-[#F5F6FA] text-[#6B7280] hover:bg-[#E8F5EE] hover:text-[#1A7340]"}`}>
                 {v === "crosssell" && <Shuffle className="w-3 h-3 inline mr-1" />}
                 {v === "upsell"    && <ArrowUpRight className="w-3 h-3 inline mr-1" />}
                 {label}
@@ -137,7 +137,7 @@ export default function OpportunitiesPage() {
           <div className="flex gap-1.5">
             {["All","Cisco","AWS","HPE"].map(o => (
               <button key={o} onClick={() => setOemFilter(o)}
-                className={`text-[11px] font-bold px-2.5 py-1.5 rounded-full transition-all ${oemFilter === o ? "bg-[#6B4EFF] text-white" : "bg-[#F5F6FA] text-[#6B7280] hover:bg-[#EEE9FF] hover:text-[#6B4EFF]"}`}>
+                className={`text-[11px] font-bold px-2.5 py-1.5 rounded-full transition-all ${oemFilter === o ? "bg-[#1A7340] text-white" : "bg-[#F5F6FA] text-[#6B7280] hover:bg-[#E8F5EE] hover:text-[#1A7340]"}`}>
                 {o}
               </button>
             ))}
@@ -153,18 +153,18 @@ export default function OpportunitiesPage() {
             <div key={account} className="bg-white border border-[#E2E4EA] rounded-2xl overflow-hidden">
               <div className="flex items-center gap-3 px-5 py-3.5 border-b border-[#F0F1F5]">
                 <div className="w-8 h-8 bg-[#F5F6FA] rounded-xl flex items-center justify-center flex-shrink-0">
-                  <Building2 className="w-4 h-4 text-[#6B4EFF]" />
+                  <Building2 className="w-4 h-4 text-[#1A7340]" />
                 </div>
                 <div className="flex-1 min-w-0">
                   <p className="text-sm font-bold text-[#111827]">{account}</p>
                   <p className="text-[11px] text-[#9CA3AF]">{opps[0].industry}</p>
                 </div>
                 <span className="text-[10px] font-bold text-[#9CA3AF] bg-[#F5F6FA] px-2.5 py-1 rounded-full">{opps.length} opp{opps.length > 1 ? "s" : ""}</span>
-                <span className="text-xs font-black text-[#6B4EFF]">${(accountTotal/1000).toFixed(0)}K potential</span>
+                <span className="text-xs font-black text-[#1A7340]">${(accountTotal/1000).toFixed(0)}K potential</span>
                 <span className={`text-[9px] font-bold px-1.5 py-0.5 rounded border ${OEM_BADGE[opps[0].currentOem] ?? ""}`}>{opps[0].currentOem}</span>
                 <button
                   onClick={() => navigate(`/accounts/${encodeURIComponent(account)}`)}
-                  className="flex items-center gap-1 text-[10px] font-bold text-[#6B4EFF] bg-[#EEE9FF] border border-[#6B4EFF]/20 px-2.5 py-1 rounded-xl hover:bg-[#6B4EFF] hover:text-white transition-all"
+                  className="flex items-center gap-1 text-[10px] font-bold text-[#1A7340] bg-[#E8F5EE] border border-[#1A7340]/20 px-2.5 py-1 rounded-xl hover:bg-[#1A7340] hover:text-white transition-all"
                 >
                   <BarChart3 className="w-3 h-3" /> View Intel
                 </button>
@@ -181,14 +181,14 @@ export default function OpportunitiesPage() {
                       <button onClick={() => setExpanded(isOpen ? null : opp.id)}
                         className="w-full text-left px-5 py-4 hover:bg-[#FAFAFA] transition-colors flex items-start gap-4">
                         <div className={`w-8 h-8 rounded-xl flex items-center justify-center flex-shrink-0 mt-0.5 border
-                          ${opp.oppType === "crosssell" ? "bg-violet-50 border-violet-200" : "bg-emerald-50 border-emerald-200"}`}>
+                          ${opp.oppType === "crosssell" ? "bg-emerald-50 border-emerald-200" : "bg-emerald-50 border-emerald-200"}`}>
                           {opp.oppType === "crosssell"
-                            ? <Shuffle className="w-3.5 h-3.5 text-violet-600" />
+                            ? <Shuffle className="w-3.5 h-3.5 text-emerald-700" />
                             : <ArrowUpRight className="w-3.5 h-3.5 text-emerald-600" />}
                         </div>
                         <div className="flex-1 min-w-0 space-y-1">
                           <div className="flex items-center gap-2 flex-wrap">
-                            <span className={`text-[10px] font-bold px-2 py-0.5 rounded-full border ${opp.oppType === "crosssell" ? "bg-violet-50 text-violet-700 border-violet-200" : "bg-emerald-50 text-emerald-700 border-emerald-200"}`}>
+                            <span className={`text-[10px] font-bold px-2 py-0.5 rounded-full border ${opp.oppType === "crosssell" ? "bg-emerald-50 text-emerald-700 border-violet-200" : "bg-emerald-50 text-emerald-700 border-emerald-200"}`}>
                               {opp.oppType === "crosssell" ? "Cross-sell" : "Up-sell"}
                             </span>
                             <span className={`text-[9px] font-bold px-1.5 py-0.5 rounded border ${OEM_BADGE[opp.recommendedOem] ?? ""}`}>{opp.recommendedOem}</span>
@@ -234,14 +234,14 @@ export default function OpportunitiesPage() {
                             </div>
                           </div>
                           <div className="flex gap-2 mt-4">
-                            <button className="flex items-center gap-1.5 bg-[#6B4EFF] text-white text-xs font-bold px-4 py-2.5 rounded-xl hover:bg-[#5a3de8] transition-colors">
+                            <button className="flex items-center gap-1.5 bg-[#1A7340] text-white text-xs font-bold px-4 py-2.5 rounded-xl hover:bg-[#155E35] transition-colors">
                               <Sparkles className="w-3.5 h-3.5" /> Generate {opp.suggestedAction === "email" ? "Email" : opp.suggestedAction === "campaign" ? "Campaign Brief" : "Meeting Deck"}
                             </button>
-                            <button className="flex items-center gap-1.5 border border-[#E2E4EA] text-[#374151] text-xs font-bold px-4 py-2.5 rounded-xl hover:border-[#6B4EFF]/40 transition-colors">
-                              <TrendingUp className="w-3.5 h-3.5 text-[#6B4EFF]" /> Add to Deal Reg
+                            <button className="flex items-center gap-1.5 border border-[#E2E4EA] text-[#374151] text-xs font-bold px-4 py-2.5 rounded-xl hover:border-[#1A7340]/40 transition-colors">
+                              <TrendingUp className="w-3.5 h-3.5 text-[#1A7340]" /> Add to Deal Reg
                             </button>
-                            <button className="flex items-center gap-1.5 border border-[#E2E4EA] text-[#374151] text-xs font-bold px-4 py-2.5 rounded-xl hover:border-[#6B4EFF]/40 transition-colors">
-                              <Calendar className="w-3.5 h-3.5 text-[#6B4EFF]" /> Add to Calendar
+                            <button className="flex items-center gap-1.5 border border-[#E2E4EA] text-[#374151] text-xs font-bold px-4 py-2.5 rounded-xl hover:border-[#1A7340]/40 transition-colors">
+                              <Calendar className="w-3.5 h-3.5 text-[#1A7340]" /> Add to Calendar
                             </button>
                           </div>
                         </div>

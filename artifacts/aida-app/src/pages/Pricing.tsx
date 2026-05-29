@@ -15,7 +15,7 @@ const plans = [
       "Community support",
     ],
     cta: "Get Started Free",
-    ctaStyle: "border border-[#6B4EFF] text-[#6B4EFF] hover:bg-[#EEE9FF]",
+    ctaStyle: "border border-[#1A7340] text-[#1A7340] hover:bg-[#E8F5EE]",
     highlight: false,
   },
   {
@@ -29,7 +29,7 @@ const plans = [
       "Priority support",
     ],
     cta: "Upgrade to Standard",
-    ctaStyle: "bg-[#6B4EFF] text-white hover:bg-[#5a3de8]",
+    ctaStyle: "bg-[#1A7340] text-white hover:bg-[#155E35]",
     highlight: false,
   },
   {
@@ -44,7 +44,7 @@ const plans = [
       "Custom onboarding",
     ],
     cta: "Talk to Sales",
-    ctaStyle: "bg-[#6B4EFF] text-white hover:bg-[#5a3de8]",
+    ctaStyle: "bg-[#1A7340] text-white hover:bg-[#155E35]",
     highlight: true,
   },
 ];
@@ -91,7 +91,7 @@ const tableRows = [
 function TableCell({ value }: { value: string | boolean }) {
   if (typeof value === "boolean") {
     return value
-      ? <Check className="w-4 h-4 text-[#6B4EFF] mx-auto" />
+      ? <Check className="w-4 h-4 text-[#1A7340] mx-auto" />
       : <Minus className="w-4 h-4 text-[#D1D5DB] mx-auto" />;
   }
   return <span className="text-sm text-[#374151]">{value}</span>;
@@ -116,13 +116,13 @@ export default function Pricing() {
               key={plan.name}
               className={`bg-white rounded-lg p-8 shadow-sm relative ${
                 plan.highlight
-                  ? "border-2 border-[#6B4EFF]"
+                  ? "border-2 border-[#1A7340]"
                   : "border border-[#E2E4EA]"
               }`}
               data-testid={`pricing-card-${plan.name.toLowerCase()}`}
             >
               {plan.highlight && (
-                <div className="absolute -top-3 left-1/2 -translate-x-1/2 bg-[#6B4EFF] text-white text-xs font-bold px-3 py-1 rounded-full">
+                <div className="absolute -top-3 left-1/2 -translate-x-1/2 bg-[#1A7340] text-white text-xs font-bold px-3 py-1 rounded-full">
                   Most Popular
                 </div>
               )}
@@ -136,7 +136,7 @@ export default function Pricing() {
               <ul className="space-y-3 mb-8">
                 {plan.features.map((f) => (
                   <li key={f} className="flex items-start gap-2.5">
-                    <Check className="w-4 h-4 text-[#6B4EFF] flex-shrink-0 mt-0.5" />
+                    <Check className="w-4 h-4 text-[#1A7340] flex-shrink-0 mt-0.5" />
                     <span className="text-sm text-[#374151]">{f}</span>
                   </li>
                 ))}
@@ -164,7 +164,7 @@ export default function Pricing() {
                   <th className="text-left py-3 text-sm font-semibold text-[#6B7280] w-1/4">Feature</th>
                   <th className="text-center py-3 text-sm font-semibold text-[#111827]">Free</th>
                   <th className="text-center py-3 text-sm font-semibold text-[#111827]">Standard</th>
-                  <th className="text-center py-3 text-sm font-semibold text-[#6B4EFF]">Enterprise</th>
+                  <th className="text-center py-3 text-sm font-semibold text-[#1A7340]">Enterprise</th>
                 </tr>
               </thead>
               <tbody>

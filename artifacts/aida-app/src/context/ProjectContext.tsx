@@ -46,7 +46,7 @@ const ProjectContext = createContext<ProjectContextType>({
   activeProjectId: null,
   assets: [],
   activity: [],
-  createProject: () => ({ id: "", companyName: "", name: "", logo: null, industry: "", description: "", targetAudience: "", brandColor: "#6B4EFF", createdAt: "" }),
+  createProject: () => ({ id: "", companyName: "", name: "", logo: null, industry: "", description: "", targetAudience: "", brandColor: "#1A7340", createdAt: "" }),
   setActiveProjectId: () => {},
   addAssets: () => {},
   addActivity: () => {},

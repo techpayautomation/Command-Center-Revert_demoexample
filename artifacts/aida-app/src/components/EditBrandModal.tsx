@@ -64,7 +64,7 @@ export default function EditBrandModal({ brand, onClose }: Props) {
             <label className="text-xs font-semibold text-[#374151] block mb-1.5">Brand Name <span className="text-red-400">*</span></label>
             <input
               value={name} onChange={(e) => { setName(e.target.value); setErrors((p) => ({ ...p, name: "" })); }}
-              className="w-full border border-[#E2E4EA] rounded-xl px-3 py-2.5 text-sm text-[#111827] placeholder:text-[#C4C9D4] focus:outline-none focus:border-[#6B4EFF] focus:ring-1 focus:ring-[#6B4EFF]/20 transition-all"
+              className="w-full border border-[#E2E4EA] rounded-xl px-3 py-2.5 text-sm text-[#111827] placeholder:text-[#C4C9D4] focus:outline-none focus:border-[#1A7340] focus:ring-1 focus:ring-[#1A7340]/20 transition-all"
             />
             {errors.name && <p className="text-xs text-red-500 mt-1">{errors.name}</p>}
           </div>
@@ -74,7 +74,7 @@ export default function EditBrandModal({ brand, onClose }: Props) {
             <label className="text-xs font-semibold text-[#374151] block mb-1.5">Brand Logo</label>
             <div
               onClick={() => fileRef.current?.click()}
-              className="border-2 border-dashed border-[#E2E4EA] rounded-xl p-4 flex items-center gap-4 cursor-pointer hover:border-[#6B4EFF]/40 hover:bg-[#EEE9FF]/10 transition-all"
+              className="border-2 border-dashed border-[#E2E4EA] rounded-xl p-4 flex items-center gap-4 cursor-pointer hover:border-[#1A7340]/40 hover:bg-[#E8F5EE]/10 transition-all"
             >
               {logo ? (
                 <img src={logo} alt="logo" className="w-14 h-14 object-contain rounded-lg border border-[#E2E4EA]" />
@@ -84,7 +84,7 @@ export default function EditBrandModal({ brand, onClose }: Props) {
                 </div>
               )}
               <div>
-                <div className="flex items-center gap-2 text-sm font-semibold text-[#6B4EFF]">
+                <div className="flex items-center gap-2 text-sm font-semibold text-[#1A7340]">
                   <Upload className="w-3.5 h-3.5" />
                   {logo ? "Change Logo" : "Upload Logo"}
                 </div>
@@ -100,7 +100,7 @@ export default function EditBrandModal({ brand, onClose }: Props) {
             <div className="relative">
               <select
                 value={industry} onChange={(e) => setIndustry(e.target.value)}
-                className="w-full border border-[#E2E4EA] rounded-xl px-3 py-2.5 text-sm text-[#111827] appearance-none bg-white focus:outline-none focus:border-[#6B4EFF] transition-all"
+                className="w-full border border-[#E2E4EA] rounded-xl px-3 py-2.5 text-sm text-[#111827] appearance-none bg-white focus:outline-none focus:border-[#1A7340] transition-all"
               >
                 <option value="">Select industry</option>
                 {INDUSTRIES.map((i) => <option key={i} value={i}>{i}</option>)}
@@ -115,7 +115,7 @@ export default function EditBrandModal({ brand, onClose }: Props) {
             <textarea
               value={description} onChange={(e) => setDescription(e.target.value)}
               rows={3}
-              className="w-full border border-[#E2E4EA] rounded-xl px-3 py-2.5 text-sm text-[#111827] placeholder:text-[#C4C9D4] focus:outline-none focus:border-[#6B4EFF] transition-all resize-none"
+              className="w-full border border-[#E2E4EA] rounded-xl px-3 py-2.5 text-sm text-[#111827] placeholder:text-[#C4C9D4] focus:outline-none focus:border-[#1A7340] transition-all resize-none"
             />
           </div>
 
@@ -148,7 +148,7 @@ export default function EditBrandModal({ brand, onClose }: Props) {
             <input
               value={websiteUrl} onChange={(e) => setWebsiteUrl(e.target.value)}
               placeholder="https://brand.com"
-              className="w-full border border-[#E2E4EA] rounded-xl px-3 py-2.5 text-sm text-[#111827] placeholder:text-[#C4C9D4] focus:outline-none focus:border-[#6B4EFF] transition-all"
+              className="w-full border border-[#E2E4EA] rounded-xl px-3 py-2.5 text-sm text-[#111827] placeholder:text-[#C4C9D4] focus:outline-none focus:border-[#1A7340] transition-all"
             />
           </div>
         </div>
@@ -159,7 +159,7 @@ export default function EditBrandModal({ brand, onClose }: Props) {
           </button>
           <button
             onClick={handleSave} disabled={saving}
-            className="flex items-center gap-2 bg-[#6B4EFF] text-white text-sm font-semibold px-5 py-2.5 rounded-xl hover:bg-[#5a3de8] transition-all disabled:opacity-60"
+            className="flex items-center gap-2 bg-[#1A7340] text-white text-sm font-semibold px-5 py-2.5 rounded-xl hover:bg-[#155E35] transition-all disabled:opacity-60"
           >
             {saving ? (
               <span className="flex items-center gap-2"><span className="w-3.5 h-3.5 border-2 border-white/30 border-t-white rounded-full animate-spin" />Saving...</span>

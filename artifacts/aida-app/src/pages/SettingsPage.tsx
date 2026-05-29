@@ -42,7 +42,7 @@ export default function SettingsPage() {
               onClick={() => setSection(id)}
               className="flex-1 flex items-center justify-center gap-1.5 text-xs font-semibold py-2 rounded-lg transition-all"
               style={section === id
-                ? { background: "linear-gradient(135deg,#6B4EFF,#9B7DFF)", color: "#fff", boxShadow: "0 2px 8px rgba(107,78,255,0.25)" }
+                ? { background: "linear-gradient(135deg,#1A7340,#9B7DFF)", color: "#fff", boxShadow: "0 2px 8px rgba(26,115,64,0.25)" }
                 : { color: "#9CA3AF" }}
             >
               <Icon className="w-3.5 h-3.5" />
@@ -78,8 +78,8 @@ function ProfileSection({ name, setName, email, setEmail, org, setOrg, saved, on
         <h3 className="text-sm font-bold text-[#111827] mb-5">Profile</h3>
 
         <div className="flex items-center gap-4 mb-6">
-          <div className="w-14 h-14 bg-[#EEE9FF] rounded-full flex items-center justify-center">
-            <span className="text-lg font-bold text-[#6B4EFF]">{getInitials(name)}</span>
+          <div className="w-14 h-14 bg-[#E8F5EE] rounded-full flex items-center justify-center">
+            <span className="text-lg font-bold text-[#1A7340]">{getInitials(name)}</span>
           </div>
           <div>
             <p className="text-sm font-semibold text-[#111827]">{name || "Your Name"}</p>
@@ -97,7 +97,7 @@ function ProfileSection({ name, setName, email, setEmail, org, setOrg, saved, on
       <button
         onClick={onSave}
         className={`flex items-center gap-2 font-semibold px-6 py-2.5 rounded-xl transition-all ${
-          saved ? "bg-emerald-500 text-white" : "bg-[#6B4EFF] text-white hover:bg-[#5a3de8] hover:shadow-md"
+          saved ? "bg-emerald-500 text-white" : "bg-[#1A7340] text-white hover:bg-[#155E35] hover:shadow-md"
         }`}
         data-testid="button-save-settings"
       >
@@ -118,7 +118,7 @@ function Field({ label, value, onChange, placeholder, type = "text", testId }: {
       <input
         type={type} value={value} onChange={(e) => onChange(e.target.value)}
         placeholder={placeholder} data-testid={testId}
-        className="w-full border border-[#E2E4EA] rounded-xl px-3 py-2.5 text-sm text-[#111827] outline-none focus:border-[#6B4EFF] focus:ring-1 focus:ring-[#6B4EFF]/20 transition-all"
+        className="w-full border border-[#E2E4EA] rounded-xl px-3 py-2.5 text-sm text-[#111827] outline-none focus:border-[#1A7340] focus:ring-1 focus:ring-[#1A7340]/20 transition-all"
       />
     </div>
   );
@@ -132,8 +132,8 @@ function BrandManagementSection({ brands }: { brands: Brand[] }) {
     return (
       <div className="max-w-lg">
         <div className="bg-white border border-[#E2E4EA] rounded-2xl p-8 text-center shadow-sm">
-          <div className="w-14 h-14 rounded-2xl bg-[#EEE9FF] flex items-center justify-center mx-auto mb-4">
-            <Building2 className="w-6 h-6 text-[#6B4EFF]" />
+          <div className="w-14 h-14 rounded-2xl bg-[#E8F5EE] flex items-center justify-center mx-auto mb-4">
+            <Building2 className="w-6 h-6 text-[#1A7340]" />
           </div>
           <h3 className="text-sm font-bold text-[#111827] mb-1">No brands yet</h3>
           <p className="text-xs text-[#6B7280]">Create a brand from the Command Center to manage it here.</p>
@@ -152,7 +152,7 @@ function BrandManagementSection({ brands }: { brands: Brand[] }) {
         {brands.map((brand) => {
           const projectCount = getBrandProjects(brand.id).length;
           return (
-            <div key={brand.id} className="bg-white border border-[#E2E4EA] rounded-2xl p-5 shadow-sm hover:border-[#6B4EFF]/20 transition-all">
+            <div key={brand.id} className="bg-white border border-[#E2E4EA] rounded-2xl p-5 shadow-sm hover:border-[#1A7340]/20 transition-all">
               <div className="flex items-center justify-between gap-4">
                 <div className="flex items-center gap-4 min-w-0">
                   {brand.logo ? (
@@ -167,12 +167,12 @@ function BrandManagementSection({ brands }: { brands: Brand[] }) {
                     <div className="flex items-center gap-2 flex-wrap">
                       <p className="text-sm font-bold text-[#111827]">{brand.name}</p>
                       {brand.industry && (
-                        <span className="text-[10px] font-semibold text-[#6B4EFF] bg-[#EEE9FF] border border-[#6B4EFF]/20 px-2 py-0.5 rounded-full">{brand.industry}</span>
+                        <span className="text-[10px] font-semibold text-[#1A7340] bg-[#E8F5EE] border border-[#1A7340]/20 px-2 py-0.5 rounded-full">{brand.industry}</span>
                       )}
                     </div>
                     <div className="flex items-center gap-3 mt-1 text-xs text-[#9CA3AF]">
                       {brand.websiteUrl && (
-                        <a href={brand.websiteUrl} target="_blank" rel="noreferrer" className="flex items-center gap-1 text-[#6B4EFF] hover:underline">
+                        <a href={brand.websiteUrl} target="_blank" rel="noreferrer" className="flex items-center gap-1 text-[#1A7340] hover:underline">
                           <ExternalLink className="w-3 h-3" />
                           Website
                         </a>
@@ -194,7 +194,7 @@ function BrandManagementSection({ brands }: { brands: Brand[] }) {
 
                 <button
                   onClick={() => setEditBrand(brand)}
-                  className="flex items-center gap-1.5 text-xs font-semibold text-[#6B4EFF] border border-[#6B4EFF]/20 bg-[#EEE9FF] px-3 py-2 rounded-xl hover:bg-[#6B4EFF] hover:text-white transition-all flex-shrink-0"
+                  className="flex items-center gap-1.5 text-xs font-semibold text-[#1A7340] border border-[#1A7340]/20 bg-[#E8F5EE] px-3 py-2 rounded-xl hover:bg-[#1A7340] hover:text-white transition-all flex-shrink-0"
                 >
                   <Pencil className="w-3.5 h-3.5" />
                   Edit

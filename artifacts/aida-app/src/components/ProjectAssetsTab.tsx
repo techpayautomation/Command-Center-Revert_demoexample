@@ -10,7 +10,7 @@ const FOLDER_ICONS: Record<string, React.FC<{ className?: string }>> = {
 };
 
 const TYPE_COLORS: Record<string, string> = {
-  IMAGE: "text-violet-600 bg-violet-50 border-violet-200",
+  IMAGE: "text-emerald-700 bg-emerald-50 border-emerald-200",
   BANNER: "text-sky-600 bg-sky-50 border-sky-200",
   EMAIL: "text-emerald-600 bg-emerald-50 border-emerald-200",
   BROCHURE: "text-amber-600 bg-amber-50 border-amber-200",
@@ -41,13 +41,13 @@ export default function ProjectAssetsTab({ projectId }: Props) {
               onClick={() => setActive(f)}
               className="flex items-center gap-1.5 text-xs font-semibold px-3 py-1.5 rounded-full border whitespace-nowrap transition-all"
               style={isActive
-                ? { background: "#EEE9FF", color: "#6B4EFF", borderColor: "rgba(107,78,255,0.3)" }
+                ? { background: "#E8F5EE", color: "#1A7340", borderColor: "rgba(26,115,64,0.3)" }
                 : { background: "#F5F6FA", color: "#6B7280", borderColor: "#E2E4EA" }}
             >
               {Icon && <Icon className="w-3 h-3" />}
               {f}
               {count > 0 && (
-                <span className="text-[10px] px-1.5 py-0 rounded-full" style={isActive ? { background: "#6B4EFF", color: "#fff" } : { background: "#E2E4EA", color: "#9CA3AF" }}>
+                <span className="text-[10px] px-1.5 py-0 rounded-full" style={isActive ? { background: "#1A7340", color: "#fff" } : { background: "#E2E4EA", color: "#9CA3AF" }}>
                   {count}
                 </span>
               )}
@@ -82,19 +82,19 @@ function AssetCard({ asset }: { asset: Asset }) {
   return (
     <div className="bg-white border border-[#E2E4EA] rounded-2xl overflow-hidden shadow-sm hover:-translate-y-0.5 hover:shadow-md transition-all duration-200 group">
       {/* Thumbnail */}
-      <div className="h-28 bg-gradient-to-br from-[#EEE9FF] to-[#F5F6FA] flex items-center justify-center overflow-hidden relative">
+      <div className="h-28 bg-gradient-to-br from-[#E8F5EE] to-[#F5F6FA] flex items-center justify-center overflow-hidden relative">
         {asset.imageUrl ? (
           <img src={asset.imageUrl} alt={asset.name} className="w-full h-full object-cover" loading="lazy" />
         ) : (
           <div className="w-10 h-10 rounded-xl bg-white/70 flex items-center justify-center">
-            <FileText className="w-5 h-5 text-[#6B4EFF]" />
+            <FileText className="w-5 h-5 text-[#1A7340]" />
           </div>
         )}
         <div className="absolute top-2 right-2 opacity-0 group-hover:opacity-100 transition-opacity">
           {asset.imageUrl && (
             <a href={asset.imageUrl} download target="_blank" rel="noreferrer"
-              className="w-7 h-7 bg-white rounded-lg shadow-md flex items-center justify-center hover:bg-[#EEE9FF] transition-colors">
-              <Download className="w-3.5 h-3.5 text-[#6B4EFF]" />
+              className="w-7 h-7 bg-white rounded-lg shadow-md flex items-center justify-center hover:bg-[#E8F5EE] transition-colors">
+              <Download className="w-3.5 h-3.5 text-[#1A7340]" />
             </a>
           )}
         </div>

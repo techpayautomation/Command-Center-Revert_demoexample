@@ -1,5 +1,5 @@
 import { Link, useLocation } from "wouter";
-import logoPath from "/redington-logo.webp";
+import logoPath from "/redington-logo-full.png";
 
 export default function Navbar() {
   const [location] = useLocation();
@@ -28,8 +28,8 @@ export default function Navbar() {
                 href={link.href}
                 className={`text-sm font-medium transition-colors ${
                   location === link.href
-                    ? "text-[#6B4EFF] underline underline-offset-4"
-                    : "text-[#374151] hover:text-[#6B4EFF]"
+                    ? "text-[#1A7340] underline underline-offset-4"
+                    : "text-[#374151] hover:text-[#1A7340]"
                 }`}
                 data-testid={`nav-link-${link.label.toLowerCase()}`}
               >
@@ -40,14 +40,14 @@ export default function Navbar() {
           <div className="flex items-center gap-3">
             <Link
               href="/login"
-              className="text-sm font-medium text-[#374151] hover:text-[#6B4EFF] transition-colors"
+              className="text-sm font-medium text-[#374151] hover:text-[#1A7340] transition-colors"
               data-testid="nav-login"
             >
               Log In
             </Link>
             <Link
               href="/signup"
-              className="bg-[#6B4EFF] text-white text-sm font-medium px-4 py-2 rounded-lg hover:bg-[#5a3de8] transition-colors"
+              className="bg-[#1A7340] text-white text-sm font-medium px-4 py-2 rounded-lg hover:bg-[#155E35] transition-colors"
               data-testid="nav-get-started"
             >
               Get Started Free

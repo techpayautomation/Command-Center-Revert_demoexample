@@ -55,15 +55,15 @@ function StepDot({ num, label, state }: { num: number; label: string; state: "do
       <div
         className={`w-8 h-8 rounded-full flex items-center justify-center text-xs font-bold transition-all duration-300 ${
           state === "done"
-            ? "bg-[#6B4EFF] text-white"
+            ? "bg-[#1A7340] text-white"
             : state === "active"
-            ? "bg-[#6B4EFF] text-white ring-4 ring-[#6B4EFF]/20"
+            ? "bg-[#1A7340] text-white ring-4 ring-[#1A7340]/20"
             : "bg-[#F5F6FA] text-[#C4C9D4] border border-[#E2E4EA]"
         }`}
       >
         {state === "done" ? <Check className="w-3.5 h-3.5" /> : num}
       </div>
-      <span className={`text-[10px] font-semibold text-center leading-tight ${state !== "future" ? "text-[#6B4EFF]" : "text-[#C4C9D4]"}`}>
+      <span className={`text-[10px] font-semibold text-center leading-tight ${state !== "future" ? "text-[#1A7340]" : "text-[#C4C9D4]"}`}>
         {label}
       </span>
     </div>
@@ -90,7 +90,7 @@ export default function CreateBrandModal({ onClose }: Props) {
   const [scratchOpen, setScratchOpen] = useState(false);
   const [scratchName, setScratchName] = useState("");
   const [scratchIndustry, setScratchIndustry] = useState("");
-  const [scratchColor, setScratchColor] = useState("#6B4EFF");
+  const [scratchColor, setScratchColor] = useState("#1A7340");
   const [logo, setLogo] = useState<string | null>(null);
   const [scratchErrors, setScratchErrors] = useState<Record<string, string>>({});
 
@@ -191,7 +191,7 @@ export default function CreateBrandModal({ onClose }: Props) {
         name = urlInput;
       }
       industry = "Technology";
-      brandColor = "#6B4EFF";
+      brandColor = "#1A7340";
     }
     createBrand({
       name,
@@ -217,7 +217,7 @@ export default function CreateBrandModal({ onClose }: Props) {
   /* Ticker content (duplicated for seamless loop) */
   const tickerContent = [...TICKER_MSGS, ...TICKER_MSGS].map((msg, i) => (
     <span key={i} className="inline-flex items-center gap-1.5 mr-8 whitespace-nowrap">
-      <span className="text-[#6B4EFF]">✦</span>
+      <span className="text-[#1A7340]">✦</span>
       <span>{msg}</span>
     </span>
   ));
@@ -243,14 +243,14 @@ export default function CreateBrandModal({ onClose }: Props) {
               <p className="text-[11px] text-[#9CA3AF] mt-0.5">Step {step} of 3: {stepLabels[step - 1]}</p>
             </div>
             {step === 2 && (
-              <div className="text-2xl font-black tabular-nums text-[#6B4EFF]">{timerStr}</div>
+              <div className="text-2xl font-black tabular-nums text-[#1A7340]">{timerStr}</div>
             )}
           </div>
 
           {/* Progress bar */}
           <div className="w-full h-1 bg-[#F5F6FA] rounded-full mb-5 overflow-hidden">
             <div
-              className="h-full bg-[#6B4EFF] rounded-full transition-all duration-700 ease-in-out"
+              className="h-full bg-[#1A7340] rounded-full transition-all duration-700 ease-in-out"
               style={{ width: `${progressPct}%` }}
             />
           </div>
@@ -273,12 +273,12 @@ export default function CreateBrandModal({ onClose }: Props) {
               <div
                 className={`rounded-2xl border-2 p-5 transition-all duration-200 ${
                   urlInput
-                    ? "border-[#6B4EFF] bg-[#EEE9FF]/20"
-                    : "border-[#E2E4EA] hover:border-[#6B4EFF]/40"
+                    ? "border-[#1A7340] bg-[#E8F5EE]/20"
+                    : "border-[#E2E4EA] hover:border-[#1A7340]/40"
                 }`}
               >
                 <div className="flex items-center gap-2 mb-1">
-                  <Globe className="w-4 h-4 text-[#6B4EFF] flex-shrink-0" />
+                  <Globe className="w-4 h-4 text-[#1A7340] flex-shrink-0" />
                   <p className="text-sm font-bold text-[#111827]">I have a website or social media</p>
                 </div>
                 <p className="text-[11px] text-[#6B7280] mb-3 ml-6">
@@ -291,13 +291,13 @@ export default function CreateBrandModal({ onClose }: Props) {
                     onChange={(e) => setUrlInput(e.target.value)}
                     onKeyDown={(e) => e.key === "Enter" && handleDiscover()}
                     placeholder="yourwebsite.com"
-                    className="w-full border border-[#E2E4EA] rounded-xl pl-9 pr-3 py-2.5 text-sm text-[#111827] placeholder:text-[#C4C9D4] focus:outline-none focus:border-[#6B4EFF] focus:ring-1 focus:ring-[#6B4EFF]/20 transition-all"
+                    className="w-full border border-[#E2E4EA] rounded-xl pl-9 pr-3 py-2.5 text-sm text-[#111827] placeholder:text-[#C4C9D4] focus:outline-none focus:border-[#1A7340] focus:ring-1 focus:ring-[#1A7340]/20 transition-all"
                   />
                 </div>
                 <button
                   onClick={handleDiscover}
                   disabled={!urlInput.trim() || discovering}
-                  className="mt-3 w-full flex items-center justify-center gap-2 py-2.5 rounded-xl text-sm font-semibold transition-all disabled:opacity-40 bg-[#6B4EFF] text-white hover:bg-[#5a3de8] hover:shadow-[0_4px_14px_rgba(107,78,255,.35)]"
+                  className="mt-3 w-full flex items-center justify-center gap-2 py-2.5 rounded-xl text-sm font-semibold transition-all disabled:opacity-40 bg-[#1A7340] text-white hover:bg-[#155E35] hover:shadow-[0_4px_14px_rgba(26,115,64,.35)]"
                 >
                   {discovering ? (
                     <>
@@ -319,7 +319,7 @@ export default function CreateBrandModal({ onClose }: Props) {
               {!scratchOpen ? (
                 <button
                   onClick={() => setScratchOpen(true)}
-                  className="w-full border-2 border-[#E2E4EA] rounded-2xl py-3.5 text-sm font-semibold text-[#374151] hover:border-[#6B4EFF]/40 hover:bg-[#EEE9FF]/15 hover:text-[#6B4EFF] transition-all"
+                  className="w-full border-2 border-[#E2E4EA] rounded-2xl py-3.5 text-sm font-semibold text-[#374151] hover:border-[#1A7340]/40 hover:bg-[#E8F5EE]/15 hover:text-[#1A7340] transition-all"
                 >
                   Create from scratch
                 </button>
@@ -332,7 +332,7 @@ export default function CreateBrandModal({ onClose }: Props) {
                     <label className="text-xs font-semibold text-[#374151] block mb-1.5">Logo <span className="text-[#9CA3AF] font-normal">(optional)</span></label>
                     <div
                       onClick={() => fileRef.current?.click()}
-                      className="flex items-center gap-3 border border-dashed border-[#E2E4EA] rounded-xl p-3 cursor-pointer hover:border-[#6B4EFF]/50 hover:bg-[#EEE9FF]/10 transition-all"
+                      className="flex items-center gap-3 border border-dashed border-[#E2E4EA] rounded-xl p-3 cursor-pointer hover:border-[#1A7340]/50 hover:bg-[#E8F5EE]/10 transition-all"
                     >
                       {logo ? (
                         <img src={logo} alt="logo" className="w-10 h-10 rounded-lg object-contain border border-[#E2E4EA]" />
@@ -342,7 +342,7 @@ export default function CreateBrandModal({ onClose }: Props) {
                         </div>
                       )}
                       <div>
-                        <p className="text-xs font-semibold text-[#6B4EFF]">{logo ? "Change logo" : "Upload logo"}</p>
+                        <p className="text-xs font-semibold text-[#1A7340]">{logo ? "Change logo" : "Upload logo"}</p>
                         <p className="text-[10px] text-[#9CA3AF] mt-0.5">PNG, JPG, SVG</p>
                       </div>
                     </div>
@@ -358,7 +358,7 @@ export default function CreateBrandModal({ onClose }: Props) {
                       value={scratchName}
                       onChange={(e) => { setScratchName(e.target.value); setScratchErrors((p) => ({ ...p, name: "" })); }}
                       placeholder="e.g. Cisco, Reddington"
-                      className="w-full border border-[#E2E4EA] rounded-xl px-3 py-2.5 text-sm placeholder:text-[#C4C9D4] focus:outline-none focus:border-[#6B4EFF] focus:ring-1 focus:ring-[#6B4EFF]/20 transition-all"
+                      className="w-full border border-[#E2E4EA] rounded-xl px-3 py-2.5 text-sm placeholder:text-[#C4C9D4] focus:outline-none focus:border-[#1A7340] focus:ring-1 focus:ring-[#1A7340]/20 transition-all"
                     />
                     {scratchErrors.name && <p className="text-xs text-red-500 mt-1">{scratchErrors.name}</p>}
                   </div>
@@ -372,7 +372,7 @@ export default function CreateBrandModal({ onClose }: Props) {
                       <select
                         value={scratchIndustry}
                         onChange={(e) => { setScratchIndustry(e.target.value); setScratchErrors((p) => ({ ...p, industry: "" })); }}
-                        className="w-full border border-[#E2E4EA] rounded-xl px-3 py-2.5 text-sm appearance-none bg-white focus:outline-none focus:border-[#6B4EFF] focus:ring-1 focus:ring-[#6B4EFF]/20 transition-all"
+                        className="w-full border border-[#E2E4EA] rounded-xl px-3 py-2.5 text-sm appearance-none bg-white focus:outline-none focus:border-[#1A7340] focus:ring-1 focus:ring-[#1A7340]/20 transition-all"
                       >
                         <option value="">Select industry</option>
                         {INDUSTRIES.map((i) => <option key={i} value={i}>{i}</option>)}
@@ -385,7 +385,7 @@ export default function CreateBrandModal({ onClose }: Props) {
                   {/* Brand Color */}
                   <div>
                     <label className="text-xs font-semibold text-[#374151] block mb-1.5">Brand Color</label>
-                    <div className="flex items-center gap-3 border border-[#E2E4EA] rounded-xl px-3 py-2 hover:border-[#6B4EFF]/30 transition-all">
+                    <div className="flex items-center gap-3 border border-[#E2E4EA] rounded-xl px-3 py-2 hover:border-[#1A7340]/30 transition-all">
                       <input
                         type="color"
                         value={scratchColor}
@@ -399,7 +399,7 @@ export default function CreateBrandModal({ onClose }: Props) {
                   {/* Next */}
                   <button
                     onClick={handleScratchNext}
-                    className="w-full flex items-center justify-center gap-2 bg-[#6B4EFF] text-white text-sm font-semibold py-2.5 rounded-xl hover:bg-[#5a3de8] transition-all hover:shadow-[0_4px_14px_rgba(107,78,255,.35)]"
+                    className="w-full flex items-center justify-center gap-2 bg-[#1A7340] text-white text-sm font-semibold py-2.5 rounded-xl hover:bg-[#155E35] transition-all hover:shadow-[0_4px_14px_rgba(26,115,64,.35)]"
                   >
                     Next
                     <ArrowRight className="w-4 h-4" />
@@ -425,7 +425,7 @@ export default function CreateBrandModal({ onClose }: Props) {
                     <button
                       key={chip}
                       onClick={() => handleAnswer(chip)}
-                      className="border border-[#E2E4EA] rounded-xl px-4 py-2 text-sm font-medium text-[#374151] hover:border-[#6B4EFF] hover:bg-[#EEE9FF]/40 hover:text-[#6B4EFF] transition-all"
+                      className="border border-[#E2E4EA] rounded-xl px-4 py-2 text-sm font-medium text-[#374151] hover:border-[#1A7340] hover:bg-[#E8F5EE]/40 hover:text-[#1A7340] transition-all"
                     >
                       {chip}
                     </button>
@@ -446,7 +446,7 @@ export default function CreateBrandModal({ onClose }: Props) {
                   <div
                     key={i}
                     className={`h-1.5 rounded-full transition-all duration-300 ${
-                      i === qIndex ? "w-5 bg-[#6B4EFF]" : i < qIndex ? "w-1.5 bg-[#6B4EFF]" : "w-1.5 bg-[#E2E4EA]"
+                      i === qIndex ? "w-5 bg-[#1A7340]" : i < qIndex ? "w-1.5 bg-[#1A7340]" : "w-1.5 bg-[#E2E4EA]"
                     }`}
                   />
                 ))}
@@ -482,14 +482,14 @@ export default function CreateBrandModal({ onClose }: Props) {
                       <div
                         className={`w-6 h-6 rounded-full flex items-center justify-center flex-shrink-0 transition-all duration-300 ${
                           done
-                            ? "bg-[#6B4EFF]"
+                            ? "bg-[#1A7340]"
                             : "bg-[#F5F6FA] border border-[#E2E4EA]"
                         }`}
                       >
                         {done ? (
                           <Check className="w-3 h-3 text-white" />
                         ) : active ? (
-                          <span className="w-3 h-3 border-2 border-[#6B4EFF]/30 border-t-[#6B4EFF] rounded-full animate-spin" />
+                          <span className="w-3 h-3 border-2 border-[#1A7340]/30 border-t-[#1A7340] rounded-full animate-spin" />
                         ) : (
                           <span className="w-2 h-2 rounded-full bg-[#E2E4EA]" />
                         )}
@@ -516,7 +516,7 @@ export default function CreateBrandModal({ onClose }: Props) {
                   </p>
                   <button
                     onClick={handleFinish}
-                    className="inline-flex items-center gap-2 bg-[#6B4EFF] text-white text-sm font-semibold px-7 py-2.5 rounded-xl hover:bg-[#5a3de8] transition-all hover:shadow-[0_4px_14px_rgba(107,78,255,.4)]"
+                    className="inline-flex items-center gap-2 bg-[#1A7340] text-white text-sm font-semibold px-7 py-2.5 rounded-xl hover:bg-[#155E35] transition-all hover:shadow-[0_4px_14px_rgba(26,115,64,.4)]"
                   >
                     Go to workspace
                     <ArrowRight className="w-4 h-4" />

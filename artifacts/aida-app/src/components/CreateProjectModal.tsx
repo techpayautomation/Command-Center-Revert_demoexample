@@ -57,7 +57,7 @@ export default function CreateProjectModal({ brandId, onClose }: Props) {
             <input
               value={name} onChange={(e) => { setName(e.target.value); setErrors((p) => ({ ...p, name: "" })); }}
               placeholder="e.g. Q3 Product Launch"
-              className="w-full border border-[#E2E4EA] rounded-xl px-3 py-2.5 text-sm text-[#111827] placeholder:text-[#C4C9D4] focus:outline-none focus:border-[#6B4EFF] focus:ring-1 focus:ring-[#6B4EFF]/20 transition-all"
+              className="w-full border border-[#E2E4EA] rounded-xl px-3 py-2.5 text-sm text-[#111827] placeholder:text-[#C4C9D4] focus:outline-none focus:border-[#1A7340] focus:ring-1 focus:ring-[#1A7340]/20 transition-all"
             />
             {errors.name && <p className="text-xs text-red-500 mt-1">{errors.name}</p>}
           </div>
@@ -68,7 +68,7 @@ export default function CreateProjectModal({ brandId, onClose }: Props) {
               value={objective} onChange={(e) => setObjective(e.target.value)}
               placeholder="e.g. Launch new AI product to enterprise market."
               rows={3}
-              className="w-full border border-[#E2E4EA] rounded-xl px-3 py-2.5 text-sm text-[#111827] placeholder:text-[#C4C9D4] focus:outline-none focus:border-[#6B4EFF] focus:ring-1 focus:ring-[#6B4EFF]/20 transition-all resize-none"
+              className="w-full border border-[#E2E4EA] rounded-xl px-3 py-2.5 text-sm text-[#111827] placeholder:text-[#C4C9D4] focus:outline-none focus:border-[#1A7340] focus:ring-1 focus:ring-[#1A7340]/20 transition-all resize-none"
             />
           </div>
 
@@ -77,7 +77,7 @@ export default function CreateProjectModal({ brandId, onClose }: Props) {
             <input
               value={targetAudience} onChange={(e) => setTargetAudience(e.target.value)}
               placeholder="e.g. Enterprise Marketing Teams"
-              className="w-full border border-[#E2E4EA] rounded-xl px-3 py-2.5 text-sm text-[#111827] placeholder:text-[#C4C9D4] focus:outline-none focus:border-[#6B4EFF] focus:ring-1 focus:ring-[#6B4EFF]/20 transition-all"
+              className="w-full border border-[#E2E4EA] rounded-xl px-3 py-2.5 text-sm text-[#111827] placeholder:text-[#C4C9D4] focus:outline-none focus:border-[#1A7340] focus:ring-1 focus:ring-[#1A7340]/20 transition-all"
             />
           </div>
 
@@ -90,7 +90,7 @@ export default function CreateProjectModal({ brandId, onClose }: Props) {
                   <button
                     key={ch} type="button" onClick={() => toggleChannel(ch)}
                     className="text-xs font-semibold px-3 py-1.5 rounded-full border transition-all"
-                    style={active ? { background: "#EEE9FF", color: "#6B4EFF", borderColor: "rgba(107,78,255,0.3)" } : { background: "#F5F6FA", color: "#6B7280", borderColor: "#E2E4EA" }}
+                    style={active ? { background: "#E8F5EE", color: "#1A7340", borderColor: "rgba(26,115,64,0.3)" } : { background: "#F5F6FA", color: "#6B7280", borderColor: "#E2E4EA" }}
                   >
                     {ch}
                   </button>
@@ -103,12 +103,12 @@ export default function CreateProjectModal({ brandId, onClose }: Props) {
             <div>
               <label className="text-xs font-semibold text-[#374151] block mb-1.5">Start Date</label>
               <input type="date" value={startDate} onChange={(e) => setStartDate(e.target.value)}
-                className="w-full border border-[#E2E4EA] rounded-xl px-3 py-2.5 text-sm text-[#111827] focus:outline-none focus:border-[#6B4EFF] transition-all" />
+                className="w-full border border-[#E2E4EA] rounded-xl px-3 py-2.5 text-sm text-[#111827] focus:outline-none focus:border-[#1A7340] transition-all" />
             </div>
             <div>
               <label className="text-xs font-semibold text-[#374151] block mb-1.5">End Date</label>
               <input type="date" value={endDate} onChange={(e) => setEndDate(e.target.value)}
-                className="w-full border border-[#E2E4EA] rounded-xl px-3 py-2.5 text-sm text-[#111827] focus:outline-none focus:border-[#6B4EFF] transition-all" />
+                className="w-full border border-[#E2E4EA] rounded-xl px-3 py-2.5 text-sm text-[#111827] focus:outline-none focus:border-[#1A7340] transition-all" />
             </div>
           </div>
         </div>
@@ -119,7 +119,7 @@ export default function CreateProjectModal({ brandId, onClose }: Props) {
           </button>
           <button
             onClick={handleSave} disabled={saving}
-            className="flex items-center gap-2 bg-[#6B4EFF] text-white text-sm font-semibold px-5 py-2.5 rounded-xl hover:bg-[#5a3de8] transition-all disabled:opacity-60 hover:shadow-[0_4px_14px_rgba(107,78,255,.4)]"
+            className="flex items-center gap-2 bg-[#1A7340] text-white text-sm font-semibold px-5 py-2.5 rounded-xl hover:bg-[#155E35] transition-all disabled:opacity-60 hover:shadow-[0_4px_14px_rgba(26,115,64,.4)]"
           >
             {saving ? (
               <span className="flex items-center gap-2"><span className="w-3.5 h-3.5 border-2 border-white/30 border-t-white rounded-full animate-spin" />Creating...</span>

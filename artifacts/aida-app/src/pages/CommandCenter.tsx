@@ -1,66 +1,57 @@
 import { useState } from "react";
 import {
-  TrendingUp, TrendingDown, DollarSign, Target, Users, Zap,
-  FileText, BarChart3, ArrowUpRight, Calendar, RefreshCw, Filter, X,
+  TrendingUp, TrendingDown, Target, Users, Zap,
+  BarChart3, ArrowUpRight, RefreshCw, Filter, X,
+  Handshake, Bot, Repeat2,
 } from "lucide-react";
 import DashboardLayout from "@/components/DashboardLayout";
 
-/* ─── Campaign Data (with brand) ─── */
+/* ─── OEM Campaign Data ─── */
 const ALL_CAMPAIGNS = [
-  { name: "Q2 ABM Enterprise Push",      brand: "Cisco",      type: "ABM",              budget: 320000, revenue: 1480000, roas: 4.6, leads: 1840, status: "Active"    },
-  { name: "Cisco SASE Market Expansion",  brand: "Cisco",      type: "ABM",              budget: 210000, revenue: 882000,  roas: 4.2, leads: 1130, status: "Active"    },
-  { name: "Cisco Meraki SMB Push",        brand: "Cisco",      type: "Social",           budget: 115000, revenue: 506000,  roas: 4.4, leads: 1450, status: "Paused"    },
-  { name: "SD-WAN Content Cluster",       brand: "Cisco",      type: "Content",          budget:  80000, revenue: 352000,  roas: 4.4, leads: 2100, status: "Active"    },
-  { name: "Cisco Partner Enablement",     brand: "Cisco",      type: "MDF",              budget: 145000, revenue: 449500,  roas: 3.1, leads:  720, status: "Completed" },
-  { name: "AWS GenAI Enterprise Push",    brand: "AWS",        type: "ABM",              budget: 290000, revenue: 1421000, roas: 4.9, leads: 1960, status: "Active"    },
-  { name: "MDF Co-Marketing — AWS",       brand: "AWS",        type: "MDF",              budget: 175000, revenue: 735000,  roas: 4.2, leads:  870, status: "Active"    },
-  { name: "AWS Cloud Migration Webinar",  brand: "AWS",        type: "Event Playbook",   budget:  90000, revenue: 342000,  roas: 3.8, leads:  640, status: "Completed" },
-  { name: "AWS AEO Search Domination",    brand: "AWS",        type: "AEO / GEO",        budget: 110000, revenue: 352000,  roas: 3.2, leads:  640, status: "Paused"    },
-  { name: "HPE GreenLake Demand Gen",     brand: "HPE",        type: "ABM",              budget: 180000, revenue: 810000,  roas: 4.5, leads: 1120, status: "Active"    },
-  { name: "HPE Compute Refresh Playbook", brand: "HPE",        type: "Campaign Playbook",budget: 130000, revenue: 494000,  roas: 3.8, leads:  780, status: "Active"    },
-  { name: "HPE Partner Event — ANZ",      brand: "HPE",        type: "Event Playbook",   budget: 160000, revenue: 560000,  roas: 3.5, leads:  910, status: "Completed" },
-  { name: "Brand Awareness — EMEA",       brand: "Reddington", type: "Video",            budget: 180000, revenue: 612000,  roas: 3.4, leads:  920, status: "Active"    },
-  { name: "Demand Gen — SMB Segment",     brand: "Reddington", type: "Social",           budget: 145000, revenue: 710500,  roas: 4.9, leads: 2140, status: "Active"    },
-  { name: "SEO Content Cluster",          brand: "Reddington", type: "Content",          budget:  95000, revenue: 418000,  roas: 4.4, leads: 3200, status: "Active"    },
-  { name: "Campaign Playbook — Q1",       brand: "Reddington", type: "Campaign Playbook",budget: 260000, revenue: 832000,  roas: 3.2, leads: 1120, status: "Completed" },
-  { name: "Website Conversion Refresh",   brand: "Reddington", type: "Website",          budget:  85000, revenue: 476000,  roas: 5.6, leads:  980, status: "Completed" },
-  { name: "Event Playbook — Dreamforce",  brand: "Reddington", type: "Event Playbook",   budget: 210000, revenue: 840000,  roas: 4.0, leads: 1560, status: "Completed" },
+  { name: "Cisco SASE India Q1",           oem: "Cisco",  type: "ABM",              budget: 320000, pipeline: 1480000, mqlSql: 42, leads: 1840, closureDays: 28, status: "Active"    },
+  { name: "Cisco Meraki Partner Push",      oem: "Cisco",  type: "Campaign Playbook",budget: 210000, pipeline: 882000,  mqlSql: 38, leads: 1130, closureDays: 31, status: "Active"    },
+  { name: "Cisco SD-WAN Content Cluster",   oem: "Cisco",  type: "Content",          budget: 115000, pipeline: 506000,  mqlSql: 35, leads: 1450, closureDays: 36, status: "Paused"    },
+  { name: "Cisco Partner Enablement MDF",   oem: "Cisco",  type: "MDF",              budget:  80000, pipeline: 352000,  mqlSql: 29, leads: 2100, closureDays: 44, status: "Completed" },
+  { name: "HPE GreenLake Demand Gen",       oem: "HPE",    type: "ABM",              budget: 290000, pipeline: 1421000, mqlSql: 45, leads: 1960, closureDays: 24, status: "Active"    },
+  { name: "HPE Compute Refresh Playbook",   oem: "HPE",    type: "Campaign Playbook",budget: 175000, pipeline: 735000,  mqlSql: 41, leads:  870, closureDays: 29, status: "Active"    },
+  { name: "HPE Partner Event — India",      oem: "HPE",    type: "Event Playbook",   budget:  90000, pipeline: 342000,  mqlSql: 33, leads:  640, closureDays: 38, status: "Completed" },
+  { name: "Dell PowerStore Mid-Market",     oem: "Dell",   type: "ABM",              budget: 180000, pipeline: 810000,  mqlSql: 39, leads: 1120, closureDays: 31, status: "Active"    },
+  { name: "Dell Data Protection Campaign",  oem: "Dell",   type: "Content",          budget: 130000, pipeline: 494000,  mqlSql: 36, leads:  780, closureDays: 33, status: "Active"    },
+  { name: "Dell Partner Activation — ANZ",  oem: "Dell",   type: "MDF",              budget: 160000, pipeline: 560000,  mqlSql: 31, leads:  910, closureDays: 40, status: "Completed" },
 ];
 
 const MONTHLY = [
-  { month: "Jul", spend: 180, revenue: 620  },
-  { month: "Aug", spend: 210, revenue: 750  },
-  { month: "Sep", spend: 195, revenue: 700  },
-  { month: "Oct", spend: 240, revenue: 890  },
-  { month: "Nov", spend: 280, revenue: 1050 },
-  { month: "Dec", spend: 310, revenue: 1180 },
-  { month: "Jan", spend: 260, revenue: 980  },
-  { month: "Feb", spend: 290, revenue: 1120 },
-  { month: "Mar", spend: 320, revenue: 1250 },
-  { month: "Apr", spend: 350, revenue: 1420 },
-  { month: "May", spend: 370, revenue: 1580 },
-  { month: "Jun", spend: 395, revenue: 1650 },
+  { month: "Jul", leads: 180, pipeline: 620  },
+  { month: "Aug", leads: 210, pipeline: 750  },
+  { month: "Sep", leads: 195, pipeline: 700  },
+  { month: "Oct", leads: 240, pipeline: 890  },
+  { month: "Nov", leads: 280, pipeline: 1050 },
+  { month: "Dec", leads: 310, pipeline: 1180 },
+  { month: "Jan", leads: 260, pipeline: 980  },
+  { month: "Feb", leads: 290, pipeline: 1120 },
+  { month: "Mar", leads: 320, pipeline: 1250 },
+  { month: "Apr", leads: 350, pipeline: 1420 },
+  { month: "May", leads: 370, pipeline: 1580 },
+  { month: "Jun", leads: 395, pipeline: 1650 },
 ];
 
-const CHANNELS = [
-  { label: "Paid Search",   value: 32, color: "bg-violet-500" },
-  { label: "Social Ads",    value: 24, color: "bg-purple-400" },
-  { label: "Content / SEO", value: 18, color: "bg-sky-400"    },
-  { label: "Email",         value: 14, color: "bg-emerald-400"},
-  { label: "Events",        value:  8, color: "bg-amber-400"  },
-  { label: "MDF / Partner", value:  4, color: "bg-pink-400"   },
+const PIPELINE_STAGES = [
+  { label: "Content Engine",    value: 38, color: "bg-emerald-600" },
+  { label: "Data Engine",       value: 22, color: "bg-sky-500"    },
+  { label: "Bot Layer",         value: 18, color: "bg-emerald-400"},
+  { label: "Nurture Engine",    value: 14, color: "bg-amber-400"  },
+  { label: "Partner Closure",   value:  8, color: "bg-pink-400"   },
 ];
 
-const BRANDS    = ["All Brands", "Cisco", "AWS", "HPE", "Reddington"];
+const OEMS      = ["All OEMs", "Cisco", "HPE", "Dell"];
 const STATUSES  = ["All Statuses", "Active", "Completed", "Paused"];
 const TYPES     = ["All Types", ...Array.from(new Set(ALL_CAMPAIGNS.map(c => c.type))).sort()];
 const DATE_RANGES = ["Last 12 Months", "Last 6 Months", "Last Quarter", "YTD"];
 
-const BRAND_COLORS: Record<string, string> = {
-  Cisco:      "text-sky-600 bg-sky-50 border-sky-200",
-  AWS:        "text-amber-600 bg-amber-50 border-amber-200",
-  HPE:        "text-emerald-600 bg-emerald-50 border-emerald-200",
-  Reddington: "text-violet-600 bg-violet-50 border-violet-200",
+const OEM_COLORS: Record<string, string> = {
+  Cisco: "text-sky-600 bg-sky-50 border-sky-200",
+  HPE:   "text-emerald-600 bg-emerald-50 border-emerald-200",
+  Dell:  "text-blue-600 bg-blue-50 border-blue-200",
 };
 
 const statusStyle: Record<string, string> = {
@@ -72,23 +63,23 @@ const statusStyle: Record<string, string> = {
 /* ─── Mini SVG dual-line chart ─── */
 function DualLineChart({ data }: { data: typeof MONTHLY }) {
   const W = 600; const H = 140; const PAD = 20;
-  const maxY = Math.max(...data.map(d => Math.max(d.revenue, d.spend))) * 1.1;
+  const maxY = Math.max(...data.map(d => Math.max(d.pipeline, d.leads))) * 1.1;
   const px = (i: number) => PAD + (i / (data.length - 1)) * (W - PAD * 2);
   const py = (v: number) => H - PAD - (v / maxY) * (H - PAD * 2);
-  const revPts   = data.map((d, i) => `${px(i)},${py(d.revenue)}`).join(" ");
-  const spendPts = data.map((d, i) => `${px(i)},${py(d.spend)}`).join(" ");
+  const pipePts  = data.map((d, i) => `${px(i)},${py(d.pipeline)}`).join(" ");
+  const leadPts  = data.map((d, i) => `${px(i)},${py(d.leads)}`).join(" ");
   return (
     <svg viewBox={`0 0 ${W} ${H}`} className="w-full h-full" preserveAspectRatio="none">
       <defs>
-        <linearGradient id="gradRev" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stopColor="rgba(107,78,255,0.18)" />
-          <stop offset="100%" stopColor="rgba(107,78,255,0)" />
+        <linearGradient id="gradPipe" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stopColor="rgba(26,115,64,0.18)" />
+          <stop offset="100%" stopColor="rgba(26,115,64,0)" />
         </linearGradient>
       </defs>
-      <polygon points={`${px(0)},${H} ${revPts} ${px(data.length-1)},${H}`} fill="url(#gradRev)" />
-      <polyline points={revPts}   fill="none" stroke="#6B4EFF" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
-      <polyline points={spendPts} fill="none" stroke="#10B981" strokeWidth="2"   strokeLinecap="round" strokeLinejoin="round" strokeDasharray="5,3" />
-      {data.map((d, i) => <circle key={i} cx={px(i)} cy={py(d.revenue)} r="3" fill="#6B4EFF" />)}
+      <polygon points={`${px(0)},${H} ${pipePts} ${px(data.length-1)},${H}`} fill="url(#gradPipe)" />
+      <polyline points={pipePts} fill="none" stroke="#1A7340" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
+      <polyline points={leadPts} fill="none" stroke="#10B981" strokeWidth="2"   strokeLinecap="round" strokeLinejoin="round" strokeDasharray="5,3" />
+      {data.map((d, i) => <circle key={i} cx={px(i)} cy={py(d.pipeline)} r="3" fill="#1A7340" />)}
     </svg>
   );
 }
@@ -108,8 +99,8 @@ function FilterSelect({ label, options, value, onChange }: {
         onChange={e => onChange(e.target.value)}
         className={`appearance-none text-xs font-semibold pl-3 pr-7 py-2 rounded-xl border cursor-pointer focus:outline-none transition-all ${
           active
-            ? "border-[#6B4EFF] bg-[#EEE9FF] text-[#6B4EFF]"
-            : "border-[#E2E4EA] bg-white text-[#6B7280] hover:border-[#6B4EFF]/40"
+            ? "border-[#1A7340] bg-[#E8F5EE] text-[#1A7340]"
+            : "border-[#E2E4EA] bg-white text-[#6B7280] hover:border-[#1A7340]/40"
         }`}
       >
         {options.map(o => <option key={o} value={o}>{o}</option>)}
@@ -124,36 +115,40 @@ function FilterSelect({ label, options, value, onChange }: {
 ───────────────────────────────────────────── */
 export default function CommandCenter() {
   const [dateRange,    setDateRange]    = useState("Last 12 Months");
-  const [brandFilter,  setBrandFilter]  = useState("All Brands");
+  const [oemFilter,    setOemFilter]    = useState("All OEMs");
   const [typeFilter,   setTypeFilter]   = useState("All Types");
   const [statusFilter, setStatusFilter] = useState("All Statuses");
 
   /* ── Filtered campaigns ── */
   const filtered = ALL_CAMPAIGNS.filter(c => {
-    if (brandFilter  !== "All Brands"   && c.brand  !== brandFilter)  return false;
+    if (oemFilter    !== "All OEMs"     && c.oem    !== oemFilter)    return false;
     if (typeFilter   !== "All Types"    && c.type   !== typeFilter)   return false;
     if (statusFilter !== "All Statuses" && c.status !== statusFilter) return false;
     return true;
   });
 
-  const filtersActive = brandFilter !== "All Brands" || typeFilter !== "All Types" || statusFilter !== "All Statuses";
-  const clearFilters  = () => { setBrandFilter("All Brands"); setTypeFilter("All Types"); setStatusFilter("All Statuses"); };
+  const filtersActive = oemFilter !== "All OEMs" || typeFilter !== "All Types" || statusFilter !== "All Statuses";
+  const clearFilters  = () => { setOemFilter("All OEMs"); setTypeFilter("All Types"); setStatusFilter("All Statuses"); };
 
   /* ── KPIs derived from filtered set ── */
-  const totalSpend   = filtered.reduce((s, c) => s + c.budget, 0);
-  const totalRevenue = filtered.reduce((s, c) => s + c.revenue, 0);
-  const roas         = totalSpend > 0 ? (totalRevenue / totalSpend).toFixed(1) : "–";
-  const totalLeads   = filtered.reduce((s, c) => s + c.leads, 0);
-  const convRate     = "3.2";
-  const totalContent = 847;
+  const activeOemCampaigns   = filtered.filter(c => c.status === "Active").length;
+  const totalLeads           = filtered.reduce((s, c) => s + c.leads, 0);
+  const totalPipeline        = filtered.reduce((s, c) => s + c.pipeline, 0);
+  const avgMqlSql            = filtered.length > 0
+    ? (filtered.reduce((s, c) => s + c.mqlSql, 0) / filtered.length).toFixed(0)
+    : "–";
+  const avgClosureDays       = filtered.length > 0
+    ? (filtered.reduce((s, c) => s + c.closureDays, 0) / filtered.length).toFixed(0)
+    : "–";
+  const partnerActivationRate = "74";
 
   const kpis = [
-    { label: "Total Marketing Spend", value: totalSpend   > 0 ? fmtK(totalSpend)   : "–", icon: DollarSign, color: "text-violet-500 bg-violet-50",  change: "+12%", up: true  },
-    { label: "Revenue Generated",     value: totalRevenue > 0 ? fmtK(totalRevenue) : "–", icon: TrendingUp,  color: "text-emerald-500 bg-emerald-50",change: "+18%", up: true  },
-    { label: "ROAS",                  value: `${roas}×`,                                   icon: BarChart3,   color: "text-sky-500 bg-sky-50",        change: "+0.4×",up: true  },
-    { label: "Leads Generated",       value: totalLeads > 0 ? totalLeads.toLocaleString() : "–", icon: Users, color: "text-purple-500 bg-purple-50",change: "+9%",  up: true  },
-    { label: "Conversion Rate",       value: `${convRate}%`,                                icon: Target,     color: "text-amber-500 bg-amber-50",    change: "−0.3%",up: false },
-    { label: "Content Pieces",        value: totalContent.toLocaleString(),                 icon: FileText,   color: "text-pink-500 bg-pink-50",      change: "+34%", up: true  },
+    { label: "Active OEM Campaigns",       value: activeOemCampaigns > 0 ? String(activeOemCampaigns) : "–", icon: Target,    color: "text-emerald-600 bg-emerald-50",   change: "+2 vs last Q",  up: true  },
+    { label: "Partner Activation Rate",    value: `${partnerActivationRate}%`,                                icon: Handshake, color: "text-emerald-500 bg-emerald-50", change: "+22% vs prev",  up: true  },
+    { label: "MQL → SQL Conversion",       value: `${avgMqlSql}%`,                                            icon: Repeat2,   color: "text-sky-500 bg-sky-50",         change: "+8pts vs avg",  up: true  },
+    { label: "Total Leads Qualified",      value: totalLeads > 0 ? totalLeads.toLocaleString() : "–",         icon: Bot,       color: "text-emerald-600 bg-emerald-50",   change: "+9% vs last Q", up: true  },
+    { label: "Pipeline Influenced",        value: totalPipeline > 0 ? fmtK(totalPipeline) : "–",             icon: BarChart3, color: "text-amber-500 bg-amber-50",     change: "+18% vs last Q",up: true  },
+    { label: "Avg Campaign-to-Closure",    value: `${avgClosureDays} days`,                                   icon: Zap,       color: "text-pink-500 bg-pink-50",       change: "↓ 7 days",      up: true  },
   ];
 
   return (
@@ -163,9 +158,10 @@ export default function CommandCenter() {
         {/* ── Header ── */}
         <div className="flex items-center justify-between flex-wrap gap-4">
           <div className="flex items-center gap-4">
-            <div className="flex flex-col leading-none">
-              <img src="/redington-logo.webp" alt="Redington" className="h-8 object-contain" />
-              <span className="text-[10px] font-bold tracking-[0.18em] text-[#6B4EFF] uppercase mt-1">CMO Dashboard</span>
+            <div className="flex items-center gap-3">
+              <img src="/redington-logo-full.png" alt="Redington" className="h-8 object-contain" />
+              <div className="w-px h-7 bg-[#E2E4EA]" />
+              <img src="/unlock-next-logo.png" alt="Unlock Next" className="h-5 object-contain" />
             </div>
             <div className="w-px h-10 bg-[#E2E4EA]" />
             <div className="flex flex-col">
@@ -178,12 +174,12 @@ export default function CommandCenter() {
               {DATE_RANGES.map(r => (
                 <button key={r} onClick={() => setDateRange(r)}
                   className="text-xs font-semibold px-3 py-2 transition-all"
-                  style={dateRange === r ? { background:"#6B4EFF", color:"#fff" } : { color:"#6B7280" }}>
+                  style={dateRange === r ? { background:"#1A7340", color:"#fff" } : { color:"#6B7280" }}>
                   {r}
                 </button>
               ))}
             </div>
-            <button className="flex items-center gap-1.5 text-xs font-semibold text-[#6B7280] border border-[#E2E4EA] bg-white px-3 py-2 rounded-xl hover:border-[#6B4EFF]/40 transition-all">
+            <button className="flex items-center gap-1.5 text-xs font-semibold text-[#6B7280] border border-[#E2E4EA] bg-white px-3 py-2 rounded-xl hover:border-[#1A7340]/40 transition-all">
               <RefreshCw className="w-3.5 h-3.5" /> Refresh
             </button>
           </div>
@@ -195,7 +191,7 @@ export default function CommandCenter() {
             <Filter className="w-3.5 h-3.5" /> Filter by
           </div>
           <div className="w-px h-5 bg-[#E2E4EA]" />
-          <FilterSelect label="Brand"  options={BRANDS}   value={brandFilter}  onChange={setBrandFilter}  />
+          <FilterSelect label="OEM"    options={OEMS}     value={oemFilter}    onChange={setOemFilter}    />
           <FilterSelect label="Type"   options={TYPES}    value={typeFilter}   onChange={setTypeFilter}   />
           <FilterSelect label="Status" options={STATUSES} value={statusFilter} onChange={setStatusFilter} />
           {filtersActive && (
@@ -210,8 +206,8 @@ export default function CommandCenter() {
             </span>
             {filtersActive && (
               <div className="flex gap-1.5">
-                {brandFilter  !== "All Brands"   && <span className={`text-[10px] font-bold px-2 py-0.5 rounded-full border ${BRAND_COLORS[brandFilter]  ?? "text-[#6B4EFF] bg-[#EEE9FF] border-[#D1CBF9]"}`}>{brandFilter}</span>}
-                {typeFilter   !== "All Types"    && <span className="text-[10px] font-bold px-2 py-0.5 rounded-full border text-[#6B4EFF] bg-[#EEE9FF] border-[#D1CBF9]">{typeFilter}</span>}
+                {oemFilter    !== "All OEMs"     && <span className={`text-[10px] font-bold px-2 py-0.5 rounded-full border ${OEM_COLORS[oemFilter] ?? "text-[#1A7340] bg-[#E8F5EE] border-[#D1CBF9]"}`}>{oemFilter}</span>}
+                {typeFilter   !== "All Types"    && <span className="text-[10px] font-bold px-2 py-0.5 rounded-full border text-[#1A7340] bg-[#E8F5EE] border-[#D1CBF9]">{typeFilter}</span>}
                 {statusFilter !== "All Statuses" && <span className={`text-[10px] font-bold px-2 py-0.5 rounded-full border ${statusStyle[statusFilter]}`}>{statusFilter}</span>}
               </div>
             )}
@@ -229,7 +225,7 @@ export default function CommandCenter() {
               <div className="text-[11px] font-medium text-[#6B7280] mb-1.5 leading-tight">{k.label}</div>
               <div className={`flex items-center gap-1 text-[11px] font-bold ${k.up ? "text-emerald-500" : "text-rose-500"}`}>
                 {k.up ? <TrendingUp className="w-3 h-3" /> : <TrendingDown className="w-3 h-3" />}
-                {k.change} vs last period
+                {k.change}
               </div>
             </div>
           ))}
@@ -240,12 +236,12 @@ export default function CommandCenter() {
           <div className="lg:col-span-2 bg-white border border-[#E2E4EA] rounded-2xl p-5 shadow-sm">
             <div className="flex items-center justify-between mb-1">
               <div>
-                <h3 className="text-sm font-bold text-[#111827]">Revenue vs Marketing Spend</h3>
+                <h3 className="text-sm font-bold text-[#111827]">Pipeline Influenced vs Leads Qualified</h3>
                 <p className="text-xs text-[#9CA3AF]">Monthly trend — Jul 2025 to Jun 2026</p>
               </div>
               <div className="flex items-center gap-4 text-[11px] font-semibold">
-                <span className="flex items-center gap-1.5"><span className="w-3 h-0.5 bg-[#6B4EFF] inline-block rounded" /> Revenue</span>
-                <span className="flex items-center gap-1.5"><span className="w-3 h-0.5 bg-emerald-400 inline-block rounded" /> Spend</span>
+                <span className="flex items-center gap-1.5"><span className="w-3 h-0.5 bg-[#1A7340] inline-block rounded" /> Pipeline</span>
+                <span className="flex items-center gap-1.5"><span className="w-3 h-0.5 bg-emerald-400 inline-block rounded" /> Leads</span>
               </div>
             </div>
             <div className="h-36 mt-3"><DualLineChart data={MONTHLY} /></div>
@@ -255,34 +251,34 @@ export default function CommandCenter() {
           </div>
 
           <div className="bg-white border border-[#E2E4EA] rounded-2xl p-5 shadow-sm">
-            <h3 className="text-sm font-bold text-[#111827] mb-0.5">Channel Mix</h3>
-            <p className="text-xs text-[#9CA3AF] mb-4">Spend allocation by channel</p>
+            <h3 className="text-sm font-bold text-[#111827] mb-0.5">Pipeline Stage Mix</h3>
+            <p className="text-xs text-[#9CA3AF] mb-4">Leads by MaaS pipeline stage</p>
             <div className="space-y-3">
-              {CHANNELS.map(c => (
+              {PIPELINE_STAGES.map(c => (
                 <div key={c.label} className="flex items-center gap-3">
-                  <span className="text-[11px] text-[#6B7280] w-28 flex-shrink-0">{c.label}</span>
+                  <span className="text-[11px] text-[#6B7280] w-32 flex-shrink-0">{c.label}</span>
                   <div className="flex-1 h-2 bg-[#F5F6FA] rounded-full">
-                    <div className={`h-2 rounded-full ${c.color} transition-all duration-700`} style={{ width:`${c.value * 3}%` }} />
+                    <div className={`h-2 rounded-full ${c.color} transition-all duration-700`} style={{ width:`${c.value * 2.5}%` }} />
                   </div>
                   <span className="text-[11px] font-bold text-[#374151] w-8 text-right">{c.value}%</span>
                 </div>
               ))}
             </div>
-            <div className="mt-5 rounded-xl bg-[#EEE9FF] px-4 py-3 flex items-center justify-between">
-              <span className="text-xs font-semibold text-[#6B4EFF]">Overall ROAS</span>
-              <span className="text-lg font-black text-[#6B4EFF]">{roas}×</span>
+            <div className="mt-5 rounded-xl bg-[#E8F5EE] px-4 py-3 flex items-center justify-between">
+              <span className="text-xs font-semibold text-[#1A7340]">Partner Activation</span>
+              <span className="text-lg font-black text-[#1A7340]">74%</span>
             </div>
           </div>
         </div>
 
-        {/* ── Campaign Performance Table ── */}
+        {/* ── OEM Campaign Performance Table ── */}
         <div className="bg-white border border-[#E2E4EA] rounded-2xl shadow-sm overflow-hidden">
           <div className="px-5 py-4 border-b border-[#E2E4EA] flex items-center justify-between">
             <div>
-              <h3 className="text-sm font-bold text-[#111827]">Campaign Performance</h3>
-              <p className="text-xs text-[#9CA3AF]">{filtered.length} campaign{filtered.length !== 1 ? "s" : ""} · sorted by ROAS</p>
+              <h3 className="text-sm font-bold text-[#111827]">OEM Campaign Performance</h3>
+              <p className="text-xs text-[#9CA3AF]">{filtered.length} campaign{filtered.length !== 1 ? "s" : ""} · sorted by MQL→SQL rate</p>
             </div>
-            <button className="flex items-center gap-1.5 text-xs font-semibold text-[#6B4EFF] hover:underline">
+            <button className="flex items-center gap-1.5 text-xs font-semibold text-[#1A7340] hover:underline">
               Export <ArrowUpRight className="w-3 h-3" />
             </button>
           </div>
@@ -291,36 +287,36 @@ export default function CommandCenter() {
             <div className="py-16 flex flex-col items-center gap-2 text-[#9CA3AF]">
               <Filter className="w-6 h-6 text-[#C4C9D4]" />
               <p className="text-sm font-semibold">No campaigns match these filters</p>
-              <button onClick={clearFilters} className="text-xs text-[#6B4EFF] hover:underline font-semibold">Clear filters</button>
+              <button onClick={clearFilters} className="text-xs text-[#1A7340] hover:underline font-semibold">Clear filters</button>
             </div>
           ) : (
             <div className="overflow-x-auto">
-              <table className="w-full min-w-[780px]">
+              <table className="w-full min-w-[820px]">
                 <thead>
                   <tr className="bg-[#F5F6FA]">
-                    {["Campaign", "Brand", "Type", "Budget", "Revenue", "ROAS", "Leads", "Status"].map(h => (
+                    {["Campaign", "OEM", "Type", "MQL→SQL", "Leads Qualified", "Pipeline Influenced", "Closure Days", "Status"].map(h => (
                       <th key={h} className="text-left px-5 py-2.5 text-[11px] font-semibold text-[#9CA3AF] uppercase tracking-wide">{h}</th>
                     ))}
                   </tr>
                 </thead>
                 <tbody>
-                  {[...filtered].sort((a, b) => b.roas - a.roas).map((c, i) => (
+                  {[...filtered].sort((a, b) => b.mqlSql - a.mqlSql).map((c, i) => (
                     <tr key={i} className="border-t border-[#F5F6FA] hover:bg-[#FAFBFF] transition-colors">
                       <td className="px-5 py-3 text-sm font-semibold text-[#111827] max-w-[200px] truncate">{c.name}</td>
                       <td className="px-5 py-3">
-                        <span className={`text-[10px] font-bold px-2 py-0.5 rounded border ${BRAND_COLORS[c.brand] ?? "text-[#6B4EFF] bg-[#EEE9FF] border-[#D1CBF9]"}`}>{c.brand}</span>
+                        <span className={`text-[10px] font-bold px-2 py-0.5 rounded border ${OEM_COLORS[c.oem] ?? "text-[#1A7340] bg-[#E8F5EE] border-[#D1CBF9]"}`}>{c.oem}</span>
                       </td>
                       <td className="px-5 py-3">
-                        <span className="text-[11px] font-bold text-[#6B4EFF] bg-[#EEE9FF] px-2 py-0.5 rounded">{c.type}</span>
+                        <span className="text-[11px] font-bold text-[#1A7340] bg-[#E8F5EE] px-2 py-0.5 rounded">{c.type}</span>
                       </td>
-                      <td className="px-5 py-3 text-sm text-[#374151]">{fmtK(c.budget)}</td>
-                      <td className="px-5 py-3 text-sm font-semibold text-[#111827]">{fmtK(c.revenue)}</td>
                       <td className="px-5 py-3">
-                        <span className={`text-sm font-black ${c.roas >= 4.5 ? "text-emerald-600" : c.roas >= 3.5 ? "text-[#6B4EFF]" : "text-amber-600"}`}>
-                          {c.roas}×
+                        <span className={`text-sm font-black ${c.mqlSql >= 40 ? "text-emerald-600" : c.mqlSql >= 33 ? "text-[#1A7340]" : "text-amber-600"}`}>
+                          {c.mqlSql}%
                         </span>
                       </td>
                       <td className="px-5 py-3 text-sm text-[#374151]">{c.leads.toLocaleString()}</td>
+                      <td className="px-5 py-3 text-sm font-semibold text-[#111827]">{fmtK(c.pipeline)}</td>
+                      <td className="px-5 py-3 text-sm text-[#374151]">{c.closureDays}d</td>
                       <td className="px-5 py-3">
                         <span className={`text-[11px] font-semibold px-2 py-0.5 rounded border ${statusStyle[c.status]}`}>{c.status}</span>
                       </td>
@@ -334,43 +330,43 @@ export default function CommandCenter() {
 
         {/* ── Bottom row ── */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-5 pb-4">
-          {/* Top Campaigns by ROAS */}
+          {/* Top Campaigns by MQL→SQL */}
           <div className="bg-white border border-[#E2E4EA] rounded-2xl p-5 shadow-sm">
-            <h3 className="text-sm font-bold text-[#111827] mb-0.5">Top Campaigns by ROAS</h3>
-            <p className="text-xs text-[#9CA3AF] mb-4">Ranked by return on ad spend</p>
+            <h3 className="text-sm font-bold text-[#111827] mb-0.5">Top Campaigns by MQL→SQL Rate</h3>
+            <p className="text-xs text-[#9CA3AF] mb-4">Ranked by lead-to-opportunity conversion</p>
             {filtered.length === 0 ? (
               <p className="text-xs text-[#C4C9D4] text-center py-6">No campaigns match current filters</p>
             ) : (
               <div className="space-y-3">
-                {[...filtered].sort((a, b) => b.roas - a.roas).slice(0, 5).map((c, i) => (
+                {[...filtered].sort((a, b) => b.mqlSql - a.mqlSql).slice(0, 5).map((c, i) => (
                   <div key={i} className="flex items-center gap-3">
-                    <span className="w-6 h-6 rounded-lg bg-[#EEE9FF] flex items-center justify-center text-[11px] font-black text-[#6B4EFF] flex-shrink-0">{i + 1}</span>
+                    <span className="w-6 h-6 rounded-lg bg-[#E8F5EE] flex items-center justify-center text-[11px] font-black text-[#1A7340] flex-shrink-0">{i + 1}</span>
                     <div className="flex-1 min-w-0">
                       <p className="text-xs font-semibold text-[#111827] truncate">{c.name}</p>
                       <div className="flex items-center gap-1.5 mt-0.5">
-                        <span className={`text-[9px] font-bold px-1.5 py-0.5 rounded border ${BRAND_COLORS[c.brand] ?? ""}`}>{c.brand}</span>
-                        <span className="text-[10px] text-[#9CA3AF]">{c.type} · {fmtK(c.budget)} spend</span>
+                        <span className={`text-[9px] font-bold px-1.5 py-0.5 rounded border ${OEM_COLORS[c.oem] ?? ""}`}>{c.oem}</span>
+                        <span className="text-[10px] text-[#9CA3AF]">{c.type} · {c.leads.toLocaleString()} leads</span>
                       </div>
                     </div>
-                    <span className="text-sm font-black text-emerald-600 flex-shrink-0">{c.roas}×</span>
+                    <span className="text-sm font-black text-emerald-600 flex-shrink-0">{c.mqlSql}%</span>
                   </div>
                 ))}
               </div>
             )}
           </div>
 
-          {/* CMO Scorecard */}
+          {/* MaaS Scorecard */}
           <div className="bg-white border border-[#E2E4EA] rounded-2xl p-5 shadow-sm">
-            <h3 className="text-sm font-bold text-[#111827] mb-0.5">CMO Scorecard</h3>
-            <p className="text-xs text-[#9CA3AF] mb-4">Key health metrics at a glance</p>
+            <h3 className="text-sm font-bold text-[#111827] mb-0.5">MaaS Scorecard</h3>
+            <p className="text-xs text-[#9CA3AF] mb-4">Key pipeline health metrics at a glance</p>
             <div className="space-y-3">
               {[
-                { label:"Pipeline Influenced",       value:"$18.4M", note:"62% of total pipeline",    good:true  },
-                { label:"Cost Per Lead",              value:"$134",   note:"↓ $22 vs last period",     good:true  },
-                { label:"Marketing Qualified Leads",  value:"8,120",  note:"65% of total leads",       good:true  },
-                { label:"Sales Accepted Leads",       value:"5,890",  note:"72% MQL→SAL rate",         good:true  },
-                { label:"Brand Search Volume",        value:"+41%",   note:"YoY organic brand growth",  good:true  },
-                { label:"Customer Acquisition Cost",  value:"$1,240", note:"↑ $80 vs last period",     good:false },
+                { label: "Active OEM Campaigns",        value: "6",       note: "3 OEMs · Phase 1 India",        good: true  },
+                { label: "Partner Activation Rate",     value: "74%",     note: "+22% vs previous quarter",       good: true  },
+                { label: "Total Leads Qualified",       value: "11,010",  note: "Via bot layer + nurture engine",  good: true  },
+                { label: "Pipeline Influenced",         value: "$7.6M",   note: "Across 3 OEM programs",          good: true  },
+                { label: "Avg Campaign-to-Closure",     value: "31 days", note: "↓ 7 days vs last quarter",       good: true  },
+                { label: "Cost Per Qualified Lead",     value: "$134",    note: "↑ $12 vs last period",           good: false },
               ].map(row => (
                 <div key={row.label} className="flex items-center justify-between py-1 border-b border-[#F5F6FA] last:border-0">
                   <div>

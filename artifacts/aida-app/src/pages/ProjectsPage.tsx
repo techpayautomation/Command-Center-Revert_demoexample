@@ -36,13 +36,13 @@ const fmt = (n: number) =>
     : `$${n}`;
 
 const STATUS_META = {
-  active:    { label: "Active",    icon: Clock,          color: "text-violet-700 bg-violet-50 border-violet-200" },
+  active:    { label: "Active",    icon: Clock,          color: "text-emerald-700 bg-emerald-50 border-emerald-200" },
   completed: { label: "Completed", icon: CheckCircle2,   color: "text-emerald-700 bg-emerald-50 border-emerald-200" },
   paused:    { label: "Paused",    icon: Pause,          color: "text-amber-700 bg-amber-50 border-amber-200" },
 };
 
 const ITEM_META: Record<LinkedItem["type"], { label: string; color: string; icon: React.FC<{ className?: string }> }> = {
-  campaign:    { label: "Campaign",    color: "text-violet-700 bg-violet-50 border-violet-200",  icon: Mail      },
+  campaign:    { label: "Campaign",    color: "text-emerald-700 bg-emerald-50 border-emerald-200",  icon: Mail      },
   acquisition: { label: "Acquisition", color: "text-sky-700 bg-sky-50 border-sky-200",           icon: UserPlus  },
   opportunity: { label: "Opportunity", color: "text-amber-700 bg-amber-50 border-amber-200",     icon: TrendingUp},
   asset:       { label: "Asset",       color: "text-emerald-700 bg-emerald-50 border-emerald-200",icon: Image     },
@@ -99,8 +99,8 @@ function NewProjectModal({
 
         {/* Header */}
         <div className="px-6 py-4 border-b border-[#E2E4EA] flex items-center gap-3 sticky top-0 bg-white z-10">
-          <div className="w-9 h-9 bg-[#EEE9FF] rounded-xl flex items-center justify-center flex-shrink-0">
-            <FolderOpen className="w-4 h-4 text-[#6B4EFF]" />
+          <div className="w-9 h-9 bg-[#E8F5EE] rounded-xl flex items-center justify-center flex-shrink-0">
+            <FolderOpen className="w-4 h-4 text-[#1A7340]" />
           </div>
           <div className="flex-1">
             <p className="text-sm font-black text-[#111827]">New Project</p>
@@ -118,7 +118,7 @@ function NewProjectModal({
             <label className="text-[10px] font-bold text-[#9CA3AF] uppercase mb-1.5 block">Project Name *</label>
             <input value={name} onChange={e => setName(e.target.value)}
               placeholder="e.g. Cisco SD-WAN Q3 Push"
-              className="w-full text-sm border border-[#E2E4EA] rounded-xl px-3 py-2.5 focus:outline-none focus:border-[#6B4EFF]/50 text-[#111827]" />
+              className="w-full text-sm border border-[#E2E4EA] rounded-xl px-3 py-2.5 focus:outline-none focus:border-[#1A7340]/50 text-[#111827]" />
           </div>
 
           {/* Brand */}
@@ -127,7 +127,7 @@ function NewProjectModal({
             <div className="flex flex-wrap gap-2">
               {BRANDS.map(b => (
                 <button key={b} onClick={() => setBrand(b)}
-                  className={`text-xs font-bold px-3 py-1.5 rounded-xl border transition-all ${brand === b ? "bg-[#6B4EFF] text-white border-[#6B4EFF]" : "bg-[#F5F6FA] text-[#6B7280] border-[#E2E4EA] hover:border-[#6B4EFF]/40"}`}>
+                  className={`text-xs font-bold px-3 py-1.5 rounded-xl border transition-all ${brand === b ? "bg-[#1A7340] text-white border-[#1A7340]" : "bg-[#F5F6FA] text-[#6B7280] border-[#E2E4EA] hover:border-[#1A7340]/40"}`}>
                   {b}
                 </button>
               ))}
@@ -139,7 +139,7 @@ function NewProjectModal({
             <div>
               <label className="text-[10px] font-bold text-[#9CA3AF] uppercase mb-1.5 block">Start Date *</label>
               <input type="date" value={startDate} min={today} onChange={e => setStartDate(e.target.value)}
-                className="w-full text-sm border border-[#E2E4EA] rounded-xl px-3 py-2.5 focus:outline-none focus:border-[#6B4EFF]/50 text-[#374151]" />
+                className="w-full text-sm border border-[#E2E4EA] rounded-xl px-3 py-2.5 focus:outline-none focus:border-[#1A7340]/50 text-[#374151]" />
             </div>
             <div>
               <label className="text-[10px] font-bold text-[#9CA3AF] uppercase mb-1.5 block">Budget (USD)</label>
@@ -147,7 +147,7 @@ function NewProjectModal({
                 <DollarSign className="w-3.5 h-3.5 text-[#9CA3AF] absolute left-3 top-1/2 -translate-y-1/2" />
                 <input type="number" value={budget} onChange={e => setBudget(e.target.value)}
                   placeholder="e.g. 50000"
-                  className="w-full text-sm border border-[#E2E4EA] rounded-xl pl-8 pr-3 py-2.5 focus:outline-none focus:border-[#6B4EFF]/50 text-[#374151]" />
+                  className="w-full text-sm border border-[#E2E4EA] rounded-xl pl-8 pr-3 py-2.5 focus:outline-none focus:border-[#1A7340]/50 text-[#374151]" />
               </div>
             </div>
           </div>
@@ -159,7 +159,7 @@ function NewProjectModal({
                 Project Brief <span className="text-[#C4C9D4] normal-case font-normal">(optional)</span>
               </label>
               <button onClick={handleGenBrief} disabled={!name.trim() || genBrief}
-                className="flex items-center gap-1 text-[10px] font-bold text-[#6B4EFF] bg-[#EEE9FF] border border-[#6B4EFF]/20 px-2.5 py-1 rounded-lg hover:bg-[#6B4EFF] hover:text-white transition-all disabled:opacity-40 disabled:cursor-not-allowed">
+                className="flex items-center gap-1 text-[10px] font-bold text-[#1A7340] bg-[#E8F5EE] border border-[#1A7340]/20 px-2.5 py-1 rounded-lg hover:bg-[#1A7340] hover:text-white transition-all disabled:opacity-40 disabled:cursor-not-allowed">
                 {genBrief ? <Loader2 className="w-2.5 h-2.5 animate-spin" /> : <Sparkles className="w-2.5 h-2.5" />}
                 {genBrief ? "Generating…" : "Generate with AI"}
               </button>
@@ -167,13 +167,13 @@ function NewProjectModal({
             <textarea value={brief} onChange={e => setBrief(e.target.value)}
               placeholder="Describe the project goals, target audience, key deliverables and success metrics…"
               rows={4}
-              className="w-full text-xs border border-[#E2E4EA] rounded-xl px-3 py-2.5 focus:outline-none focus:border-[#6B4EFF]/50 text-[#374151] resize-none leading-relaxed" />
+              className="w-full text-xs border border-[#E2E4EA] rounded-xl px-3 py-2.5 focus:outline-none focus:border-[#1A7340]/50 text-[#374151] resize-none leading-relaxed" />
           </div>
         </div>
 
         <div className="px-6 pb-6 flex gap-2 sticky bottom-0 bg-white border-t border-[#F0F1F5] pt-4">
           <button onClick={onClose}
-            className="flex-1 border border-[#E2E4EA] text-xs font-bold text-[#374151] py-2.5 rounded-xl hover:border-[#6B4EFF]/40 transition-colors">
+            className="flex-1 border border-[#E2E4EA] text-xs font-bold text-[#374151] py-2.5 rounded-xl hover:border-[#1A7340]/40 transition-colors">
             Cancel
           </button>
           <button
@@ -183,7 +183,7 @@ function NewProjectModal({
               onClose();
             }}
             disabled={!canSave}
-            className="flex-1 bg-[#6B4EFF] text-white text-xs font-bold py-2.5 rounded-xl hover:bg-[#5a3de8] disabled:opacity-40 disabled:cursor-not-allowed shadow-md transition-all flex items-center justify-center gap-1.5">
+            className="flex-1 bg-[#1A7340] text-white text-xs font-bold py-2.5 rounded-xl hover:bg-[#155E35] disabled:opacity-40 disabled:cursor-not-allowed shadow-md transition-all flex items-center justify-center gap-1.5">
             <FolderOpen className="w-3.5 h-3.5" />Create Project
           </button>
         </div>
@@ -210,7 +210,7 @@ function StatusPicker({ current, onChange }: { current: Project["status"]; onCha
             const m = STATUS_META[s]; const SI = m.icon;
             return (
               <button key={s} onClick={() => { onChange(s); setOpen(false); }}
-                className={`w-full flex items-center gap-2 px-3 py-2 text-xs font-semibold text-left hover:bg-[#F5F6FA] transition-colors ${current === s ? "text-[#6B4EFF]" : "text-[#374151]"}`}>
+                className={`w-full flex items-center gap-2 px-3 py-2 text-xs font-semibold text-left hover:bg-[#F5F6FA] transition-colors ${current === s ? "text-[#1A7340]" : "text-[#374151]"}`}>
                 <SI className="w-3 h-3" />{m.label}
               </button>
             );
@@ -239,13 +239,13 @@ function ProjectCard({
     <div className="bg-white border border-[#E2E4EA] rounded-2xl overflow-hidden shadow-sm">
       {/* Header row */}
       <div className="px-5 py-4 flex items-start gap-4">
-        <div className="w-10 h-10 bg-[#EEE9FF] rounded-xl flex items-center justify-center flex-shrink-0">
-          <FolderOpen className="w-5 h-5 text-[#6B4EFF]" />
+        <div className="w-10 h-10 bg-[#E8F5EE] rounded-xl flex items-center justify-center flex-shrink-0">
+          <FolderOpen className="w-5 h-5 text-[#1A7340]" />
         </div>
         <div className="flex-1 min-w-0">
           <div className="flex items-center gap-2 flex-wrap mb-1">
             <p className="text-sm font-black text-[#111827]">{project.name}</p>
-            <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#EEE9FF] text-[#6B4EFF] border border-[#6B4EFF]/20">
+            <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#E8F5EE] text-[#1A7340] border border-[#1A7340]/20">
               {project.brand}
             </span>
             <StatusPicker current={project.status} onChange={onStatusChange} />
@@ -272,9 +272,9 @@ function ProjectCard({
         {/* Right stats */}
         <div className="hidden sm:flex items-center gap-5 flex-shrink-0">
           {[
-            { l: "Campaigns",    v: campaignCount,    c: "text-violet-600" },
+            { l: "Campaigns",    v: campaignCount,    c: "text-emerald-700" },
             { l: "Acquisitions", v: acquisitionCount, c: "text-sky-600"    },
-            { l: "Total Items",  v: totalItems,       c: "text-[#6B4EFF]"  },
+            { l: "Total Items",  v: totalItems,       c: "text-[#1A7340]"  },
           ].map(s => (
             <div key={s.l} className="text-center">
               <p className={`text-lg font-black ${s.c}`}>{s.v}</p>
@@ -286,7 +286,7 @@ function ProjectCard({
         {/* Actions */}
         <div className="flex items-center gap-2 flex-shrink-0">
           <button onClick={() => setExpanded(v => !v)}
-            className="flex items-center gap-1.5 border border-[#E2E4EA] text-xs font-bold text-[#374151] px-3 py-1.5 rounded-xl hover:border-[#6B4EFF]/40 hover:text-[#6B4EFF] transition-all">
+            className="flex items-center gap-1.5 border border-[#E2E4EA] text-xs font-bold text-[#374151] px-3 py-1.5 rounded-xl hover:border-[#1A7340]/40 hover:text-[#1A7340] transition-all">
             {expanded ? <ChevronUp className="w-3 h-3" /> : <ChevronDown className="w-3 h-3" />}
             {expanded ? "Collapse" : "View"}
           </button>
@@ -406,7 +406,7 @@ export default function ProjectsPage() {
             <p className="text-sm text-[#6B7280] mt-0.5">Organise campaigns, acquisitions, and actionables by project</p>
           </div>
           <button onClick={() => setShowNew(true)}
-            className="flex items-center gap-2 bg-[#6B4EFF] text-white text-sm font-bold px-4 py-2.5 rounded-xl hover:bg-[#5a3de8] shadow-md transition-all">
+            className="flex items-center gap-2 bg-[#1A7340] text-white text-sm font-bold px-4 py-2.5 rounded-xl hover:bg-[#155E35] shadow-md transition-all">
             <Plus className="w-4 h-4" />New Project
           </button>
         </div>
@@ -414,8 +414,8 @@ export default function ProjectsPage() {
         {/* Stat cards */}
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
           {[
-            { label: "Total Projects",  value: String(projects.length), icon: FolderOpen,  color: "text-[#6B4EFF]"   },
-            { label: "Active",          value: String(active),          icon: Clock,        color: "text-violet-600"  },
+            { label: "Total Projects",  value: String(projects.length), icon: FolderOpen,  color: "text-[#1A7340]"   },
+            { label: "Active",          value: String(active),          icon: Clock,        color: "text-emerald-700"  },
             { label: "Total Budget",    value: totalBudget > 0 ? fmt(totalBudget) : "—", icon: DollarSign, color: "text-emerald-600" },
             { label: "Linked Campaigns",value: String(totalCampaigns),  icon: Mail,         color: "text-sky-600"     },
           ].map(k => {
@@ -447,7 +447,7 @@ export default function ProjectsPage() {
               </p>
             </div>
             <button onClick={() => setShowNew(true)}
-              className="flex items-center gap-2 bg-[#6B4EFF] text-white text-xs font-bold px-4 py-2 rounded-xl hover:bg-[#5a3de8] shadow-md">
+              className="flex items-center gap-2 bg-[#1A7340] text-white text-xs font-bold px-4 py-2 rounded-xl hover:bg-[#155E35] shadow-md">
               <Plus className="w-3.5 h-3.5" />Create First Project
             </button>
           </div>

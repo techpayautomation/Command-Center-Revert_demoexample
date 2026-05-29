@@ -26,15 +26,15 @@ function MiniLineChart({ data, max }: { data: number[]; max: number }) {
     <svg viewBox={`0 0 ${w} ${h}`} className="w-full h-full" preserveAspectRatio="none">
       <defs>
         <linearGradient id="lg" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stopColor="rgba(107,78,255,0.15)" />
-          <stop offset="100%" stopColor="rgba(107,78,255,0)" />
+          <stop offset="0%" stopColor="rgba(26,115,64,0.15)" />
+          <stop offset="100%" stopColor="rgba(26,115,64,0)" />
         </linearGradient>
       </defs>
       <polygon points={`0,${h} ${pts.join(" ")} ${w},${h}`} fill="url(#lg)" />
       <polyline
         points={pts.join(" ")}
         fill="none"
-        stroke="#6B4EFF"
+        stroke="#1A7340"
         strokeWidth="2"
         strokeLinecap="round"
         strokeLinejoin="round"
@@ -42,7 +42,7 @@ function MiniLineChart({ data, max }: { data: number[]; max: number }) {
       {data.map((v, i) => {
         const x = (i / (data.length - 1)) * w;
         const y = h - (v / max) * (h - 8) - 4;
-        return <circle key={i} cx={x} cy={y} r="1.5" fill="#6B4EFF" />;
+        return <circle key={i} cx={x} cy={y} r="1.5" fill="#1A7340" />;
       })}
     </svg>
   );
@@ -108,7 +108,7 @@ export default function AnalyticsPage() {
   }, []);
 
   const kpiCards = [
-    { label: "Campaigns Created", value: campaignsCreated, icon: Zap,       color: "bg-violet-50 text-violet-500" },
+    { label: "Campaigns Created", value: campaignsCreated, icon: Zap,       color: "bg-emerald-50 text-emerald-600" },
     { label: "Assets Generated",  value: assetsGenerated,  icon: ImageIcon,  color: "bg-sky-50 text-sky-500" },
     { label: "Active Campaigns",  value: activeCount,      icon: TrendingUp, color: "bg-emerald-50 text-emerald-500" },
     { label: "Downloads",         value: downloads,        icon: Download,   color: "bg-amber-50 text-amber-500" },
@@ -144,7 +144,7 @@ export default function AnalyticsPage() {
                 <h3 className="text-sm font-bold text-[#111827]">Campaigns Created</h3>
                 <p className="text-xs text-[#6B7280]">Monthly trend — {currentYear}</p>
               </div>
-              <TrendingUp className="w-4 h-4 text-[#6B4EFF]" />
+              <TrendingUp className="w-4 h-4 text-[#1A7340]" />
             </div>
             {campaignsCreated === 0 ? (
               <div className="h-40 flex items-center justify-center">
@@ -169,7 +169,7 @@ export default function AnalyticsPage() {
                 <h3 className="text-sm font-bold text-[#111827]">Campaign Performance</h3>
                 <p className="text-xs text-[#6B7280]">Assets by content type</p>
               </div>
-              <BarChart3 className="w-4 h-4 text-[#6B4EFF]" />
+              <BarChart3 className="w-4 h-4 text-[#1A7340]" />
             </div>
             {!barChartData ? (
               <div className="h-28 flex items-center justify-center">
@@ -202,8 +202,8 @@ export default function AnalyticsPage() {
 
           {projects.length === 0 ? (
             <div className="flex flex-col items-center justify-center py-14 text-center">
-              <div className="w-12 h-12 rounded-2xl bg-[#EEE9FF] flex items-center justify-center mb-3">
-                <Radio className="w-5 h-5 text-[#6B4EFF]" />
+              <div className="w-12 h-12 rounded-2xl bg-[#E8F5EE] flex items-center justify-center mb-3">
+                <Radio className="w-5 h-5 text-[#1A7340]" />
               </div>
               <p className="text-sm font-bold text-[#111827] mb-1">No campaigns yet</p>
               <p className="text-xs text-[#9CA3AF]">Click a capability block to create your first campaign.</p>
@@ -228,12 +228,12 @@ export default function AnalyticsPage() {
                     <tr key={project.id} className="border-t border-[#F5F6FA] hover:bg-[#FAFBFF] transition-colors">
                       <td className="px-5 py-3 text-sm text-[#374151] font-medium max-w-[200px] truncate">{project.name}</td>
                       <td className="px-5 py-3">
-                        <span className="text-xs font-bold text-[#6B4EFF] bg-[#EEE9FF] px-2 py-0.5 rounded">{capType}</span>
+                        <span className="text-xs font-bold text-[#1A7340] bg-[#E8F5EE] px-2 py-0.5 rounded">{capType}</span>
                       </td>
                       <td className="px-5 py-3 text-sm text-[#6B7280]">{projectAssets.length}</td>
                       <td className="px-5 py-3">
                         {isActive ? (
-                          <span className="text-xs font-semibold px-2 py-0.5 rounded border text-[#6B4EFF] bg-[#EEE9FF] border-[#6B4EFF]/20">
+                          <span className="text-xs font-semibold px-2 py-0.5 rounded border text-[#1A7340] bg-[#E8F5EE] border-[#1A7340]/20">
                             Active
                           </span>
                         ) : (
