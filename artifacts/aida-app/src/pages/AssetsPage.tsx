@@ -162,6 +162,22 @@ const CSV_ASSETS: Asset[] = CSV_ROWS.map(([id, chatId, type, campaign, title, me
   prompt: undefined,
 }));
 
+/* ─── Demo-generated image (served from /public) ─── */
+const DEMO_IMAGE_ASSETS: Asset[] = [
+  {
+    id:"DEMO001", type:"image",
+    title:"Aqua Dew Hydrating Lifestyle Collection",
+    prompt:"Premium blue gradient moisturizer serum bottle with pump dispenser, placed on smooth river rocks beside crystal clear flowing water, lush green foliage in background, soft natural daylight, luxury beauty product photography",
+    campaign:"Aqua Dew Product Shotlist – Water & Nature Theme",
+    oem:"Direct",
+    mediaUrl:"/demo-aqua-dew-asset.png",
+    gradient:"from-sky-400 via-cyan-500 to-teal-700",
+    createdAt:"3 May 2026", rawDate:"2026-05-03T14:15:00Z",
+    status:"completed", dimensions:"1024×1280",
+    tags:["Image","Lifestyle","Beauty","Product"],
+  },
+];
+
 /* ─── Existing Text & Audio (kept as-is) ─── */
 const TEXT_AUDIO_ASSETS: Asset[] = [
   {
@@ -220,7 +236,7 @@ const TEXT_AUDIO_ASSETS: Asset[] = [
 ];
 
 /* ─── Merged & sorted ─── */
-const SEED_ASSETS: Asset[] = [...CSV_ASSETS, ...TEXT_AUDIO_ASSETS]
+const SEED_ASSETS: Asset[] = [...CSV_ASSETS, ...DEMO_IMAGE_ASSETS, ...TEXT_AUDIO_ASSETS]
   .sort((a, b) => new Date(b.rawDate).getTime() - new Date(a.rawDate).getTime());
 
 /* ─────────────────────────────────────────────

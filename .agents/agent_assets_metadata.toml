@@ -1,0 +1,8 @@
+uploads = []
+outputs = []
+
+[[generated]]
+id = "OXye8T2n5PWXKrQV1Uh1V"
+uri = "file://artifacts/aida-app/public/demo-aqua-dew-asset.png"
+type = "image"
+title = "aqua-dew-product-lifestyle"
