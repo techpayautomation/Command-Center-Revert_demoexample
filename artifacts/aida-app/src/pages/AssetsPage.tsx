@@ -304,19 +304,65 @@ const ASSET_TYPES: { type: AssetType; label: string; desc: string; icon: React.F
 ];
 
 function GenerateModal({ onClose, onGenerated }: { onClose: () => void; onGenerated: (a: Asset) => void }) {
-  const [step,     setStep]     = useState<"type" | "prompt" | "generating" | "done">("type");
-  const [selType,  setSelType]  = useState<AssetType | null>(null);
-  const [prompt,   setPrompt]   = useState("");
-  const [campaign, setCampaign] = useState("");
-  const [oem,      setOem]      = useState("Cisco");
-  const [progress, setProgress] = useState(0);
-  const timerRef = useRef<ReturnType<typeof setInterval> | null>(null);
+  const [step,       setStep]       = useState<"type" | "prompt" | "generating" | "done">("type");
+  const [selType,    setSelType]    = useState<AssetType | null>(null);
+  const [prompt,     setPrompt]     = useState("");
+  const [campaign,   setCampaign]   = useState("");
+  const [oem,        setOem]        = useState("Cisco");
+  const [progress,   setProgress]   = useState(0);
+  const [genError,   setGenError]   = useState<string | null>(null);
+  const [imageDataUrl, setImageDataUrl] = useState<string | null>(null);
+  const timerRef   = useRef<ReturnType<typeof setInterval> | null>(null);
+  const abortRef   = useRef<AbortController | null>(null);
 
-  const startGeneration = () => {
-    setStep("generating"); setProgress(0);
-    timerRef.current = setInterval(() => {
-      setProgress(p => { if (p >= 100) { clearInterval(timerRef.current!); setStep("done"); return 100; } return p + 2; });
-    }, 50);
+  const startGeneration = async () => {
+    setStep("generating");
+    setProgress(0);
+    setGenError(null);
+    setImageDataUrl(null);
+
+    if (selType === "image") {
+      abortRef.current = new AbortController();
+      const tickInterval = setInterval(() => {
+        setProgress(p => (p < 90 ? p + 1 : p));
+      }, 300);
+
+      try {
+        const res = await fetch("/api/generate-image", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ prompt, aspectRatio: "16:9" }),
+          signal: abortRef.current.signal,
+        });
+
+        clearInterval(tickInterval);
+
+        if (!res.ok) {
+          const err = await res.json().catch(() => ({ error: "Unknown error" }));
+          setGenError((err as { error: string }).error ?? "Generation failed");
+          setStep("prompt");
+          return;
+        }
+
+        const data = await res.json() as { b64_json: string };
+        setImageDataUrl(`data:image/png;base64,${data.b64_json}`);
+        setProgress(100);
+        setTimeout(() => setStep("done"), 400);
+      } catch (e: unknown) {
+        clearInterval(tickInterval);
+        if (e instanceof Error && e.name !== "AbortError") {
+          setGenError("Network error — please try again.");
+          setStep("prompt");
+        }
+      }
+    } else {
+      timerRef.current = setInterval(() => {
+        setProgress(p => {
+          if (p >= 100) { clearInterval(timerRef.current!); setStep("done"); return 100; }
+          return p + 2;
+        });
+      }, 50);
+    }
   };
 
   const confirmGenerated = () => {
@@ -330,8 +376,10 @@ function GenerateModal({ onClose, onGenerated }: { onClose: () => void; onGenera
     const now = new Date().toISOString();
     onGenerated({
       id:`A${Date.now()}`, type:selType,
-      title: prompt.length > 0 ? prompt.slice(0,48) + (prompt.length > 48 ? "…" : "") : `New ${TYPE_META[selType].label}`,
-      prompt, campaign: campaign || "Uncategorised", oem, gradient: gradients[selType],
+      title: prompt.length > 0 ? prompt.slice(0,60) + (prompt.length > 60 ? "…" : "") : `New ${TYPE_META[selType].label}`,
+      prompt, campaign: campaign || "Uncategorised", oem,
+      gradient: gradients[selType],
+      mediaUrl: imageDataUrl ?? undefined,
       createdAt:"Just now", rawDate: now, status:"completed",
       wordCount: selType === "text" ? Math.floor(Math.random()*300+150) : undefined,
       duration: (selType === "video" || selType === "audio") ? `${Math.floor(Math.random()*2)}:${String(Math.floor(Math.random()*59)).padStart(2,"0")}` : undefined,
@@ -390,25 +438,45 @@ function GenerateModal({ onClose, onGenerated }: { onClose: () => void; onGenera
               </div>
             </div>
           )}
+          {step === "prompt" && genError && (
+            <div className="mt-2 flex items-center gap-2 bg-red-50 border border-red-200 rounded-xl px-3 py-2">
+              <span className="text-xs text-red-600 font-medium">{genError}</span>
+            </div>
+          )}
           {step === "generating" && (
             <div className="py-6 flex flex-col items-center gap-5">
               <div className="w-16 h-16 bg-[#E8F5EE] rounded-2xl flex items-center justify-center">
                 <Loader2 className="w-8 h-8 text-[#1A7340] animate-spin" />
               </div>
               <div className="w-full space-y-2">
-                <div className="flex justify-between text-xs"><span className="font-semibold text-[#374151]">Generating with Mavic AI…</span><span className="font-bold text-[#1A7340]">{progress}%</span></div>
-                <div className="w-full h-2 bg-[#F5F6FA] rounded-full overflow-hidden">
-                  <div className="h-2 bg-gradient-to-r from-[#1A7340] to-[#9B84FF] rounded-full transition-all duration-100" style={{ width:`${progress}%` }} />
+                <div className="flex justify-between text-xs">
+                  <span className="font-semibold text-[#374151]">
+                    {selType === "image" ? "Generating image with AIDA AI…" : "Generating with AIDA AI…"}
+                  </span>
+                  <span className="font-bold text-[#1A7340]">{progress}%</span>
                 </div>
-                <p className="text-[11px] text-[#9CA3AF]">{progress < 40 ? "Analysing prompt and context…" : progress < 75 ? "Generating with AIDA AI…" : "Applying brand guidelines…"}</p>
+                <div className="w-full h-2 bg-[#F5F6FA] rounded-full overflow-hidden">
+                  <div className="h-2 bg-gradient-to-r from-[#1A7340] to-[#9B84FF] rounded-full transition-all duration-300" style={{ width:`${progress}%` }} />
+                </div>
+                <p className="text-[11px] text-[#9CA3AF]">
+                  {progress < 30 ? "Analysing prompt and brand context…" : progress < 65 ? "Generating visual with gpt-image-1…" : progress < 90 ? "Applying brand guidelines…" : "Finalising…"}
+                </p>
               </div>
             </div>
           )}
           {step === "done" && (
-            <div className="text-center py-4">
-              <div className="w-14 h-14 bg-emerald-50 rounded-2xl flex items-center justify-center mx-auto mb-3"><CheckCircle2 className="w-7 h-7 text-emerald-500" /></div>
+            <div className="text-center py-2">
+              {imageDataUrl ? (
+                <div className="mb-4 rounded-xl overflow-hidden border border-[#E2E4EA] bg-[#F5F6FA]">
+                  <img src={imageDataUrl} alt="Generated" className="w-full object-contain max-h-64" />
+                </div>
+              ) : (
+                <div className="w-14 h-14 bg-emerald-50 rounded-2xl flex items-center justify-center mx-auto mb-3">
+                  <CheckCircle2 className="w-7 h-7 text-emerald-500" />
+                </div>
+              )}
               <h3 className="text-base font-bold text-[#111827] mb-1">Asset Generated!</h3>
-              <p className="text-xs text-[#6B7280] mb-5">Your {selType} has been created and added to your library.</p>
+              <p className="text-xs text-[#6B7280] mb-4">Your {selType} has been created and added to your library.</p>
               <div className="flex gap-2">
                 <button onClick={onClose} className="flex-1 border border-[#E2E4EA] text-xs font-semibold text-[#6B7280] py-2.5 rounded-xl">Close</button>
                 <button onClick={confirmGenerated} className="flex-1 bg-[#1A7340] text-white text-xs font-bold py-2.5 rounded-xl hover:bg-[#155E35] flex items-center justify-center gap-1.5">
