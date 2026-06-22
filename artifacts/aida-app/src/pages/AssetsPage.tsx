@@ -4,6 +4,7 @@ import {
   Download, Copy, Trash2, Eye, Plus, X, ChevronRight,
   Clock, Layers, CheckCircle2, Loader2, Play, ExternalLink,
   Filter, Star, FolderOpen, Link2, ChevronDown,
+  SendHorizontal, RotateCcw, Wand2, ArrowLeft, History,
 } from "lucide-react";
 import DashboardLayout from "@/components/DashboardLayout";
 
@@ -507,10 +508,293 @@ function GenerateModal({ onClose, onGenerated }: { onClose: () => void; onGenera
   );
 }
 
-/* ─── Asset Detail Modal ─── */
-function AssetDetail({ asset, onClose, projects, onLinkToProject }: {
+/* ─── Image Workspace ─── */
+interface WorkspaceVersion {
+  id: string;
+  prompt: string;
+  imageUrl: string;
+  createdAt: string;
+}
+
+const REFINEMENT_CHIPS = [
+  "Make the background darker",
+  "Add golden hour lighting",
+  "Make colours more vibrant",
+  "Increase water detail",
+  "Add morning mist effect",
+  "Make it more cinematic",
+  "Sharpen product focus",
+  "Add bokeh background blur",
+];
+
+function ImageWorkspace({ asset, onClose, onSave }: {
   asset: Asset;
   onClose: () => void;
+  onSave: (newUrl: string, prompt: string) => void;
+}) {
+  const [versions, setVersions]   = useState<WorkspaceVersion[]>(() => {
+    const initial: WorkspaceVersion[] = [];
+    if (asset.mediaUrl) {
+      initial.push({
+        id: "v1",
+        prompt: asset.prompt ?? "Original asset",
+        imageUrl: asset.mediaUrl,
+        createdAt: asset.createdAt,
+      });
+    }
+    return initial;
+  });
+  const [activeIdx,  setActiveIdx]  = useState(0);
+  const [prompt,     setPrompt]     = useState("");
+  const [generating, setGenerating] = useState(false);
+  const [progress,   setProgress]   = useState(0);
+  const [error,      setError]      = useState<string | null>(null);
+  const textareaRef = useRef<HTMLTextAreaElement>(null);
+  const tickRef     = useRef<ReturnType<typeof setInterval> | null>(null);
+
+  const activeVersion = versions[activeIdx];
+
+  const runGeneration = async (finalPrompt: string) => {
+    if (!finalPrompt.trim() || generating) return;
+    setGenerating(true);
+    setProgress(0);
+    setError(null);
+
+    tickRef.current = setInterval(() => {
+      setProgress(p => (p < 90 ? p + 1 : p));
+    }, 300);
+
+    try {
+      const res = await fetch("/api/generate-image", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ prompt: finalPrompt, aspectRatio: "3:4" }),
+      });
+
+      clearInterval(tickRef.current!);
+
+      if (!res.ok) {
+        const err = await res.json().catch(() => ({ error: "Unknown error" }));
+        setError((err as { error: string }).error ?? "Generation failed");
+        setGenerating(false);
+        return;
+      }
+
+      const data = await res.json() as { b64_json: string };
+      const newUrl = `data:image/png;base64,${data.b64_json}`;
+      const versionId = `v${versions.length + 1}`;
+
+      setProgress(100);
+      setTimeout(() => {
+        const newVersion: WorkspaceVersion = {
+          id: versionId,
+          prompt: finalPrompt,
+          imageUrl: newUrl,
+          createdAt: "Just now",
+        };
+        setVersions(prev => [...prev, newVersion]);
+        setActiveIdx(versions.length);
+        setPrompt("");
+        setGenerating(false);
+        setProgress(0);
+      }, 300);
+    } catch {
+      clearInterval(tickRef.current!);
+      setError("Network error — please try again.");
+      setGenerating(false);
+    }
+  };
+
+  const handleSend = () => runGeneration(prompt);
+  const handleChip = (chip: string) => {
+    const base = versions[activeIdx]?.prompt ?? asset.prompt ?? "";
+    const combined = base ? `${base}. ${chip}` : chip;
+    runGeneration(combined);
+  };
+  const handleKeyDown = (e: React.KeyboardEvent) => {
+    if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); handleSend(); }
+  };
+
+  return (
+    <div className="fixed inset-0 z-50 flex flex-col bg-[#F5F6FA]" style={{ fontFamily:"DM Sans, sans-serif" }}>
+
+      {/* Top bar */}
+      <div className="flex items-center gap-3 px-5 py-3 bg-white border-b border-[#E2E4EA] flex-shrink-0">
+        <button onClick={onClose} className="flex items-center gap-1.5 text-xs font-semibold text-[#6B7280] hover:text-[#111827] transition-colors">
+          <ArrowLeft className="w-4 h-4" /> Back
+        </button>
+        <div className="w-px h-4 bg-[#E2E4EA]" />
+        <div className="flex items-center gap-2 min-w-0 flex-1">
+          <div className="w-6 h-6 bg-[#E8F5EE] rounded-lg flex items-center justify-center flex-shrink-0">
+            <Wand2 className="w-3.5 h-3.5 text-[#1A7340]" />
+          </div>
+          <div className="min-w-0">
+            <p className="text-sm font-bold text-[#111827] truncate">{asset.title}</p>
+            <p className="text-[10px] text-[#9CA3AF]">AI Workspace — refine with prompts</p>
+          </div>
+        </div>
+        {versions.length > 1 && (
+          <button
+            onClick={() => { onSave(versions[activeIdx].imageUrl, versions[activeIdx].prompt); onClose(); }}
+            className="flex items-center gap-1.5 text-xs font-bold px-3 py-1.5 bg-[#1A7340] text-white rounded-xl hover:bg-[#155E35] transition-colors flex-shrink-0">
+            <CheckCircle2 className="w-3.5 h-3.5" /> Save Version
+          </button>
+        )}
+      </div>
+
+      {/* Body */}
+      <div className="flex flex-1 overflow-hidden">
+
+        {/* Left — image canvas */}
+        <div className="flex-1 flex flex-col overflow-hidden border-r border-[#E2E4EA] bg-white">
+
+          {/* Version tabs */}
+          <div className="flex items-center gap-2 px-4 py-3 border-b border-[#F0F1F5] overflow-x-auto flex-shrink-0">
+            <History className="w-3.5 h-3.5 text-[#9CA3AF] flex-shrink-0" />
+            {versions.map((v, i) => (
+              <button key={v.id} onClick={() => setActiveIdx(i)}
+                className={`flex-shrink-0 text-[11px] font-bold px-2.5 py-1 rounded-lg transition-all ${
+                  activeIdx === i
+                    ? "bg-[#1A7340] text-white"
+                    : "bg-[#F5F6FA] text-[#6B7280] hover:bg-[#E8F5EE] hover:text-[#1A7340]"
+                }`}>
+                {v.id}
+              </button>
+            ))}
+            {generating && (
+              <span className="flex-shrink-0 flex items-center gap-1 text-[11px] font-bold px-2.5 py-1 rounded-lg bg-[#F5F6FA] text-[#9CA3AF]">
+                <Loader2 className="w-3 h-3 animate-spin" />
+                v{versions.length + 1}
+              </span>
+            )}
+          </div>
+
+          {/* Image area */}
+          <div className="flex-1 overflow-auto flex items-center justify-center p-6 bg-[#F9F9FB]">
+            {generating ? (
+              <div className="flex flex-col items-center gap-5 w-full max-w-xs">
+                <div className="w-20 h-20 bg-[#E8F5EE] rounded-2xl flex items-center justify-center">
+                  <Loader2 className="w-10 h-10 text-[#1A7340] animate-spin" />
+                </div>
+                <div className="w-full space-y-2">
+                  <div className="flex justify-between text-xs">
+                    <span className="font-semibold text-[#374151]">Generating new version…</span>
+                    <span className="font-bold text-[#1A7340]">{progress}%</span>
+                  </div>
+                  <div className="w-full h-2 bg-[#E2E4EA] rounded-full overflow-hidden">
+                    <div className="h-2 bg-gradient-to-r from-[#1A7340] to-[#9B84FF] rounded-full transition-all duration-300" style={{ width:`${progress}%` }} />
+                  </div>
+                  <p className="text-[11px] text-[#9CA3AF] text-center">
+                    {progress < 30 ? "Reading your refinement prompt…" : progress < 65 ? "Generating with gpt-image-1…" : "Applying final adjustments…"}
+                  </p>
+                </div>
+              </div>
+            ) : activeVersion ? (
+              <div className="flex flex-col items-center gap-3 max-w-md w-full">
+                <img
+                  src={activeVersion.imageUrl}
+                  alt={activeVersion.prompt}
+                  className="w-full rounded-2xl shadow-lg object-contain max-h-[65vh]"
+                />
+                <div className="w-full bg-white border border-[#E2E4EA] rounded-xl px-3 py-2">
+                  <p className="text-[10px] font-bold text-[#9CA3AF] uppercase mb-0.5">Prompt used</p>
+                  <p className="text-xs text-[#374151] leading-relaxed line-clamp-3">{activeVersion.prompt}</p>
+                </div>
+              </div>
+            ) : (
+              <div className="text-center">
+                <ImageIcon className="w-12 h-12 text-[#E2E4EA] mx-auto mb-3" />
+                <p className="text-sm text-[#9CA3AF]">No preview available</p>
+              </div>
+            )}
+          </div>
+        </div>
+
+        {/* Right — prompt panel */}
+        <div className="w-[380px] flex-shrink-0 flex flex-col bg-white overflow-hidden">
+
+          {/* Prompt history */}
+          <div className="flex-1 overflow-y-auto p-4 space-y-3">
+            <p className="text-[11px] font-bold text-[#9CA3AF] uppercase">Refinement History</p>
+            {versions.length === 0 && !generating && (
+              <div className="text-center py-8">
+                <Wand2 className="w-8 h-8 text-[#E2E4EA] mx-auto mb-2" />
+                <p className="text-xs text-[#9CA3AF]">Describe how you want to improve the image</p>
+              </div>
+            )}
+            {versions.map((v, i) => (
+              <button key={v.id} onClick={() => setActiveIdx(i)}
+                className={`w-full flex items-start gap-3 p-3 rounded-xl border text-left transition-all ${
+                  activeIdx === i ? "border-[#1A7340]/40 bg-[#E8F5EE]/50" : "border-[#E2E4EA] hover:border-[#1A7340]/30 hover:bg-[#F5F6FA]"
+                }`}>
+                <div className={`w-5 h-5 rounded-full flex-shrink-0 flex items-center justify-center text-[9px] font-bold mt-0.5 ${
+                  activeIdx === i ? "bg-[#1A7340] text-white" : "bg-[#F5F6FA] text-[#9CA3AF] border border-[#E2E4EA]"
+                }`}>{i + 1}</div>
+                <div className="min-w-0 flex-1">
+                  <p className="text-[11px] font-bold text-[#9CA3AF] mb-0.5">{v.id} · {v.createdAt}</p>
+                  <p className="text-xs text-[#374151] line-clamp-2 leading-relaxed">{v.prompt}</p>
+                </div>
+                {v.imageUrl && (
+                  <img src={v.imageUrl} alt="" className="w-10 h-10 rounded-lg object-cover flex-shrink-0 border border-[#E2E4EA]" />
+                )}
+              </button>
+            ))}
+          </div>
+
+          {/* Suggestion chips */}
+          <div className="px-4 py-3 border-t border-[#F0F1F5]">
+            <p className="text-[10px] font-bold text-[#9CA3AF] uppercase mb-2">Quick refinements</p>
+            <div className="flex flex-wrap gap-1.5">
+              {REFINEMENT_CHIPS.map(chip => (
+                <button key={chip} onClick={() => handleChip(chip)} disabled={generating}
+                  className="text-[11px] font-semibold px-2.5 py-1 bg-[#F5F6FA] border border-[#E2E4EA] rounded-full text-[#374151] hover:border-[#1A7340]/40 hover:bg-[#E8F5EE] hover:text-[#1A7340] transition-all disabled:opacity-40 disabled:cursor-not-allowed">
+                  {chip}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          {/* Prompt input */}
+          <div className="px-4 pb-4 pt-2 border-t border-[#E2E4EA] flex-shrink-0">
+            {error && (
+              <div className="mb-2 px-3 py-2 bg-red-50 border border-red-200 rounded-xl">
+                <p className="text-xs text-red-600">{error}</p>
+              </div>
+            )}
+            <div className="flex items-end gap-2 bg-[#F5F6FA] border border-[#E2E4EA] rounded-2xl px-3 py-2 focus-within:border-[#1A7340]/50 transition-colors">
+              <textarea
+                ref={textareaRef}
+                value={prompt}
+                onChange={e => setPrompt(e.target.value)}
+                onKeyDown={handleKeyDown}
+                disabled={generating}
+                placeholder="Describe how to improve the image…"
+                rows={3}
+                className="flex-1 bg-transparent text-xs text-[#374151] placeholder:text-[#C4C9D4] resize-none outline-none leading-relaxed disabled:opacity-50"
+              />
+              <button
+                onClick={handleSend}
+                disabled={generating || !prompt.trim()}
+                className="flex-shrink-0 w-8 h-8 bg-[#1A7340] text-white rounded-xl flex items-center justify-center hover:bg-[#155E35] disabled:opacity-40 disabled:cursor-not-allowed transition-colors mb-0.5">
+                {generating
+                  ? <Loader2 className="w-3.5 h-3.5 animate-spin" />
+                  : <SendHorizontal className="w-3.5 h-3.5" />
+                }
+              </button>
+            </div>
+            <p className="text-[10px] text-[#C4C9D4] mt-1.5 text-center">Press Enter to generate · Shift+Enter for new line</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+/* ─── Asset Detail Modal ─── */
+function AssetDetail({ asset, onClose, onOpenWorkspace, projects, onLinkToProject }: {
+  asset: Asset;
+  onClose: () => void;
+  onOpenWorkspace: () => void;
   projects: ProjectStub[];
   onLinkToProject: (assetId: string, assetTitle: string, projectId: string) => void;
 }) {
@@ -614,9 +898,9 @@ function AssetDetail({ asset, onClose, projects, onLinkToProject }: {
 
         <div className="flex gap-2 px-5 py-4 border-t border-[#E2E4EA] flex-shrink-0">
           <button
-            onClick={() => console.log("Reopen Workspace")}
+            onClick={onOpenWorkspace}
             className="flex-1 flex items-center justify-center gap-1.5 text-xs font-bold py-2.5 bg-[#1A7340] text-white rounded-xl hover:bg-[#155E35] transition-colors">
-            <ExternalLink className="w-3.5 h-3.5" /> Reopen Workspace
+            <Wand2 className="w-3.5 h-3.5" /> Reopen Workspace
           </button>
           {asset.mediaUrl && (
             <button
@@ -703,9 +987,10 @@ export default function AssetsPage() {
   const [oemFilter,    setOemFilter]    = useState("All");
   const [groupFilter,  setGroupFilter]  = useState("All Groups");
   const [search,       setSearch]       = useState("");
-  const [showGenerate, setShowGenerate] = useState(false);
-  const [detailAsset,  setDetailAsset]  = useState<Asset | null>(null);
-  const [projects,     setProjects]     = useState<ProjectStub[]>([]);
+  const [showGenerate,   setShowGenerate]   = useState(false);
+  const [detailAsset,    setDetailAsset]    = useState<Asset | null>(null);
+  const [workspaceAsset, setWorkspaceAsset] = useState<Asset | null>(null);
+  const [projects,       setProjects]       = useState<ProjectStub[]>([]);
   const [quickLinkAsset, setQuickLinkAsset] = useState<Asset | null>(null);
 
   useEffect(() => {
@@ -758,10 +1043,38 @@ export default function AssetsPage() {
     setShowGenerate(false);
   };
 
+  const handleWorkspaceSave = (newUrl: string, newPrompt: string) => {
+    if (!workspaceAsset) return;
+    setAssets(prev => prev.map(a =>
+      a.id === workspaceAsset.id
+        ? { ...a, mediaUrl: newUrl, prompt: newPrompt, createdAt: "Just now", rawDate: new Date().toISOString() }
+        : a
+    ));
+    setDetailAsset(prev => prev?.id === workspaceAsset.id
+      ? { ...prev, mediaUrl: newUrl, prompt: newPrompt, createdAt: "Just now" }
+      : prev
+    );
+  };
+
   return (
     <DashboardLayout title="Assets">
       {showGenerate && <GenerateModal onClose={() => setShowGenerate(false)} onGenerated={handleGenerated} />}
-      {detailAsset  && <AssetDetail asset={detailAsset} onClose={() => setDetailAsset(null)} projects={projects} onLinkToProject={handleLinkToProject} />}
+      {workspaceAsset && (
+        <ImageWorkspace
+          asset={workspaceAsset}
+          onClose={() => setWorkspaceAsset(null)}
+          onSave={handleWorkspaceSave}
+        />
+      )}
+      {detailAsset && !workspaceAsset && (
+        <AssetDetail
+          asset={detailAsset}
+          onClose={() => setDetailAsset(null)}
+          onOpenWorkspace={() => setWorkspaceAsset(detailAsset)}
+          projects={projects}
+          onLinkToProject={handleLinkToProject}
+        />
+      )}
 
       {/* Quick-link project picker (from hover button on card) */}
       {quickLinkAsset && projects.length > 0 && (
