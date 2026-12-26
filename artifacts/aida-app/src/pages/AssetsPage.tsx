@@ -362,7 +362,7 @@ function GenerateModal({ onClose, onGenerated }: { onClose: () => void; onGenera
         }
 
         const data = await res.json() as { b64_json: string };
-        setImageDataUrl(`data:image/png;base64,${data.b64_json}`);
+        setImageDataUrl(`data:image/jpeg;base64,${data.b64_json}`);
         setProgress(100);
         setTimeout(() => setStep("done"), 400);
       } catch (e: unknown) {
@@ -581,7 +581,7 @@ function ImageWorkspace({ asset, onClose, onSave }: {
       }
 
       const data = await res.json() as { b64_json: string };
-      const newUrl = `data:image/png;base64,${data.b64_json}`;
+      const newUrl = `data:image/jpeg;base64,${data.b64_json}`;
       const versionId = `v${versions.length + 1}`;
 
       setProgress(100);
